@@ -1,5 +1,5 @@
 /* Zorgt dat de app ook zonder internet opent. Je gegevens komen hier niet in. */
-const V='geldtuin-783b0261',F='geldtuin-letters',BASIS=['./','manifest.webmanifest?v=2','icoon-180.png?v=2','icoon-192.png?v=2','icoon-512.png?v=2'];
+const V='geldtuin-29f44061',F='geldtuin-letters',BASIS=['./','manifest.webmanifest?v=2','icoon-180.png?v=2','icoon-192.png?v=2','icoon-512.png?v=2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(BASIS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('geldtuin-')&&n!==V&&n!==F).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 const eerstNet=async r=>{const c=await caches.open(V);try{const s=new AbortController,t=setTimeout(()=>s.abort(),4000),a=await fetch(r.url,{signal:s.signal,cache:'no-cache'});clearTimeout(t);if(a.ok){await c.put('./',a.clone());return a}}catch{}return await c.match('./')||fetch(r)};
