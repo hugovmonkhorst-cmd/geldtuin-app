@@ -2024,11 +2024,11 @@ let tabK='';const tabNu=()=>tabK;
 const tabOk=t=>!!TITELS[t];
 function tab(t){if(!tabOk(t))t='overzicht';const was=tabNu(),anders=t!==was;if(anders&&was)plek[was]=scrollY;tabK=t;document.body.dataset.tab=t;if(t==='overzicht'){schikTuin();herschilder()}
   document.querySelectorAll('#tabs button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  $('h1').textContent=TITELS[t];if(anders&&was){scrollTo(0,plek[t]||0);if(!stil()){document.body.classList.add('wissel');clearTimeout(wisT);wisT=setTimeout(()=>document.body.classList.remove('wissel'),500)}}try{localStorage.setItem('tab',t)}catch{}}
+  $('h1').textContent=TITELS[t];if(anders&&was){scrollTo(0,plek[t]||0);if(!stil()){document.body.classList.add('wissel');clearTimeout(wisT);wisT=setTimeout(()=>document.body.classList.remove('wissel'),500)}}}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.t===tabNu()?scrollTo({top:0,behavior:rustig()}):tab(b.dataset.t)});
 /* sneltoetsen: 1 t/m 4 en N */
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('input,select,dialog[open]'))return;const t=[...document.querySelectorAll('#tabs button')].filter(b=>!b.hidden)[+e.key-1]?.dataset.t;if(t)tab(t);else if(e.key.toLowerCase()==='n'){e.preventDefault();open($('#velPlus'))}});
-{let t='overzicht';try{t=localStorage.getItem('tab')||t}catch{}tab(t)}
+try{localStorage.removeItem('tab')}catch{}tab('overzicht')
 /* de lucht volgt de klok */
 function lucht(){const u=new Date().getHours();$('#hero').dataset.tijd=u<6||u>=21?'nacht':u<10?'ochtend':u<17?'dag':'avond'}
 lucht();setInterval(lucht,60000);
