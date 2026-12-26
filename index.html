@@ -577,6 +577,8 @@ body:is([data-th=strand],[data-th=woestijn]) .rand.a{stroke:light-dark(#8c8a52,#
 .linkjes{gap:0 20px}@media(max-width:480px){.linkjes{flex-direction:column;align-items:flex-start}}
 .keuzes svg.vr{margin-left:-4px}
 @media(prefers-reduced-motion:reduce){.rw s,.kring,.zwerm,.ster{display:none}*,*::before{animation:none!important}.neer{display:none}#pauze{display:none}*{transition:none!important}}
+.somt{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1;font-style:normal;text-align:center;border-radius:50%;background:light-dark(rgba(255,255,255,.72),rgba(17,31,26,.7));color:light-dark(#1b2b23,#eef3ee)}
+.wo{transition:opacity .55s linear}.we{z-index:1}.vijver .bord,.vijver .somt{z-index:2}
 /* app op je beginscherm */
 .live{display:none!important}
 .stapl{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:s}.stapl li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}.stapl li::before{content:counter(s);width:36px;height:36px;border-radius:12px;background:#b9d3b4;color:#1b2b23;display:grid;place-items:center;font-weight:700}.stapl p{margin:0;padding-top:5px}.stapl svg{width:22px;height:22px;vertical-align:-5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -611,7 +613,7 @@ body:is([data-th=strand],[data-th=woestijn]) .rand.a{stroke:light-dark(#8c8a52,#
     <div class="tuin" id="tuin" tabindex="-1" role="group" aria-label="Je tuin wordt geladen"></div>
     <button type="button" class="rondk pijl" id="tLi" aria-label="Vorige bomen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rondk pijl" id="tRe" aria-label="Volgende bomen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="oever" id="oever" role="group" aria-label="Je spaarpotjes"></div>
-    <div class="vijver" id="vijver" role="group" aria-label="Rivier: links je inkomen, daarna je vaste lasten, rechts wat je overhoudt"></div>
+    <div class="vijver" id="vijver" role="group" aria-label="Vijver: je inkomen min je vaste lasten is wat je overhoudt"></div>
   </div>
 </header>
 <main id="inhoud" tabindex="-1">
@@ -673,9 +675,7 @@ body:is([data-th=strand],[data-th=woestijn]) .rand.a{stroke:light-dark(#8c8a52,#
 <p id="wIntro">Hier zie je in één beeld hoe je er met je geld voor staat. Je vult alles zelf in. Een koppeling met je bank is er niet.</p>
 <button type="button" class="btn acc" id="wRonde" data-ronde>Rondleiding door je tuin</button><div class="uitlegr"><i style="background:#b9d3b4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 14a6 6 0 1 1 0-11 6 6 0 0 1 0 11z"/></svg></i><p><b>Bomen: wat je hebt.</b> Elke tak is een rekening of aandeel. Meer geld, dikkere tak.</p>
 <i style="background:#e8d7a2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11c0-4 4-6 8-6s8 2 8 6-3 7-8 7-8-3-8-7zM9 9h5M7 17v3M16 17v3"/></svg></i><p><b>Dieren: je spaarpotjes.</b> Een dier groeit als je dichter bij je doel komt.</p>
-<i style="background:#b9d3d1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h13M11 6l6 6-6 6M21 5v14"/></svg></i><p><b>De rivier: je inkomen.</b> Links stroomt je geld binnen.</p>
-<i style="background:#e6c3ab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></i><p><b>De beekjes: je vaste lasten.</b> Ze takken af. Hoe hoger het bedrag, hoe breder het beekje.</p>
-<i style="background:#cdc7dd"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="9" ry="5"/><path d="M8 13h5"/></svg></i><p><b>De vijver: wat je overhoudt.</b> Hoe voller de vijver, hoe meer je elke maand overhoudt.</p>
+<i style="background:#cdc7dd"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="9" ry="5"/><path d="M8 13h5"/></svg></i><p><b>De vijver: wat je overhoudt.</b> Hoe voller, hoe meer je elke maand overhoudt. Eronder staat de som: je inkomen min je vaste lasten.</p>
 <i style="background:#efd08a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.500 14.500a5.500 5.500 0 1 1 7 0c-.7.6-1 1.300-1 2h-5c0-.7-.3-1.400-1-2z"/></svg></i><p><b>Beloningen: wat je verdient met sparen.</b> Elke maand dat je spaart gaat er een lampje aan. Bij een mijlpaal komt er iets nieuws in je tuin.</p></div>
 <p class="uitk" id="wPlek"></p>
 <button type="button" class="btn acc" id="wStart" data-nieuw="rekening">Beginnen met je rekening</button><button type="button" class="btn zacht" id="wDicht" data-dicht>Eerst rondkijken</button></div></dialog>
@@ -1053,8 +1053,8 @@ const VERF=(t,dk)=>{const sz=SEIZOEN,P=structuredClone((dk?NACHT:DAG)[sz]);
   P.nacht=dk||t.k==='sterren';return P};
 let doekSig='',doekT=0;
 function schilder(){const sc=$('#scene'),cv=$('#doek'),W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;
-  const dk=(getComputedStyle(document.body).color.match(/\d+/g)||[0])[0]>128,t=THEMAS.find(x=>x.k===themaNu)||THEMAS[0],vg=parseFloat(getComputedStyle($('#tuin')).bottom)||168,D=Math.min(2,devicePixelRatio||1),zr=$('.zon').getBoundingClientRect(),cr=cv.getBoundingClientRect(),zx=zr.left+zr.width/2-cr.left,zy=zr.top+zr.height/2-cr.top,_=verfWater($('#vijver')),sig=[W,H,Math.round(zx),Math.round(zy),vg,dk,themaNu,SEIZOEN,$('[data-tijd]')?.dataset.tijd,D].join();
-  sc.style.setProperty('--zx',zx+'px');sc.style.setProperty('--zy',zy+'px');if(sig===doekSig)return;doekSig=sig;
+  const dk=(getComputedStyle(document.body).color.match(/\d+/g)||[0])[0]>128,t=THEMAS.find(x=>x.k===themaNu)||THEMAS[0],vg=parseFloat(getComputedStyle($('#tuin')).bottom)||168,D=Math.min(2,devicePixelRatio||1),zr=$('.zon').getBoundingClientRect(),cr=cv.getBoundingClientRect(),zx=zr.left+zr.width/2-cr.left,zy=zr.top+zr.height/2-cr.top,sig=[W,H,Math.round(zx),Math.round(zy),vg,dk,themaNu,SEIZOEN,$('[data-tijd]')?.dataset.tijd,D].join();
+  sc.style.setProperty('--zx',zx+'px');sc.style.setProperty('--zy',zy+'px');if(sig===doekSig){verfWater($('#vijver'));return}doekSig=sig;
   const P=VERF(t,dk),c=cv.getContext('2d'),g=geluk('tuin'+themaNu),K=o=>typeof o==='string'?hx(o):o.map(hx),L=K(P.l),V=K(P.v),M=K(P.m),N=K(P.n),G=K(P.g),B=K(P.bos),wit=P.nacht?[168,190,208]:[255,250,240],smal=W<700,voet=H-vg-58,hor=voet-(smal?30:26),mh=Math.min(H*.33,smal?250:300);
   cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0);
   /* vlak met kleur per punt, op lage resolutie en zacht vergroot */
@@ -1099,7 +1099,7 @@ function schilder(){const sc=$('#scene'),cv=$('#doek'),W=sc.clientWidth,H=sc.cli
   /* hoge halmen in de hoeken geven diepte */
   for(const s of[-1,1])for(let i=0;i<(smal?30:46);i++){const q=g(),x=s<0?q*q*W*(smal?.2:.13):W-q*q*W*(smal?.2:.13),h=(smal?62:84)*(1-q*.6)*(.55+g()*.6),b=-s*h*(.08+g()*.4),k=P.sn?mx([150,134,102],P.nacht?[34,50,64]:[205,196,176],g()*.6):mx(tint[0],tint[Math.min(2,tint.length-1)],g());c.strokeStyle=css(k,.95);c.lineWidth=1.1+g()*1.1;c.beginPath();spriet(x,H+6,h,b);c.stroke();
     if(g()<.3){c.fillStyle=css(P.sn?(P.nacht?[96,112,122]:[176,156,120]):zand?[196,170,110]:mx(hx(P.bl[0]||'#cdbf8a'),[190,170,110],.45),.95);c.beginPath();c.ellipse(x+b*1.02,H+6-h-4,1.7,6,Math.atan2(b,h),0,7);c.fill()}}
-}
+  verfWater($('#vijver'))}
 const herschilder=()=>{clearTimeout(doekT);doekT=setTimeout(schilder,60)};
 new ResizeObserver(herschilder).observe($('#scene'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',herschilder);
 new MutationObserver(herschilder).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','style','class']});
@@ -1142,7 +1142,7 @@ function renderPotten(){const ps=potten(),el=$('#oever'),sig=JSON.stringify([ps.
 const nieuwPot=d=>{const vrij_=DIEREN.find(x=>!potten().some(p=>dierVan(p).k===x.k))||DIEREN[0];openVel('bezit',null,{boom:'potje',dier:d||vrij_.k,mee:of('rekening').length?'al':'los'})};
 let gekozen=null;
 /* het budget in gewone taal, onder de tuin */
-function zin(){const T=totals(),o=T.inkomen-T.lasten;if(!T.inkomen)return'Tik op een boom, dier of beekje voor meer.';return`Per maand komt er ${eur0(T.inkomen)} binnen${T.lasten?`, gaat er ${eur0(T.lasten)} uit en ${o<0?`kom je ${eur0(-o)} tekort`:`houd je ${eur0(o)} over`}`:''}. Tik op iets voor meer.`}
+function zin(){const T=totals(),o=T.inkomen-T.lasten;if(!T.inkomen)return'Tik op een boom of dier voor meer.';return`Per maand komt er ${eur0(T.inkomen)} binnen${T.lasten?`, gaat er ${eur0(T.lasten)} uit en ${o<0?`kom je ${eur0(-o)} tekort`:`houd je ${eur0(o)} over`}`:''}. Tik op iets voor meer.`}
 /* tik in de tuin: een kaartje met uitleg en meteen de juiste knoppen */
 function toonTak(){const el=$('#takInfo'),kies=document.querySelectorAll('#scene .bord'),leeg=()=>{gekozen=null;kies.forEach(q=>q.classList.remove('aan'));el.classList.remove('gek');el.dataset.h='';el.textContent=loaded?totals().posten?zin():'Een paar korte vragen en je tuin staat er.':''};
   if(!gekozen)return leeg();
@@ -1151,6 +1151,7 @@ function toonTak(){const el=$('#takInfo'),kies=document.querySelectorAll('#scene
   if(k==='prijs'){[naam,sub]=prijsKaart(id);v=null;K('Alle beloningen','data-prijzen',1)}
   else if(pot){if(!it)return leeg();naam=it.naam||'Potje';v=val(it);sub=potTekst(it);balk=ver(it)==null?null:proc(it);K('Geld erbij of eraf',`data-geld="${esc(id)}"`,1);K('Aanpassen',open_)}
   else if(k==='in'){const bs=of('baan').filter(p=>val(p)>0).sort((a,b)=>val(b)-val(a));if(!bs.length)return leeg();naam='Dit komt er binnen';v=bs.reduce((t,p)=>t+val(p),0);sub='Per maand: '+(bs.length>1?bs.slice(0,4).map(p=>`${p.naam||'Inkomen'} ${eur0(val(p))}`).join(', '):bs[0].naam||'je inkomen');if(bs.length===1)K('Aanpassen',`data-open="${esc(bs[0].id)}" id="takOpen"`,1);K(bs.length>1?'Bekijk je inkomen':'Bekijk je budget','data-ga="budget"',bs.length>1)}
+  else if(k==='uit'){const ls=of('last').filter(p=>val(p)>0).sort((a,b)=>val(b)-val(a));if(!ls.length)return leeg();naam='Dit gaat eruit';v=ls.reduce((t,p)=>t+val(p),0);sub='Per maand: '+ls.slice(0,3).map(p=>`${p.naam||'Vaste last'} ${eur0(val(p))}`).join(', ')+(ls.length>3?` en nog ${ls.length-3}`:'');K('Bekijk je vaste lasten','data-ga="budget"',1)}
   else if(T){if(!T.inkomen)return leeg();const te=T.inkomen<T.lasten;naam=te?'Je komt tekort':'Dit houd je over';v=Math.abs(T.inkomen-T.lasten);sub=`Per maand: ${eur0(T.inkomen)} erin, ${eur0(T.lasten)} eruit`;balk=te?0:Math.round(peil(T)*100);K('Bekijk je budget','data-ga="budget"',1)}
   else{const rk=RK.test(k),ps=nat?waterLijst(k):rk?of('rekening').map(q=>({id:q.id,naam:q.naam||'Rekening',v:val(q)})).filter(q=>q.v>0):boomLijst(k),p=ps.find(q=>q.id===id);if(!p)return leeg();const deel=Math.round(p.v/ps.reduce((t,q)=>t+q.v,0)*100);naam=p.naam;v=p.v;
     sub=(nat?'Per maand, ':'')+(ps.length>1?`${deel}% van je ${({baan:'inkomen',last:'vaste lasten'})[k]||boomT(k).w}`:({baan:'al je inkomen',last:'je enige vaste last'})[k]||rk&&'Dit is al je geld op rekeningen'||`alles in je ${boomNaam(k).replace(/^je /,'')}`);if(ps.length>1)balk=deel;
@@ -1211,73 +1212,66 @@ const waterLijst=k=>{let ps=of(k).map(p=>({id:p.id,naam:p.naam||EEN[k],v:val(p)}
   if(ps.length>3)ps=[...ps.slice(0,2),{id:'overig-'+k,naam:'Overig',v:ps.slice(2).reduce((t,p)=>t+p.v,0)}];return ps.map(p=>({...p,kort:korter(p.naam)}))};
 /* 0 = droog, 1 = alles blijft over */
 const peil=T=>T.inkomen>0?Math.max(0,Math.min(1,(T.inkomen-T.lasten)/T.inkomen)):0;
-/* graspolletjes langs de oever */
-/* de geldrivier leest als een zin: links komt je inkomen binnen, elke vaste last takt af, rechts blijft de rest in de vijver.
-   de breedte van het water is overal naar verhouding van het bedrag. Het water wordt per beeldpunt geschilderd. */
-const RH=214,RY=x=>88+7*Math.sin(x/44+.5)+2.5*Math.sin(x/17+1)+(x<0?5*Math.sin(x/120):0),TAK={1:[[150,178]],2:[[112,88],[208,236]],3:[[100,60],[162,176],[222,292]]},POEL=[296,101];
-const glad=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
-function loopVan(T,ls){const rust=!T.inkomen&&!T.lasten;if(rust)T={...T,inkomen:1};const mx=Math.max(T.inkomen,T.lasten,1),B=38,nat=T.inkomen>0,TK=TAK[ls.length]||[],eind=ls.length?TK[ls.length-1][0]+6:-1e9;
-  const over=x=>{let v=nat?T.inkomen:0;if(nat)ls.forEach((l,i)=>{v-=l.v*glad(TK[i][0]-10,TK[i][0]+30,x)});return Math.max(0,v)/mx*B/2*(rust?.52:1)},hw=x=>nat?Math.max(over(x),x<eind?2.6:0):0;
-  const tak=ls.map((l,i)=>{const[a,e]=TK[i],w=Math.max(3.3,l.v/mx*B/2),P=[],y0=RY(a)+Math.max(0,over(a-8)-w)*.8,z=a>e?1:-1;for(let j=0;j<=30;j++){const t=j/30,u=1-t,c=[[a-26,y0-3],[a+14,y0+4],[e+z*16,132],[e,232]];
-    P.push([0,1].map(n=>u*u*u*c[0][n]+3*u*u*t*c[1][n]+3*u*t*t*c[2][n]+t*t*t*c[3][n]).concat(w*(.82+.6*t*t)));P[j][0]+=Math.sin(t*8.5+i*2.1)*4.5*t*(1-t*.5)}return P});
-  return{nat,hw,tak}}
-/* afstand tot de waterkant: boven nul is water */
-function peilveld(lp,p,x0,W){const n=W*RH,wa=new Float32Array(n),be=new Float32Array(n),fx=new Float32Array(n),fy=new Float32Array(n),smax=(a,b,k)=>{const h=Math.max(0,k-Math.abs(a-b))/k;return Math.max(a,b)+h*h*k*.25},[cx,cy]=POEL,rs=p>0?.74+.26*Math.sqrt(p):0;
-  for(let i=0;i<W;i++){const x=x0+i,y=RY(x),h=lp.hw(x),hb=Math.max(h,3.4),sl=(RY(x+1)-RY(x-1))/2,q=1/Math.hypot(1,sl);
-    for(let j=0;j<RH;j++){const k=j*W+i,r1=wolkig(x/15+3,j/9)-.5,r2=ruis(x/3.7,j/3.1)-.5;let d=Math.abs(j-y)*q,a=x<cx?h-d:-99,b=x<cx?hb-d:-99,ux=q,uy=sl*q,best=a,ruw=Math.min(1,.3+h/14);
-      for(const P of lp.tak){const f=P[0],l=P[30];if(j<f[1]-26||x<Math.min(f[0],l[0])-46||x>Math.max(f[0],l[0])+46)continue;let m=-99,g=0;for(let s=0;s<30;s++){const A=P[s],B=P[s+1],vx=B[0]-A[0],vy=B[1]-A[1];let t=((x-A[0])*vx+(j-A[1])*vy)/(vx*vx+vy*vy);t=t<0?0:t>1?1:t;const e=A[2]+(B[2]-A[2])*t-Math.hypot(x-A[0]-vx*t,j-A[1]-vy*t);if(e>m){m=e;g=s}}
-        if(m>best){best=m;const A=P[g],B=P[g+1],L=Math.hypot(B[0]-A[0],B[1]-A[1])||1;ux=(B[0]-A[0])/L;uy=(B[1]-A[1])/L;ruw=Math.min(1,.05+P[g][2]/15)}
-        if(lp.nat)a=smax(a,m,7);b=smax(b,Math.max(m,-60),7)}
-      const ex=(x-cx)/(94+5*Math.sin(j/13)),ey=(j-cy)/(45+3*Math.sin(x/27+1)),el=Math.hypot(ex,ey),po=(1-el)*45,pw=rs?(1-el/rs)*45*rs:-99;if(rs)a=smax(a,pw,12);b=smax(b,po,12);
-      const ro=Math.max(ruw,glad(-8,4,po)),R=(r1*6.5+r2*1.7)*ro;wa[k]=a+R;be[k]=b+R*.9;const st=glad(2,16,pw)*.88;fx[k]=ux*(1-st)+st*.16;fy[k]=uy*(1-st)}}
+/* één stille vijver: hoe meer je per maand overhoudt, hoe voller hij staat. De lucht en de bergen van #doek spiegelen erin. */
+const RH=214,MID=[200,90],glad=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
+/* afstand tot de waterkant in beeldpunten: boven nul is water (wa) of vijverbodem (be) */
+function peilveld(p,x0,W,rx){const n=W*RH,wa=new Float32Array(n),be=new Float32Array(n),fx=new Float32Array(n).fill(.2),fy=new Float32Array(n),ry=48,rs=p>0?.66+.34*Math.pow(p,.75):.58;
+  const af=(x,y,s)=>{const X=x/(rx*s),Y=y/(ry*s),t=Math.atan2(Y,X),m=1+.045*Math.sin(2*t+.7)+.026*Math.sin(3*t+2.1)+.018*Math.sin(5*t+.4),ex=X/m,ey=Y/m,el=Math.hypot(ex,ey);return(1-el)*el/Math.max(1e-4,Math.hypot(ex/(rx*s),ey/(ry*s)))};
+  for(let j=0;j<RH;j++)for(let i=0;i<W;i++){const k=j*W+i,x=x0+i-MID[0],y=j-MID[1];be[k]=af(x,y,1);wa[k]=af(x,y-(1-rs)*8,rs)}
   return{wa,be,fx,fy}}
-function verfWater(el,forceer){const cv=el.querySelector('.wv'),T=totals(),ls=waterLijst('last');if(!cv||!el.clientWidth)return;const dk=(getComputedStyle(document.body).color.match(/\d+/g)||[0])[0]>128,klein=el.id!=='vijver',sm=innerWidth<861||klein,D=Math.min(sm?2:1.5,devicePixelRatio||1);
-  const x0=sm?-24:-Math.ceil(el.offsetLeft+4),W=(sm?424:Math.min(424,el.parentNode.clientWidth-el.offsetLeft))-x0,p=!T.inkomen&&!T.lasten?.42:peil(T),sig=[x0,W,dk,themaNu,SEIZOEN,$('[data-tijd]')?.dataset.tijd,D,T.inkomen,T.lasten,...ls.map(l=>l.v)].join();if(cv.dataset.sig===sig&&!forceer)return;cv.dataset.sig=sig;
-  const lp=loopVan(T,ls),F=peilveld(lp,p,x0,W),P=VERF(THEMAS.find(x=>x.k===themaNu)||THEMAS[0],dk),H=o=>typeof o==='string'?hx(o):o.map(hx),L=H(P.l),G=H(P.g),n8=P.nacht,zand=!!P.soort,w=Math.round(W*D),h=Math.round(RH*D),c=cv.getContext('2d'),g=geluk('water');
+let doekMaat=null;
+function verfWater(el,forceer){const cv=el.querySelector('.wv'),T=totals();const klein=el.id!=='vijver';if(!cv||!el.clientWidth||!doekSig&&!klein)return;const dk=(getComputedStyle(document.body).color.match(/\d+/g)||[0])[0]>128,breed=!klein&&$('#scene').clientWidth>560,D=Math.min(breed?1.5:2,devicePixelRatio||1);
+  const rx=breed?228:174,x0=breed?-90:-24,W=breed?580:448,p=el._p??(!T.inkomen&&!T.lasten?.6:peil(T)),sig=[W,D,p,doekSig].join();if(cv.dataset.sig===sig&&!forceer)return;cv.dataset.sig=sig;
+  const F=peilveld(p,x0,W,rx),P=VERF(THEMAS.find(x=>x.k===themaNu)||THEMAS[0],dk),H=o=>typeof o==='string'?hx(o):o.map(hx),L=H(P.l),G=H(P.g),n8=P.nacht,zand=!!P.soort,w=Math.round(W*D),h=Math.round(RH*D),c=cv.getContext('2d'),g=geluk('vijver');
   for(const q of[cv,el.querySelector('.wg')]){q.width=w;q.height=h;q.style.cssText=`left:${x0}px;width:${W}px;height:${RH}px`}
-  const grs=mx(G[0],G[1],.62),aarde=P.sn?(n8?[62,82,100]:[150,170,190]):n8?[34,34,30]:zand?[150,116,78]:[92,74,50],diep=n8?mx([9,27,40],L[0],.25):mx([28,72,82],L[0],.22),mid=n8?mx([24,54,70],L[1],.35):mx(P.sn?[74,130,156]:[66,122,136],L[1],.38),lucht=n8?mx(L[1],L[2],.4):mx(L[1],L[2],.35),oev=mx(aarde,grs,.35),ondiep=mx(aarde,mid,n8?.45:.4),sneeuw=n8?[128,150,168]:[250,250,250];
+  const grs=mx(G[0],G[1],.62),diep=mx(n8?[13,30,48]:P.sn?[52,88,116]:zand?[34,104,122]:[36,78,84],L[0],.14),bodem=n8?[42,52,58]:P.sn?[150,164,172]:zand?[196,176,128]:[136,124,92],nat=n8?mx(grs,[14,20,26],.55):P.sn?[164,184,202]:zand?mx(G[1],[140,112,70],.45):mx(grs,[74,66,42],.55),sneeuw=n8?[128,150,170]:[250,251,253];
   if(klein){const q=el.closest('#gkWater');if(q)q.style.background=`linear-gradient(transparent 14%,${css(G[0])} 14%,${css(grs)})`}
+  /* spiegelbeeld: het geschilderde landschap ondersteboven, klein getekend zodat het vanzelf zacht wordt */
+  const dc=$('#doek'),sc=$('#scene'),sp=document.createElement('canvas'),sw=Math.ceil(W/3),sh=60;sp.width=sw;sp.height=sh;if(doekSig&&sc.clientWidth)doekMaat={w:sc.clientWidth,d:dc.width/sc.clientWidth,hor:sc.clientHeight-(parseFloat(getComputedStyle($('#tuin')).bottom)||168)-82,dk};
+  const q=sp.getContext('2d',{willReadFrequently:true}),M=doekMaat;q.imageSmoothingQuality='high';q.translate(0,sh);q.scale(1,-1);
+  if(M&&M.dk===dk){const hoog=Math.min(M.hor-10,250),sx=klein||W>M.w?0:Math.max(0,el.offsetLeft+x0);q.drawImage(dc,sx*M.d,(M.hor-hoog)*M.d,Math.min(W,M.w-sx)*M.d,hoog*M.d,0,0,sw,sh)}
+  else{const l=q.createLinearGradient(0,0,0,sh);l.addColorStop(0,css(L[0]));l.addColorStop(.6,css(L[1]));l.addColorStop(1,css(L[2]));q.fillStyle=l;q.fillRect(0,0,sw,sh)}
+  const sd=q.getImageData(0,0,sw,sh).data;
+  const spie=(x,v)=>{x=x*(sw-1);v=v*(sh-1);x=x<0?0:x>sw-1.01?sw-1.01:x;v=v<0?0:v>sh-1.01?sh-1.01:v;const X=x|0,Y=v|0,a=x-X,b=v-Y,o=(Y*sw+X)*4,e=o+sw*4,R=[0,0,0];for(let i=0;i<3;i++)R[i]=(sd[o+i]*(1-a)+sd[o+4+i]*a)*(1-b)+(sd[e+i]*(1-a)+sd[e+4+i]*a)*b;return R};
   const s=(A,x,y)=>{x=x<0?0:x>W-1.01?W-1.01:x;y=y<0?0:y>RH-1.01?RH-1.01:y;const X=x|0,Y=y|0,u=x-X,v=y-Y,k=Y*W+X;return(A[k]*(1-u)+A[k+1]*u)*(1-v)+(A[k+W]*(1-u)+A[k+W+1]*u)*v};
-  const im=c.createImageData(w,h),dt=im.data;
-  for(let J=0,o=0;J<h;J++)for(let I=0;I<w;I++,o+=4){const x=I/D,y=J/D,b=s(F.be,x,y);if(b<-12)continue;const a=s(F.wa,x,y),X=x+x0;let k,al=1;
-    if(a>0){/* water: ondiep aan de kant, diep in het midden, met doffe weerspiegeling */
-      const boven=1-glad(-3,8,s(F.wa,x,y-9)),onder=1-glad(-2,6,s(F.wa,x,y+5)),vert=wolkig(X/17+20+ruis(X/9,y/5)*.25,y/38),rim=ruis(X/19,y/1.9)*.6+ruis(X/8+5,y/1.1)*.4,d=glad(0,11,a);
-      k=mx(ondiep,mid,glad(0,4.5,a));k=mx(k,diep,d*.62);k=mx(k,lucht,(.22+.32*glad(.34,.7,vert))*glad(1,9,a)*(1-boven*.8));
-      k=mx(k,mx(grs,[14,34,30],.62),boven*.66);k=mx(k,rim>.5?lucht:diep,Math.abs(rim-.5)*.62*glad(1,5,a));k=mx(k,aarde,onder*.16);
-      if(P.sn){const ijs=(1-glad(0,3.5+3*ruis(X/11,y/7),a));k=mx(k,sneeuw,ijs*.62)}
-      const rnd=(1-glad(.2,1.3,a));if(ruis(X/6,y/4+9)>.45)k=mx(k,P.sn?sneeuw:lucht,rnd*.5);al=glad(0,.7,a)*.999+.001}
-    else{/* oever: aan de overkant zie je de wand, aan deze kant groeit het gras tot de rand */
-      const wand=glad(-1.5,3,s(F.be,x,y+6)),bed=glad(-.5,2.5,b),ko=wolkig(X/5,y/4);k=mx(oev,mx(aarde,[20,18,14],.42),wand*.75);k=mx(k,mx(aarde,[255,240,210],.25),(ko-.5)*.7);
-      if(bed>0)k=mx(k,mx(mx(aarde,[30,26,20],.25),[225,205,170],(ko-.42)*.7),bed);
-      if(P.sn)k=mx(k,b>-1&&bed<.4?mx(sneeuw,[120,150,180],wand*.75):sneeuw,.62);al=Math.max(bed,glad(-6.5-4*ko,-.4,b)*(.35+.65*wand));if(P.sn)al*=.96}
-    if(a>0&&a<.7){const e=mx(aarde,P.sn?[90,120,146]:[18,18,14],.4);k=mx(P.sn?sneeuw:e,k,al);al=1}
-    dt[o]=k[0];dt[o+1]=k[1];dt[o+2]=k[2];dt[o+3]=al*255*Math.min(1,(W-x)/14)}
+  const im=c.createImageData(w,h),dt=im.data,top=MID[1]-48;
+  for(let J=0,o=0;J<h;J++)for(let I=0;I<w;I++,o+=4){const x=I/D,y=J/D,b=s(F.be,x,y);if(b<-7)continue;const a=s(F.wa,x,y),X=x+x0,v=(y-top)/96;let k,al;
+    /* de kant: aan de overkant een dun donker randje, dichtbij loopt de grond zacht af */
+    const voor=glad(.3,.8,v);k=mx(nat,mx(bodem,grs,.45*(1-glad(2,16,b))),glad(-1,5,b)*.75);k=mx(k,nat,.5*glad(-7,0,a)+(ruis(X/7,y/3)-.5)*.3*glad(0,4,b));if(P.sn)k=mx(k,sneeuw,.35+.4*voor);al=glad(-(1.2+2.4*voor),.6,b)*(b<0?.7:1);
+    if(b>0)al=1;
+    if(a>-.8){const r=ruis(X/30+4,y/2.1)-.5,r2=ruis(X/11,y/1.3+30)-.5,m=(1+v)*.008;let z=spie(x/W+(r*1.6+r2*.6)*m,v*.98+(r*.05+r2*.02)*(.4+v));
+      z=mx(z,n8?[34,66,98]:zand?[72,164,182]:P.sn?[104,156,190]:[78,150,178],['avond','droom','sterren'].includes(themaNu)?.08:.3);z=mx(z,diep,(n8?.2:.1)+.36*glad(.15,1.05,v));z=mx(z,bodem,(1-glad(0,9,a))*.42*voor);z=mx(z,diep,(1-glad(0,6,a))*.5*(1-voor));
+      z=mx(z,[255,255,255],(1-glad(.2,1.5,a))*voor*(n8?.12:.3));const e=glad(-.8,.5,a);k=mx(k,z,e);al=Math.max(al,e)}
+    dt[o]=k[0];dt[o+1]=k[1];dt[o+2]=k[2];dt[o+3]=al*255}
   c.setTransform(1,0,0,1,0,0);c.putImageData(im,0,0);c.setTransform(D,0,0,D,0,0);c.lineCap='round';
-  /* stenen en gras precies op de rand, van achter naar voren */
-  const rand=[];for(let j=4;j<RH-1;j++)for(let i=2;i<W-2;i++){const b=F.be[j*W+i];if(b>-2.6&&b<.2){const ny=F.be[(j-2>0?j-2:0)*W+i]-b;if(g()<(ny>0?.36:.2))rand.push([i,j,ny>0?1:0,g()])}}
-  const tint=P.sn?[[150,136,106],[186,176,150],[240,243,246]].map(k=>n8?mx(k,[44,62,78],.6):k):[mx(G[1],[18,42,28],.5),G[1],mx(G[1],G[0],.6),mx(G[0],n8?[130,160,130]:[246,238,160],.4)];
-  const steen=(x,y,r)=>{const b=P.sn?[126,134,142]:[132,128,116],q=n8?.55:0,K=v=>css(mx(mx(b,[255,250,238],v),[22,34,44],q));c.fillStyle='rgba(14,24,22,.3)';c.beginPath();c.ellipse(x-r*.12,y+r*.34,r*1.12,r*.46,0,0,7);c.fill();const m=g()*.5,vorm=(sx,sy,u)=>{c.beginPath();for(let i=0;i<=9;i++){const a=i/9*6.283,q=1+.13*Math.sin(a*2+m*9)+.08*Math.sin(a*3+m*20),X=x+Math.cos(a)*r*sx*q+u*r*.12,Y=y-r*.1+Math.sin(a)*r*sy*q-u*r*.14;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath();c.fill()};c.lineJoin='round';
-    const gr=c.createLinearGradient(x+r*.5,y-r*.7,x-r*.4,y+r*.5);gr.addColorStop(0,K(.42));gr.addColorStop(.45,K(.05));gr.addColorStop(1,css(mx(mx(b,[24,28,30],.55),[14,24,34],q)));c.fillStyle=gr;vorm(1,.66,0);if(P.sn){c.fillStyle=css(sneeuw,.95);c.beginPath();c.ellipse(x+r*.05,y-r*.44,r*.74,r*.3,0,3.14,6.283);c.fill()}};
-  let st=0;for(const[i,j,na,q]of rand){const X=i+x0,dp=.62+.5*j/RH;
-    if(q<.012&&st<60){st++;const r=(2+g()*3.6)*dp;steen(i,j,r);if(g()<.6)steen(i+r*1.3,j+r*.3,r*.55)}
-    else if(q<(P.sn?.34:zand?.3:.95)&&wolkig(X/17,j/12)>.33){const lang=wolkig(X/23+8,j/18)>.56?1.5:1,H=(na?6.5:3.6)*dp*(.6+g()*.8)*lang,b=(g()-.42)*H*.8,y=j+(na?2.4:.6);c.strokeStyle=css(tint[(g()*tint.length)|0],.92);c.lineWidth=.6+dp*.45;c.beginPath();c.moveTo(i,y);c.quadraticCurveTo(i+b*.15,y-H*.6,i+b,y-H);c.stroke()}
-    if(P.bl.length&&na&&g()<.018){c.fillStyle=css(hx(P.bl[(g()*P.bl.length)|0]),.95);c.beginPath();c.ellipse(i,j-4*dp,1.5*dp,1.1*dp,0,0,7);c.fill()}}
-  /* riet en lisdodde bij de vijver */
-  const riet=(x,y,n,S)=>{for(let i=0;i<n;i++){const bx=x-x0+(g()-.5)*20*S,H=(24+g()*24)*S,b=(g()-.45)*H*.42,k=P.sn?mx([158,140,104],n8?[40,56,72]:[210,200,180],g()*.5):mx(tint[0],tint[2],g());c.strokeStyle=css(k,.96);c.lineWidth=(1+g()*.8)*S;c.beginPath();c.moveTo(bx,y+g()*3);c.quadraticCurveTo(bx+b*.1,y-H*.6,bx+b,y-H);c.stroke();if(i%4===1){c.strokeStyle=css(n8?[62,48,40]:[104,70,46]);c.lineWidth=3.1*S;c.beginPath();c.moveTo(bx+b*.82,y-H*.86);c.lineTo(bx+b*.97,y-H*1.02);c.stroke()}}};
-  riet(384,92,17,1.05);riet(214,139,9,.75);
-  if(!P.sn&&p>.12&&!zand)for(const[x,y,r]of[[344,119,8],[360,112,5.5],[333,126,5],[262,84,4.5]]){const X=x-x0;if(s(F.wa,X,y)<4)continue;c.fillStyle='rgba(8,26,30,.28)';c.beginPath();c.ellipse(X-.6,y+1.2,r,r*.42,0,0,7);c.fill();const gr=c.createLinearGradient(X-r,y,X+r,y-2);gr.addColorStop(0,css(mx(tint[0],[60,110,70],.4)));gr.addColorStop(1,css(mx(tint[2],n8?[60,90,70]:[170,200,120],.3)));c.fillStyle=gr;c.beginPath();c.moveTo(X,y);c.ellipse(X,y,r,r*.42,0,.35,6.1);c.closePath();c.fill();
-    if(r===7){for(const[a,q]of[[-.9,.8],[.9,.8],[-.45,1],[.45,1],[0,1.1]]){c.save();c.translate(X-2,y-.6);c.rotate(a);c.fillStyle=css(mx(n8?[150,138,152]:[252,240,242],[226,150,172],Math.abs(a)*.35));c.beginPath();c.ellipse(0,-3.4*q,1.5,3.6*q,0,0,7);c.fill();c.restore()}}}
-  stroomGL(el,F,W,{licht:n8?[150,180,196]:mx(lucht,[255,255,255],.62),donker:mx(diep,[6,24,32],.45),k:n8?.5:1})}
+  /* weinig, maar raak: riet links achter, een plukje rechts, een paar stenen vooraan */
+  const tint=P.sn?[[150,132,98],[184,168,132],[206,196,170]].map(k=>n8?mx(k,[44,62,78],.6):k):zand?[mx([112,120,66],grs,.2),mx([150,146,86],grs,.2),[186,172,110]].map(k=>n8?mx(k,[34,44,52],.5):k):[mx(G[1],[18,42,28],.45),mx(G[1],[60,90,46],.3),mx(G[0],n8?[110,140,110]:[214,214,130],.3)];
+  const rand=(hk)=>{let r=0;const cx=MID[0]-x0;for(r=10;r<300;r++)if(s(F.be,cx+Math.cos(hk)*r,MID[1]+Math.sin(hk)*r)<0)break;return[cx+Math.cos(hk)*r,MID[1]+Math.sin(hk)*r]};
+  const riet=(x,y,n,S,br)=>{const L=[];for(let i=0;i<n;i++)L.push([x+(g()+g()-1)*br,y+(g()-.5)*5,(20+g()*34)*S,(g()-.42)*.42,g(),i%5===1]);L.sort((a,b)=>a[1]-b[1]);
+    for(const sg of[1,-1])for(const[bx,by,H,h,t,sig]of L){const b=h*H,Y=by-H*(sg>0?-.55:1),m=by-(sg>0?-.3:.6)*H,k=mx(tint[0],tint[t>.6?2:1],t);c.strokeStyle=css(k,sg>0?.2:.97);c.lineWidth=(.9+t*.9)*S;c.beginPath();c.moveTo(bx,by);c.quadraticCurveTo(bx+b*.12,m,bx+b,Y);if(sg<0||s(F.wa,bx+b*.5,by+H*.3)>2)c.stroke();
+      if(sig&&sg<0){c.strokeStyle=css(n8?[66,52,44]:[112,76,50]);c.lineWidth=3.2*S;c.beginPath();c.moveTo(bx+b*.86,by-H*.86);c.lineTo(bx+b*.98,by-H*1.0);c.stroke()}}};
+  const steen=(x,y,r)=>{const b=P.sn?[132,140,148]:zand?[168,152,126]:[138,136,126],q=n8?.58:0,K=v=>css(mx(mx(b,v>0?[250,247,236]:[40,46,50],Math.abs(v)),[24,36,48],q));c.fillStyle='rgba(16,26,26,.22)';c.beginPath();c.ellipse(x-r*.1,y+r*.3,r*1.15,r*.34,0,0,7);c.fill();const gr=c.createLinearGradient(x+r*.4,y-r*.7,x-r*.3,y+r*.4);gr.addColorStop(0,K(.38));gr.addColorStop(.5,K(0));gr.addColorStop(1,K(-.42));c.fillStyle=gr;c.beginPath();c.moveTo(x-r,y+r*.2);c.bezierCurveTo(x-r*1.02,y-r*.42,x-r*.4,y-r*.74,x+r*.12,y-r*.66);c.bezierCurveTo(x+r*.72,y-r*.58,x+r*1.06,y-r*.1,x+r*.96,y+r*.22);c.bezierCurveTo(x+r*.5,y+r*.42,x-r*.6,y+r*.42,x-r,y+r*.2);c.fill();
+    if(P.sn){c.fillStyle=css(sneeuw);c.beginPath();c.moveTo(x-r*.86,y-r*.2);c.bezierCurveTo(x-r*.6,y-r*.86,x+r*.6,y-r*.92,x+r*.88,y-r*.14);c.bezierCurveTo(x+r*.4,y-r*.42,x-r*.2,y-r*.2,x-r*.86,y-r*.2);c.fill()}};
+  /* gras dat over de rand valt, zodat de kant nooit een streep is */
+  if(!zand)for(let i=0;i<(P.sn?70:rx*3.4);i++){const hk=g()*6.283,[x,y]=rand(hk),vr=Math.sin(hk),yy=y+(vr>0?1.5+g()*2.5:.5-g()*1.5),H=(vr>0?5+g()*6:2.5+g()*3.5)*(P.sn?1.1:1),b=(g()-.45)*H*.9;c.strokeStyle=css(tint[(g()*3)|0],P.sn?.7:.9);c.lineWidth=.7+g()*.6;c.beginPath();c.moveTo(x,yy);c.quadraticCurveTo(x+b*.15,yy-H*.6,x+b,yy-H);c.stroke()}
+  let[a,b]=rand(-2.93);riet(a+5,b+2,24,1.02,17);[a,b]=rand(.1);riet(a-2,b+2,10,.7,8);
+  [a,b]=rand(.42);steen(a-10,b-1,7);steen(a+3,b+1,10.5);steen(a+14,b+3,5.5);[a,b]=rand(2.62);steen(a+2,b+1,7.5);steen(a-9,b+2,4.6);
+  if(!P.sn&&!zand&&p>.12)for(const[X0,y,r]of[[262,112,8.5],[279,106,6],[252,103,5],[291,115,4.6]]){const X=X0-x0;if(s(F.wa,X,y)<6)continue;c.fillStyle='rgba(8,26,30,.24)';c.beginPath();c.ellipse(X-.6,y+1.3,r,r*.36,0,0,7);c.fill();const gr=c.createLinearGradient(X-r,y,X+r,y-2);gr.addColorStop(0,css(n8?[30,58,48]:[62,104,66]));gr.addColorStop(1,css(n8?[56,88,70]:[126,160,92]));c.fillStyle=gr;c.beginPath();c.moveTo(X,y);c.ellipse(X,y,r,r*.36,0,.35,6.1);c.closePath();c.fill()}
+  stroomGL(el,F,W,{licht:n8?[176,200,220]:[255,255,255],donker:diep,k:n8?.5:.9})}
 /* het bewegende water: rimpels die met de stroom meelopen (WebGL); zonder WebGL blijft het geschilderde water gewoon staan */
 const VS='attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
 const FS=`precision highp float;varying vec2 v;uniform sampler2D m;uniform vec2 s;uniform float t,k;uniform vec3 l,d;
 float h(vec2 p){p=fract(p*vec2(.1031,.1137));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float lic(vec2 p,vec2 f,float g){float r=0.;for(int i=-3;i<=3;i++){vec2 q=p+f*float(i)*2.6-f*g;r+=n(q*vec2(.36,.62))*.62+n(q*vec2(.85,1.3)+7.)*.38;}return r/7.;}
-void main(){vec4 c=texture2D(m,v);float a=c.b*40.-8.;if(a<.2){gl_FragColor=vec4(0.);return;}vec2 f=c.rg*2.-1.;float sp=length(f);vec2 e=sp>.02?f/max(sp,.02):vec2(1.,0.);vec2 p=v*s;
-float w=.18+sp,T=t*.22,p0=fract(T),p1=fract(T+.5);float r=mix(lic(p,e,p0*58.*w),lic(p+31.,e,p1*58.*w),abs(p0*2.-1.));
-float rand=smoothstep(.2,2.6,a),li=smoothstep(.535,.66,r)*.5*rand,ds=smoothstep(.46,.35,r)*.3*rand,sch=(1.-smoothstep(.4,2.2,a))*smoothstep(.5,.6,r)*.55;
-float gl=smoothstep(.8,.96,n(p*vec2(.5,1.1)+vec2(t*.5,0.)))*smoothstep(.55,.62,r)*.5;float A=clamp(li+sch+gl,0.,.8)*k;float B=ds*k*(1.-A);gl_FragColor=vec4(l*A+d*B,A+B);}`;
+float lic(vec2 p,vec2 f,float g){float r=0.;vec2 z=vec2(-f.y,f.x);for(int i=-3;i<=3;i++){vec2 q=p+f*(float(i)*3.6-g);r+=n(vec2(dot(q,f)*.1,dot(q,z)*.34)+q*.04);}return r/7.;}
+void main(){vec4 c=texture2D(m,v);float a=c.b*40.-8.;if(a<.4){gl_FragColor=vec4(0.);return;}vec2 f=c.rg*2.-1.;float sp=length(f);vec2 e=sp>.02?f/max(sp,.02):vec2(1.,0.);vec2 p=v*s;
+float w=.2+sp,T=t*.16,p0=fract(T),p1=fract(T+.5);float r=mix(lic(p,e,p0*70.*w),lic(p+31.,e,p1*70.*w),abs(p0*2.-1.));
+float stil=1.-smoothstep(.3,.75,sp),rand=smoothstep(1.,5.,a);
+float li=smoothstep(.54,.74,r)*.42*rand*(1.-stil);
+vec2 u=vec2(p.x*.045+sin(p.y*.21+t*.35)*.35,p.y*.42-t*.12);float rp=n(u)*.6+n(u*2.1+vec2(t*.1,5.))*.4;
+li+=smoothstep(.62,.8,rp)*.2*rand*stil;float ds=smoothstep(.4,.24,rp)*.1*rand*stil;
+float gl=smoothstep(.86,.98,n(p*vec2(.22,.8)+vec2(t*.3,-t*.2)))*.22*rand;
+float A=clamp(li+gl,0.,.75)*k;float B=ds*k*(1.-A);gl_FragColor=vec4(l*A+d*B,A+B);}`;
 function stroomGL(el,F,W,kl){const cv=el.querySelector('.wg');let o=cv._o;
   if(!o){const g=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false,powerPreference:'low-power'});if(!g)return;const mk=(ty,src)=>{const s=g.createShader(ty);g.shaderSource(s,src);g.compileShader(s);return s},pr=g.createProgram();g.attachShader(pr,mk(g.VERTEX_SHADER,VS));g.attachShader(pr,mk(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return;
     g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const[q,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,q,v);
@@ -1285,19 +1279,51 @@ function stroomGL(el,F,W,kl){const cv=el.querySelector('.wg');let o=cv._o;
     const lus=n=>{if(!cv.isConnected){g.getExtension('WEBGL_lose_context')?.loseContext();return}requestAnimationFrame(lus);if(!o.zicht||document.hidden||n-o.vorig<30||stil()&&!o.vers)return;o.vorig=n;o.vers=false;g.uniform1f(o.ut,n/1000%3600);g.drawArrays(g.TRIANGLES,0,3)};requestAnimationFrame(lus)}
   const{g}=o,n=W*RH,b=new Uint8Array(n*4);for(let i=0;i<n;i++){b[i*4]=F.fx[i]*127+128;b[i*4+1]=F.fy[i]*127+128;b[i*4+2]=Math.max(0,Math.min(255,(F.wa[i]+8)/40*255));b[i*4+3]=255}
   g.viewport(0,0,cv.width,cv.height);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,W,RH,0,g.RGBA,g.UNSIGNED_BYTE,b);o.ut=o.u('t');g.uniform2f(o.u('s'),W,RH);g.uniform1f(o.u('k'),kl.k);g.uniform3fv(o.u('l'),kl.licht.map(x=>x/255));g.uniform3fv(o.u('d'),kl.donker.map(x=>x/255));o.vers=true}
-function waterHtml(T,oud,knop){
-  const ls=waterLijst('last'),over=T.inkomen-T.lasten,lp=loopVan(T,ls),tk=TAK[ls.length]||[];
-  const el=(id,k,naam,kl,st,bin,v)=>knop?`<button type="button" id="w-${esc(id)}" class="${kl}" data-water="${k}" data-wid="${esc(id)}" aria-label="${esc(naam+', '+eur(v)+' per maand')}" style="${st}">${bin}</button>`:`<span class="${kl}" style="${st}">${bin}</span>`;
-  const b=(kop,bedrag)=>`<small>${kop}</small><b>${esc(bedrag)}</b>`,pl=(x,y)=>`left:${f1(x/4)}%;top:${f1(y/RH*100)}%`;
-  return{wolken:'',vijver:`<canvas class="wv" aria-hidden="true"></canvas><canvas class="wg" aria-hidden="true"></canvas>${knop?prijsWater():''}<svg viewBox="0 0 400 ${RH}" aria-hidden="true">${ls.map((l,i)=>`<path class="tik-p" data-water="last" data-wid="${esc(l.id)}" d="M${lp.tak[i].slice(8).map(p=>f1(p[0])+' '+f1(p[1])).join('L')}" stroke-width="${f1(lp.tak[i][0][2]*2+18)}"/>`).join('')}</svg>`
-    +(T.inkomen?el('in','in','Komt binnen','bord wb in',pl(52,40),b('Inkomen',eur0(T.inkomen)),T.inkomen):knop?`<button type="button" class="bord wb leegw" id="w-leeg" data-nieuw="baan" style="${pl(120,46)}">Vul je inkomen in</button>`:'')
-    +(T.inkomen?el('vijver','vijver',over<0?'Je komt tekort':'Dit houd je over','bord wb'+(over<0?' uit':' over'),pl(POEL[0]+18,34),b(over<0?'Tekort':'Blijft over',eur0(Math.abs(over))),Math.abs(over)):'')
-    +ls.map((l,i)=>el(l.id,'last',l.naam,'bord wb uit',pl(tk[i][1],180),b(esc(l.kort),'−'+eur0(l.v)),l.v)).join('')}}
+function waterHtml(T,oud,knop){const over=T.inkomen-T.lasten,pl=x=>`left:${f1(x/4)}%;top:${f1(181/RH*100)}%`;
+  const el=(id,naam,kl,x,kop,v)=>{const st=pl(x),bin=`<small>${kop}</small><b>${esc(eur0(v))}</b>`;return knop?`<button type="button" id="w-${id}" class="bord wb ${kl}" data-s="${id}" data-water="${id}" data-wid="${id}" aria-label="${esc(naam+', '+eur(v)+' per maand')}" style="${st}">${bin}</button>`:`<span class="bord wb ${kl}" data-s="${id}" style="${st}">${bin}</span>`},teken=(x,t)=>`<i class="somt" aria-hidden="true" style="${pl(x)}">${t}</i>`;
+  /* onder de vijver staat gewoon de som: inkomen min vaste lasten is wat je overhoudt */
+  let h='';if(T.inkomen)h=T.lasten?el('in','Komt binnen','in',62,'Inkomen',T.inkomen)+teken(131,'−')+el('uit','Vaste lasten','uit',200,'Vaste lasten',T.lasten)+teken(269,'=')+el('vijver',over<0?'Je komt tekort':'Dit houd je over',over<0?'uit':'over',338,over<0?'Tekort':'Blijft over',Math.abs(over)):el('in','Komt binnen','in',200,'Inkomen',T.inkomen);
+  else if(knop)h=`<button type="button" class="bord wb leegw" id="w-leeg" data-nieuw="baan" style="${pl(200)}">Vul je inkomen in</button>`;
+  return{wolken:'',vijver:`<canvas class="wv" aria-hidden="true"></canvas><canvas class="wg" aria-hidden="true"></canvas>${knop?prijsWater():''}<canvas class="we" aria-hidden="true"></canvas>${h}`}}
+/* wat er met je geld gebeurt: inkomen valt als zachte regen en vult de vijver, vaste lasten gaan er als druppels uit en het water zakt */
+const even=t=>new Promise(k=>setTimeout(k,t));
+function zetPeil(el,p){const cv=el.querySelector('.wv');if(!cv)return;const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;o.className='wo';o.style.cssText=cv.style.cssText;o.getContext('2d').drawImage(cv,0,0);el._p=p;verfWater(el);cv.after(o);requestAnimationFrame(()=>requestAnimationFrame(()=>{o.style.opacity=0}));setTimeout(()=>o.remove(),620)}
+function telBord(el,s,van,naar,ms){const b=el.querySelector(`[data-s="${s}"] b`);if(!b)return;const t0=performance.now(),f=n=>{const u=Math.min(1,(n-t0)/ms),e=1-(1-u)**3;b.textContent=eur0(u<1?Math.round(van+(naar-van)*e):naar);if(u<1&&b.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>{if(b.isConnected)b.textContent=eur0(naar)},ms+80)}
+function druppels(el,soort){const cv=el.querySelector('.we');if(!cv)return;const D=Math.min(2,devicePixelRatio||1),HB=120,c=cv.getContext('2d'),breed=el.id==='vijver'&&$('#scene').clientWidth>560,x0=breed?-90:-24,W=breed?580:448,R=breed?200:148,dk=(getComputedStyle(document.body).color.match(/\d+/g)||[0])[0]>128,k=dk?'190,214,236':'70,128,168',L=[],T=[],nr=cv._nr=(cv._nr||0)+1;
+  cv.width=W*D;cv.height=(RH+HB)*D;cv.style.cssText=`left:${x0}px;top:${-HB}px;width:${W}px;height:${RH+HB}px`;
+  const plek=()=>{const a=Math.random()*6.283,r=Math.sqrt(Math.random())*.78;return[MID[0]+Math.cos(a)*R*r,MID[1]+4+Math.sin(a)*34*r]};
+  if(soort==='regen')for(let i=0;i<(breed?120:84);i++){const[x,y]=plek();L.push({x,y,t:Math.random()*2300,d:430+Math.random()*160})}
+  else for(let i=0;i<15;i++){const[x,y]=plek();L.push({x,y,t:i*125,d:820,ex:MID[0]+(Math.random()-.5)*56})}
+  const t0=performance.now(),eind=soort==='regen'?3900:3500;
+  const lus=n=>{if(cv._nr!==nr||!cv.isConnected)return;const t=n-t0;c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,RH+HB);if(t>eind)return;c.translate(-x0,HB);c.lineCap='round';
+    for(const q of L){const u=(t-q.t)/q.d;if(u<0)continue;
+      if(soort==='regen'){if(u<1){const y=q.y-(1-u)*150,g=Math.min(1,u*3);const s=c.createLinearGradient(0,y-13,0,y);s.addColorStop(0,`rgba(${k},0)`);s.addColorStop(1,`rgba(${k},${.75*g})`);c.strokeStyle=s;c.lineWidth=1.5;c.beginPath();c.moveTo(q.x+1.6-(1-u)*-10,y-13);c.lineTo(q.x+(1-u)*10,y);c.stroke()}else if(!q.r){q.r=1;T.push([q.x,q.y,t,1])}}
+      else{if(!q.r){q.r=1;T.push([q.x,q.y,t,.8])}if(u<1){const e=u*u*(3-2*u),x=q.x+(q.ex-q.x)*e,y=q.y+(158-q.y)*e-Math.sin(u*3.14)*30,r=4.2*(1-.35*u),al=Math.min(1,u*5)*(u>.86?(1-u)/.14:1);c.fillStyle=`rgba(${dk?'120,176,216':'62,134,178'},${.95*al})`;c.beginPath();c.moveTo(x,y-r*2);c.bezierCurveTo(x+r*.5,y-r*1.1,x+r,y-r*.5,x+r,y);c.arc(x,y,r,0,3.1416);c.bezierCurveTo(x-r,y-r*.5,x-r*.5,y-r*1.1,x,y-r*2);c.fill();c.fillStyle=`rgba(255,255,255,${.6*al})`;c.beginPath();c.ellipse(x-r*.35,y,r*.22,r*.42,.3,0,7);c.fill()}}}
+    for(const[x,y,s,m]of T){const u=(t-s)/1050;if(u>1)continue;for(const v of[0,.28]){const w=u-v;if(w<=0)continue;c.strokeStyle=`rgba(255,255,255,${.62*(1-u)*m})`;c.lineWidth=1.1;c.beginPath();c.ellipse(x,y,2+w*19,(2+w*19)*.3,0,0,7);c.stroke()}}
+    requestAnimationFrame(lus)};requestAnimationFrame(lus)}
+/* stappen: [soort, nieuwe stand, bordje, van, naar] */
+async function speelVijver(el,stappen,start){const nr=el._nr=(el._nr||0)+1,ok=()=>el._nr===nr&&el.isConnected&&el.clientWidth>0;
+  if(stil()||!el.clientWidth){el._p=null;verfWater(el);return}
+  if(start!=null){el._p=start;verfWater(el)}
+  for(const[s,p,b,van,naar]of stappen){if(!ok())break;if(s)druppels(el,s);await even(s==='uit'?650:s?500:60);if(!ok())break;
+    const q=el.querySelector(`[data-s="${b}"]`);if(q){q.classList.remove('tik');void q.offsetWidth;q.classList.add('tik');setTimeout(()=>q.classList.remove('tik'),500)}
+    if(van!=null)telBord(el,b,van,naar,1500);const v0=el._p??peil(totals()),n=Math.max(2,Math.min(5,Math.round(Math.abs(p-v0)*12)));
+    for(let i=1;i<=n;i++){if(!ok())break;zetPeil(el,v0+(p-v0)*i/n);await even(1900/n)}
+    await even(s==='uit'?250:450)}
+  if(el._nr===nr){el._p=null;if(el.isConnected)verfWater(el)}}
+/* van de vorige stand naar de nieuwe */
+let vijverOud=null;
+function vijverStap(el,oud,T){const p=peil(T);if(!T.inkomen||stil()){el._p=null;verfWater(el);return}
+  if(!oud||!oud.in){speelVijver(el,[['regen',1,'in',0,T.inkomen],...(T.lasten?[['uit',p,'uit',0,T.lasten]]:[])],.04);return}
+  if(oud.in===T.inkomen&&oud.uit===T.lasten){verfWater(el);return}
+  const s=T.inkomen>oud.in?'regen':T.lasten>oud.uit?'uit':'',b=T.inkomen!==oud.in?'in':'uit';
+  speelVijver(el,[[s,p,b,b==='in'?oud.in:oud.uit,b==='in'?T.inkomen:T.lasten]],oud.p)}
+$('#scene').addEventListener('click',e=>{const b=e.target.closest('#vijver [data-s]');if(!b||stil())return;const T=totals(),el=$('#vijver'),p=peil(T);if(b.dataset.s==='in')speelVijver(el,[['regen',1,'in'],['',p,'']]);if(b.dataset.s==='uit')speelVijver(el,[['uit',p,'uit']],1)});
 const waterNu=()=>({p:peil(totals()),ids:[...waterLijst('baan'),...waterLijst('last')].map(x=>x.id)});
 let waterSig='',waterOud=null;matchMedia('(max-width:860px)').addEventListener('change',()=>renderWater(totals()));
 function renderWater(T){if(!loaded)return;
   const sig=JSON.stringify([innerWidth<861,waterLijst('baan'),waterLijst('last'),geheim,prijsWater().length]);if(sig===waterSig)return;waterSig=sig;
-  const h=waterHtml(T,waterOud,true);$('#wolken').innerHTML=h.wolken;$('#vijver').innerHTML=h.vijver;verfWater($('#vijver'));$('#scene').toggleAttribute('data-regen',!!h.wolken);waterOud=waterNu();toonTak()}
+  const h=waterHtml(T,waterOud,true);$('#wolken').innerHTML=h.wolken;$('#vijver').innerHTML=h.vijver;{const v=vijverOud,z=$('#scene').getBoundingClientRect();vijverOud={in:T.inkomen,uit:T.lasten,p:peil(T)};if(z.height>0&&z.bottom<200&&v){$('#vijver')._p=null;verfWater($('#vijver'))}else vijverStap($('#vijver'),v,T)}$('#scene').toggleAttribute('data-regen',!!h.wolken);waterOud=waterNu();toonTak()}
 /* na een wijziging: laat zien wat er met het water gebeurt */
 let waterVan=null,waterT=0;
 function waterMeld(p,d){if(!waterVan)waterVan={oud:waterNu(),d:{}};const q=waterVan.d[p.id]=waterVan.d[p.id]||{p,d:0};q.d+=d;clearTimeout(waterT);waterT=setTimeout(waterMoment,80)}
@@ -1306,7 +1332,7 @@ function waterMoment(){const w=waterVan;waterVan=null;const m=Object.values(w?.d
   const in_=m.p.soort==='baan',kop=in_?(m.d>0?'Er komt meer binnen':'Er komt minder binnen'):(m.d>0?'Er gaat meer uit, je houdt minder over':'Er gaat minder uit, je houdt meer over');
   $('#gkTekst').innerHTML=`<b>${kop}</b><span>${esc(m.p.naam||EEN[m.p.soort])}: ${esc(sgn(m.d))} per maand</span>`;
   const h=waterHtml(totals(),w.oud,false);$('#gkBoom').hidden=true;$('#gkBoom').innerHTML='';const g=$('#gkWater');g.innerHTML=`<div class="wolken">${h.wolken}</div><div class="vijver">${h.vijver}</div>`;g.hidden=false;
-  const gk=$('#groeik');gk.classList.remove('groeit','nat');gk.hidden=false;verfWater(g.querySelector('.vijver'));void gk.offsetWidth;if(!stil())gk.classList.add('groeit');clearTimeout(weg);weg=setTimeout(()=>{gk.hidden=true;g.innerHTML=''},7500)}
+  const gk=$('#groeik');gk.classList.remove('groeit','nat');gk.hidden=false;{const v=g.querySelector('.vijver'),T=totals(),in_=m.p.soort==='baan',o={in:T.inkomen-(in_?m.d:0),uit:T.lasten-(in_?0:m.d)};o.p=o.in>0?Math.max(0,Math.min(1,(o.in-o.uit)/o.in)):0;vijverStap(v,o,T)}void gk.offsetWidth;if(!stil())gk.classList.add('groeit');clearTimeout(weg);weg=setTimeout(()=>{gk.hidden=true;g.innerHTML=''},7500)}
 $('#scene').addEventListener('click',e=>{const b=e.target.closest('[data-water]');if(!b)return;gekozen=[b.dataset.water,b.dataset.wid];toonTak();if(!stil()){b.classList.remove('nieuw','tik');void b.offsetWidth;b.classList.add('tik');setTimeout(()=>b.classList.remove('tik'),500)}});
 /* de uitleg onder de tuin in beeld houden */
 
@@ -1351,7 +1377,7 @@ function renderHero(T){
     :'<p class="none">Voeg je eerste rekening toe, dan zie je hier hoe je geld verdeeld is.</p>';
   let klaar='';try{klaar=localStorage.getItem('stappen')}catch{}
   const ex=soorten().filter(k=>k!=='rekening'&&!inBoom(k).length).map(k=>['boom:'+k,boomT(k).eigen?`Vul je boom ${esc(boomT(k).t)}`:`Vul je ${boomT(k).t.toLowerCase()}`,esc(boomT(k).d),loof(k)[0][2]]);
-  const st=[['rekening','Vul een rekening in','Je betaal- of spaarrekening. Dit wordt je eerste boom.','#b9d3b4',of('rekening')],['baan','Vul je inkomen in','Dit wordt een rivier door je tuin.','#b9d3d1',of('baan')],['last','Vul je vaste lasten in','Zoals huur en telefoon. Dit worden beekjes die van de rivier aftakken.','#e6c3ab',of('last')],['potje','Maak een spaarpotje','Voor een vakantie bijvoorbeeld. Dit wordt een dier.','#e8d7a2',potten()]],af=st.filter(x=>x[4].length),uit=klaar==='weg'||af.length===st.length;
+  const st=[['rekening','Vul een rekening in','Je betaal- of spaarrekening. Dit wordt je eerste boom.','#b9d3b4',of('rekening')],['baan','Vul je inkomen in','Daarmee vult je vijver zich.','#b9d3d1',of('baan')],['last','Vul je vaste lasten in','Zoals huur en telefoon. Dan zie je wat je overhoudt.','#e6c3ab',of('last')],['potje','Maak een spaarpotje','Voor een vakantie bijvoorbeeld. Dit wordt een dier.','#e8d7a2',potten()]],af=st.filter(x=>x[4].length),uit=klaar==='weg'||af.length===st.length;
   const s=$('#stappen');s.hidden=!loaded||uit&&!ex.length;
   const knop=x=>`<button type="button" class="rij" id="s-${esc(x[0])}" ${x[0].startsWith('boom:')?`data-boom="${esc(x[0].slice(5))}"`:`data-nieuw="${x[0]}"`} aria-haspopup="dialog"><i aria-hidden="true" style="background:${x[3]}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span><b>${x[1]}</b><small>${x[2]}</small></span><span></span></button>`;
   s.innerHTML=s.hidden?'':uit?`<h2>Nog in te vullen</h2>${ex.map(knop).join('')}`:T.posten?`<h2>${st.length-af.length===1?'Nog één stap':`Nog ${st.length-af.length} stappen`}</h2>${st.length-af.length>1?'<button type="button" class="btn acc" id="gidsK" data-gids>Stap voor stap verder</button>':st.filter(x=>!x[4].length).map(knop).join('')}${ex.map(knop).join('')}<button type="button" class="link" id="stapWeg">Niet meer tonen</button>`:`<h2>Zo werkt het</h2>${st.map(knop).join('')}`;
@@ -1408,7 +1434,7 @@ const PRIJZEN=[
  {k:'ballon',t:'Luchtballon',eur:2500,vb:'-36 -104 72 108',svg:'<path d="M-8-22L-6-9M8-22L6-9M0-21V-9" stroke="#5d4a39" stroke-width=".8"/><path d="M0-102C21-102 33-87 33-70 33-51 14-37 8-22H-8C-14-37-33-51-33-70-33-87-21-102 0-102z" fill="#b9573f"/><path d="M0-102C11-102 18-87 18-70 18-51 8-37 5-22H-5C-8-37-18-51-18-70-18-87-11-102 0-102z" fill="#e8c98a"/><path d="M0-102C5-102 7-87 7-70 7-51 3-37 2-22H-2C-3-37-7-51-7-70-7-87-5-102 0-102z" fill="#c8674b"/><path d="M-33-72q33 11 66 0-1 7-4 12-29 9-58 0-3-5-4-12z" fill="#3e6a66" opacity=".92"/><path d="M0-102C-21-102-33-87-33-70-33-51-14-37-8-22h5C-10-40-22-52-22-70-22-88-12-99 0-102z" fill="#3a1f22" opacity=".26"/><path d="M12-97C23-91 28-80 27-68 22-80 19-88 12-97z" fill="#fff" opacity=".28"/><path d="M-7-10H7L5.500 2h-11z" fill="#8a6440"/><path d="M-7-10H7v2.500H-7z" fill="#5d4129"/><path d="M-6.400-5H6.400M-6-1.500H6M-3-8V2M0-8V2M3-8V2" stroke="#5d4129" stroke-width=".6"/><path class="vlam" d="M0-13c-2-3-1-5 0-8 1 3 2 5 0 8z" fill="#ffd36b"/>'},
  {k:'molen',t:'Molen',eur:10000,vb:'-48 -118 96 122',svg:'<ellipse cx="-8" cy="0" rx="30" ry="4" fill="#1c2a20" opacity=".25"/><path d="M-17-22H17L20 0H-20z" fill="#7b4a38"/><path d="M3-22H17L20 0H4z" fill="#a0654c"/><path d="M-18-15H18M-19-8H19" stroke="#5c3529" stroke-width=".6" opacity=".7"/><path d="M-4-14H5V0H-4z" fill="#33473f"/><path d="M-4-14q4.500-5 9 0z" fill="#d8cfba"/><path d="M-10-70H10L16-24H-16z" fill="#4a5249"/><path d="M2-70h8l6 46H3z" fill="#6c766a"/><path d="M-11-62H11M-12-54H12M-13-46H13M-14-38H14M-15-30H15" stroke="#343b34" stroke-width=".5" opacity=".6"/><path d="M-4-56h7v7h-7zM-4-40h7v8h-7z" fill="#f3d28a" stroke="#e9e4d6" stroke-width="1.200"/><path d="M-24-24H24v3H-24z" fill="#cfc7b2"/><path d="M-23-24v-6M-14-24v-6M-5-24v-6M5-24v-6M14-24v-6M23-24v-6M-24-30H24" stroke="#e6dfcd" stroke-width="1"/><path d="M-12-70C-12-80-5-84 1-84 8-84 12-78 12-70z" fill="#2f4a43"/><path d="M1-84C8-84 12-78 12-70H4C6-76 4-81 1-84z" fill="#4d6f64"/><path '+SN+' d="M-12-73C-11-81-5-85 1-85 7-85 11-80 12-74 6-77-6-77-12-73z"/><g class="wiek"><path d="M0-72V-114M0-72V-30M0-72H42M0-72H-42" stroke="#5a4633" stroke-width="2"/><g id="_w"><path d="M1.500-112h7v32h-7z" fill="#efe9da" opacity=".93"/><path d="M1.500-104h7M1.500-96h7M1.500-88h7M5-112v32" stroke="#8d7c64" stroke-width=".6"/></g><g transform="rotate(90 0 -72)"><path d="M1.500-112h7v32h-7z" fill="#efe9da" opacity=".93"/><path d="M1.500-104h7M1.500-96h7M1.500-88h7M5-112v32" stroke="#8d7c64" stroke-width=".6"/></g><g transform="rotate(180 0 -72)"><path d="M1.500-112h7v32h-7z" fill="#efe9da" opacity=".93"/><path d="M1.500-104h7M1.500-96h7M1.500-88h7M5-112v32" stroke="#8d7c64" stroke-width=".6"/></g><g transform="rotate(270 0 -72)"><path d="M1.500-112h7v32h-7z" fill="#efe9da" opacity=".93"/><path d="M1.500-104h7M1.500-96h7M1.500-88h7M5-112v32" stroke="#8d7c64" stroke-width=".6"/></g><circle cy="-72" r="3" fill="#b98f3f"/></g>'.replace(' id="_w"','')},
  {k:'koepel',t:'Theekoepel',eur:25000,vb:'-42 -80 84 84',svg:'<ellipse cx="-5" cy="0" rx="38" ry="4.500" fill="#1c2a20" opacity=".25"/><path d="M-32-7H32L36 0H-36z" fill="#b7ab94"/><path d="M-32-7H32v-3H-32z" fill="#dcd3bf"/><path d="M-26-44H26V-10H-26z" fill="#f6d48c" opacity=".5"/><path d="M-30-46h4V-9h-4zM-13-46h3.500V-9H-13zM9.500-46H13V-9H9.500zM26-46h4V-9h-4z" fill="#ece6d8"/><path d="M-30-46h1.500V-9H-30zM-13-46h1.300V-9H-13zM9.500-46h1.300V-9H9.500zM26-46h1.500V-9H26z" fill="#a9a08d"/><path d="M-26-22h13M13-22h13M-23-22v12M-19.500-22v12M-16-22v12M16-22v12M19.500-22v12M23-22v12" stroke="#ece6d8" stroke-width="1.500"/><path d="M-26-44q6.500 9 13 0M-9.500-44q9.500 10 19 0M13-44q6.500 9 13 0" fill="none" stroke="#ece6d8" stroke-width="1.800"/><path d="M-37-45C-24-49-9-60-3-71H3C9-60 24-49 37-45z" fill="#39605a"/><path d="M1-71H3C9-60 24-49 37-45H13C10-54 5-64 1-71z" fill="#5a867c"/><path d="M-37-45H37v3H-37z" fill="#d8cfba"/><path d="M0-79v9" stroke="#c49a45" stroke-width="1.600"/><circle cy="-78" r="2" fill="#dcb45c"/><path '+SN+' d="M-37-45.500C-24-49.500-9-60.500-3-72H3C9-60.500 24-49.500 37-45.500 30-46 25-49 19-49 12-54 7-58 0-58-9-58-12-52-20-51-26-48-31-46-37-45.500z"/>'},
- {k:'brug',t:'Bruggetje',mnd:1,om:'Een maand vaste lasten achter de hand',hoe:'Spaar een maand vaste lasten bij elkaar',vb:'-40 -42 80 58',svg:'<path d="M-24 13L-13-25H17L30 13z" fill="#12262c" opacity=".28" transform="translate(-5 3)"/><path d="M-24 11Q-22-18-12-27H14Q24-18 27 11z" fill="#9c7650"/><path d="M-24 11H27M-23.500 5.500H26.500M-23-0H26M-22-5.500H25M-20.500-11H23M-18.500-16.500H21M-16-21.500H18" stroke="#6b4e34" stroke-width="1"/><path d="M-23.700 9.500H26.800M-23-1.500H25.800M-20.800-12.500H23M-16.500-23H18" stroke="#c6a072" stroke-width="1"/><path d="M-25 13V-8M-22-6V-23M-16-24V-35M28 13V-8M25-6V-23M18-24V-35" stroke="#59402c" stroke-width="2.600" stroke-linecap="round"/><path d="M-25-8Q-23-28-13-37M28-8Q26-28 15-37" fill="none" stroke="#7d5d3f" stroke-width="3" stroke-linecap="round"/><path d="M-24.500-9Q-22.500-28-13-37.500M28.500-9Q26.500-28 15.500-37.500" fill="none" stroke="#c6a072" stroke-width=".9"/><path class="sneeuw" d="M-25-10Q-23-29-13-38M28-10Q26-29 15-38" fill="none" stroke="#f7fafb" stroke-width="2.200" stroke-linecap="round"/>'},
+ {k:'brug',t:'Roeibootje',mnd:1,om:'Een maand vaste lasten achter de hand',hoe:'Spaar een maand vaste lasten bij elkaar',vb:'-42 -24 84 36',svg:'<ellipse cx="1" cy="6" rx="34" ry="3.600" fill="#10242c" opacity=".28"/><g class="dobber"><path d="M-37-9Q-22-4 0-4T38-10Q34 7 19 8H-19Q-33 7-37-9z" fill="#7a4f33"/><path d="M-37-9Q-22-4 0-4T38-10Q37-6 35-3 18 2 0 2T-35-3Q-36.500-6-37-9z" fill="#a8744a"/><path d="M-37-9Q-20-13 0-13T38-10Q22-4 0-4T-37-9z" fill="#4a3122"/><path d="M-18-10.500l3 5h7l-2-6.500zM12-12l1 7 7-1-1-6z" fill="#c4966a"/><path d="M-37-9Q-22-4 0-4T38-10" fill="none" stroke="#dcb387" stroke-width="1.300"/><path d="M-30 2Q-14 5 0 5T31 1" fill="none" stroke="#5d3b26" stroke-width=".8"/><path d="M4-9L-27 5" stroke="#e0c199" stroke-width="1.700" stroke-linecap="round"/><path d="M-24 2.500l-9 6-3-1.500 9-6.500z" fill="#e0c199"/></g>'},
  {k:'vuur',t:'Kampvuur',mnd:3,om:'Drie maanden vaste lasten achter de hand',hoe:'Spaar drie maanden vaste lasten bij elkaar',vb:'-30 -48 60 54',svg:'<ellipse class="gloed" cy="-6" rx="29" ry="20" fill="#ffb347" opacity=".22"/><ellipse cy="0" rx="21" ry="4.500" fill="#2a2520" opacity=".5"/><g fill="#8b8d88"><ellipse cx="-18" cy="0" rx="5" ry="3.600"/><ellipse cx="18" cy="0" rx="5" ry="3.600"/><ellipse cx="-9" cy="3" rx="5" ry="3.400"/><ellipse cx="9" cy="3" rx="5" ry="3.400"/><ellipse cy="4" rx="4.500" ry="3"/></g><path d="M-20-2q3-2 5 0M7 1q3-2 5 0M-11 1q3-2 5 0" stroke="#c0c1ba" stroke-width="1" fill="none"/><path d="M-14 0L10-9M14 0L-10-9" stroke="#4a3323" stroke-width="5" stroke-linecap="round"/><path d="M-13-1.500L9-10" stroke="#7d5a3d" stroke-width="1.200"/><g class="vlam"><path d="M0-42C3-32 12-27 12-15 12-7 7-3 0-3-7-3-12-7-12-15-12-22-6-24-5-31-3-29-2-27-1-25 1-30 1-36 0-42z" fill="#e2672c"/><path d="M1-31C2-24 8-21 8-13 8-7 5-3 0-3-5-3-8-7-8-12-8-17-4-19-3-23-1-21 0-20 0-18 2-22 2-26 1-31z" fill="#f6a63a"/><path d="M0-19C1-15 4-13 4-9 4-5 2-3 0-3-2-3-4-5-4-8-4-12-1-14 0-19z" fill="#ffe59a"/></g>'},
  {k:'fontein',t:'Fontein',om:'Je bent meer gaan verdienen',hoe:'Verhoog je inkomen, bijvoorbeeld met een loonsverhoging of bijbaan',vb:'-24 -50 48 56',svg:'<ellipse cy="1" rx="22" ry="4" fill="#e8f4f5" opacity=".35"/><g class="straaltjes" fill="none" stroke="#eef8fa" stroke-linecap="round"><path d="M0-12Q-3-48-15-3M0-12Q3-48 15-3" stroke-width="1.700"/><path d="M0-12Q-2-42-8-1M0-12Q2-42 8-1" stroke-width="1.300" opacity=".8"/><path d="M0-12V-42" stroke-width="2.200"/></g><path d="M-3-13H3L4.500 1h-9z" fill="#9b9a91"/><path d="M0-13H3L4.500 1H1z" fill="#c4c2b6"/><path d="M-9-15H9q-2 5-9 5t-9-5z" fill="#b5b3a8"/><ellipse cy="-15" rx="9" ry="1.900" fill="#dcebec"/>'},
  {k:'vlieger',t:'Vlieger',om:'Een spaarpotje is helemaal vol',hoe:'Haal het streefbedrag van een spaarpotje',vb:'-30 -44 60 96',svg:'<path d="M0 14C-12 26 9 34-3 50" fill="none" stroke="#f0ead9" stroke-width="1"/><g fill="#d9a93f"><path d="M-5 22l-6-3v6zM-5 22l6-3v6z"/><path d="M2 34l-6-3v6zM2 34l6-3v6z" fill="#b9573f"/><path d="M-1 45l-5-3v6zM-1 45l5-3v6z"/></g><path d="M0-42L22-14 0 16-22-14z" fill="#b9573f"/><path d="M0-42L22-14H0z" fill="#e3b04b"/><path d="M0-14H22L0 16z" fill="#3f6f6a"/><path d="M0-14H-22L0 16z" fill="#efe2c4"/><path d="M0-42V16M-22-14H22" stroke="#5b4430" stroke-width="1"/>'}
@@ -1460,7 +1486,7 @@ function goud(x,y,n=30,br=40,in_=document.body){if(stil())return;const c=documen
     if(nog&&c.isConnected)requestAnimationFrame(lus);else c.remove()};requestAnimationFrame(lus)}
 
 /* de beloningen in de tuin, tussen en achter de bomen */
-const PLEKW={brug:[92,99,66],lelies:[340,102,54],fontein:[290,100,46],bank:[366,206,80]};
+const PLEKW={bank:[338,50,58],fontein:[196,92,44],brug:[142,104,60],lelies:[270,112,50]};
 const prijsWater=()=>!inTuin()?'':PRIJZEN.filter(x=>PLEKW[x.k]&&heeft(x)).map(x=>{const[a,b,w]=PLEKW[x.k];return`<span class="prijs p-${x.k}" data-prijs="${x.k}" style="left:${f1(a/4)}%;top:${f1(b/RH*100)}%;width:${w}px">${prijsSvg(x)}</span>`}).join('');
 function renderSlinger(){const n=Math.min(12,lampjes()),el=$('#prijzen'),aan=inTuin()&&loaded&&totals().posten>0,W=$('#scene').clientWidth;if(!W)return;
   const bm=[...$('#tuin').querySelectorAll('.boom')].map(b=>b.offsetLeft+b.offsetWidth/2),t0=$('#tuin').offsetLeft,mid=t0+(bm.length>1&&bm[1]<$('#tuin').clientWidth?(bm[0]+bm[1])/2:(bm[0]||W/2)-Math.min(125,W*.32));
@@ -1499,7 +1525,7 @@ addEventListener('resize',()=>{if(loaded)renderSlinger()});
 const RONDE=[
  ['.read','Dit is je totaal','Zo zie je in één keer hoe je ervoor staat.'],
  ['#tuin .boom:not(:has(.vul))','Je geld is een boom','Hoe meer geld, hoe groter de boom. Tik op een boom om iets te veranderen.'],
- ['#vijver','Je inkomen is een rivier','Links komt je geld binnen. Je vaste lasten stromen weg. Rechts zie je wat er overblijft.',()=>totals().inkomen>0],
+ ['#vijver','De vijver is wat je overhoudt','Je inkomen min je vaste lasten. Houd je meer over, dan staat de vijver voller.',()=>totals().inkomen>0],
  ['#oever .pot','Een dier is een spaarpotje','Het dier groeit als je dichter bij je doel komt.'],
  ['#prijs','Sparen levert iets op','Zet je geld bij je spaargeld, dan gaat er een lampje aan. Bij een mijlpaal komt er iets nieuws in je tuin.'],
  ['#plus','Hier vul je alles in','Tik op de plus als er iets verandert. Wil je iets aanpassen? Tik het aan in je tuin.']];
@@ -1942,7 +1968,7 @@ const gidsFocus=()=>{const i=$('#gdF input');if(i&&gd.S[gd.i]!=='hoi')i.focus({p
 const geldIn=(id,naam,v,groot=true)=>`<span class="eur${groot?'':' klein'}"><input id="${id}" name="${naam}" class="geld" inputmode="decimal" placeholder="0" value="${esc(v||'')}" autocomplete="off"></span>`;
 function gidsScherm(){const s=gd.S[gd.i],a=gd.a,V=gd.S.filter(x=>x!=='hoi'),n=V.indexOf(s),laatste=gd.i===gd.S.length-1;
   $('#gdT').textContent={hoi:'Welkom in je geldtuin',betaal:'Hoeveel staat er op je betaalrekening?',spaar:'Hoeveel spaargeld heb je?',in:'Hoeveel komt er elke maand binnen?',uit:'Wat gaat er elke maand vast af?',doel:'Waar wil je voor sparen?'}[s];
-  const h={hoi:()=>`<div class="gdb" aria-hidden="true">${jongBoompje('rk-betaal')}${jongBoompje('rk-spaar')}</div><p>Je ziet straks in één beeld hoe je er met je geld voor staat. Je geld wordt een boom, je inkomen een rivier.</p><p>Je beantwoordt ${V.length} korte vragen. Overslaan mag altijd, en een schatting is goed genoeg.</p><p class="hulp">${PLEK_T[plekW]||''} Een koppeling met je bank is er niet.</p>`,
+  const h={hoi:()=>`<div class="gdb" aria-hidden="true">${jongBoompje('rk-betaal')}${jongBoompje('rk-spaar')}</div><p>Je ziet straks in één beeld hoe je er met je geld voor staat. Je geld wordt een boom, en wat je overhoudt vult een vijver.</p><p>Je beantwoordt ${V.length} korte vragen. Overslaan mag altijd, en een schatting is goed genoeg.</p><p class="hulp">${PLEK_T[plekW]||''} Een koppeling met je bank is er niet.</p>`,
     betaal:()=>`<p>Dit wordt je eerste boom. Een schatting is goed genoeg.</p>${geldIn('gd-betaal','betaal',a.betaal)}`,
     spaar:()=>`<p>Tel al je spaarrekeningen bij elkaar op. Later kun je ze splitsen.</p>${geldIn('gd-spaar','spaar',a.spaar)}`,
     in:()=>`<p>Vul in wat je echt op je rekening krijgt, dus netto.</p>${geldIn('gd-in','in',a.in)}<div><b>Waar komt het vandaan?</b><div class="chips" id="gdW">${['Salaris','Pensioen','AOW','Uitkering','Bijbaan','Studiefinanciering','Zakgeld'].map(x=>`<button type="button" aria-pressed="${x===(a.bron||'Salaris')}">${x}</button>`).join('')}</div></div>`,

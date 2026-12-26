@@ -4,9 +4,7 @@ Een app die je geld laat zien als een tuin. Je zet hem op het beginscherm van je
 
 - **Bomen**: wat je hebt. Elke tak is een rekening of aandeel.
 - **Dieren**: spaarpotjes, ze groeien mee met je doel.
-- **Rivier**: links komt je inkomen binnen.
-- **Beekjes**: vaste lasten, breder bij een hoger bedrag.
-- **Vijver**: wat je per maand overhoudt.
+- **Vijver**: wat je per maand overhoudt. Eronder staat de som: inkomen min vaste lasten.
 
 ## Goed om te weten
 
