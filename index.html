@@ -444,6 +444,92 @@ html.letters :is(main,.vi,.vk h2,#takInfo){zoom:1.14}
 .bv .bord:not(.vul){width:max-content;max-width:112px;white-space:normal;text-align:center;line-height:1.15}.bv .bord:not(.vul)>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
 .boom p{width:max-content;max-width:none;flex:none}
 @media(max-width:860px){.bv .bord:not(.vul){max-width:86px;padding:4px 7px}.boom p{font-size:14px;padding:9px 9px}}
+/* ---------- geschilderde tuin ---------- */
+#doek{position:absolute;inset:0;width:100%;height:100%;display:block}.lucht{inset:0!important}
+.grond,[data-sz=winter] .grond,.gras,.heuvels{display:none!important}
+.scene.metpot{--oh:100px}.scene{--vh:164px}
+.zon{box-shadow:0 0 30px 14px light-dark(rgba(255,243,212,.8),rgba(238,234,216,.16))}
+.nevel{height:90px;bottom:calc(var(--vg) + 70px);opacity:.55}
+.bord,.boom p::before{box-shadow:0 1px 2px rgba(15,30,22,.16),0 4px 12px rgba(15,30,22,.12)}
+/* zonlicht dat zacht over de tuin strijkt */
+.straal{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;background:repeating-conic-gradient(from 188deg at var(--zx,86%) var(--zy,100px),#0000 0 5deg,light-dark(rgba(255,246,214,.75),rgba(200,220,235,.25)) 8deg,#0000 12deg 17deg);-webkit-mask:radial-gradient(circle at var(--zx,86%) var(--zy,100px),#000 40px,#0000 72%);mask:radial-gradient(circle at var(--zx,86%) var(--zy,100px),#000 40px,#0000 72%);animation:straal 16s ease-in-out infinite alternate}
+@keyframes straal{from{opacity:.25}to{opacity:.7}}
+/* vijver die in het landschap ligt */
+.kuil{fill:color-mix(in srgb,var(--gras) 45%,light-dark(#7c6a4b,#20241d));opacity:.75}.kuil2{fill:light-dark(#5f5a45,#1b211e)}
+[data-sz=winter] .kuil{fill:light-dark(#a9bfd1,#2b4052);opacity:.8}[data-sz=winter] .kuil2{fill:light-dark(#7f98ab,#22343f)}
+.wa1{stop-color:light-dark(#dfe6e2,#56788a)}.wa2{stop-color:light-dark(#7fa9b8,#2d5468)}.wa3{stop-color:light-dark(#2f6276,#143243)}
+.oeverb{stroke:color-mix(in srgb,var(--gras) 45%,light-dark(#7c6a4b,#20241d))}[data-sz=winter] .oeverb{stroke:light-dark(#a9bfd1,#2b4052)}
+.stroom{stroke:light-dark(#6f9fb1,#2b5468)}
+.rand{fill:none;stroke-linecap:round;stroke-width:1.5}.rand.a{stroke:light-dark(#3f6b3c,#1c3827)}.rand.b{stroke:light-dark(#86a85a,#3d5f43)}[data-sz=herfst] .rand.a{stroke:light-dark(#6d6431,#2c2a19)}[data-sz=herfst] .rand.b{stroke:light-dark(#b79b52,#5c5433)}[data-sz=winter] .rand.a{stroke:light-dark(#a08f6c,#3c4a50)}[data-sz=winter] .rand.b{stroke:light-dark(#f4f6f7,#7f95a3)}
+body:is([data-th=strand],[data-th=woestijn]) .rand.a{stroke:light-dark(#8c8a52,#4d4c34)}body:is([data-th=strand],[data-th=woestijn]) .rand.b{stroke:light-dark(#b9b27a,#6b6848)}
+.spiegel{fill:light-dark(#35584a,#0d2029);opacity:.2}.lelie{fill:light-dark(#6d9a5b,#345640)}.lelie.d{fill:light-dark(#4f7d4a,#294636)}.lelieb{fill:light-dark(#f8e8ec,#b7a8b4)}[data-sz=winter] :is(.lelie,.lelieb){display:none}
+.schaduw{mix-blend-mode:multiply}
+@media(max-width:860px){.scene{height:calc(664px + var(--oh))}.tuin{inset:224px 0 var(--vg)}.wolken{top:162px}}
+@media(max-width:860px) and (max-height:760px){.scene{height:calc(656px + var(--oh))}}
+/* beekjes */
+.scene{--vh:180px}.bk1{fill:color-mix(in srgb,var(--gras) 50%,light-dark(#74634a,#20241d));opacity:.7}.bk2{fill:light-dark(#54503d,#181e1b);opacity:.8}.bw{fill:url(#beekw)}.bdiep{fill:none;stroke:light-dark(#2d5f70,#0f2b38);opacity:.32;stroke-linecap:round;stroke-linejoin:round}.bschad{fill:none;stroke:light-dark(#22424c,#081a22);stroke-width:1.6;opacity:.35}
+[data-sz=winter] .bk1{fill:light-dark(#e9f0f5,#5d7789);opacity:.95}[data-sz=winter] .bk2{fill:light-dark(#8ea7ba,#263a47)}
+.golf{fill:none;stroke-width:.9;stroke-linecap:round;opacity:.4;animation:stroom3 4s linear infinite}.schuim{fill:none;stroke:light-dark(#f3f8f8,#a9c3cd);stroke-width:1;stroke-linecap:round;opacity:.85}
+@keyframes stroom3{to{stroke-dashoffset:-204}}
+.beek.nieuw{animation:beekin 1.8s ease-out backwards}@keyframes beekin{from{clip-path:inset(0 0 100% 0);opacity:0}to{clip-path:inset(0 0 0 0);opacity:1}}
+[data-sz=winter] .kuil{fill:light-dark(#dfe9f0,#4f697b)!important;opacity:.95!important}[data-sz=winter] .kuil2{fill:light-dark(#90a9bb,#22343f)!important}
+.straal{opacity:.3}@keyframes straal{from{opacity:.1}to{opacity:.4}}
+#gkWater{height:266px;background:linear-gradient(transparent 36%,var(--gras) 36%)}#gkWater .vijver{--vh:180px}
+/* kaartje bij wat je aantikt */
+.onder.gek{position:fixed;z-index:9;left:50%;bottom:24px;translate:calc(-50% + 100px) 0;width:min(440px,calc(100% - 32px));display:grid;gap:8px;padding:16px 18px 18px;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(15,30,22,.12),0 18px 50px rgba(15,30,22,.28);text-align:left;margin:0;animation:kaartin .32s cubic-bezier(.2,.8,.2,1)}
+.onder.gek .tkop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.onder.gek p{margin:0;font-size:16px;font-weight:600}.onder.gek p strong{display:block;font-size:26px;line-height:1.15;letter-spacing:-.02em}.onder.gek>span{color:var(--mute);font-size:15px}.onder.gek .rondk{background:var(--soft);box-shadow:none;flex:none}
+.tbalk{display:block;height:6px;border-radius:9px;background:light-dark(#e3e8e0,#33463d);overflow:hidden}.tbalk b{display:block;height:100%;border-radius:9px;background:light-dark(#4f7d5b,#8dbb93)}
+.tkn{display:flex;gap:10px;margin-top:4px}.tkn .btn{flex:1;justify-content:center;padding-inline:10px;white-space:nowrap}
+@keyframes kaartin{from{opacity:0;transform:translateY(18px)}}
+@media(max-width:860px){.onder.gek{translate:-50% 0;bottom:calc(88px + env(safe-area-inset-bottom));width:calc(100% - 24px)}.scene{height:calc(676px + var(--oh))}.wolken{top:176px}}
+@media(max-width:860px) and (max-height:760px){.scene{height:calc(668px + var(--oh))}}
+/* in de winter valt er sneeuw uit de wolk */
+[data-sz=winter] .rw s{width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px light-dark(rgba(90,120,150,.35),transparent);animation:sneeuwv 5.5s calc(var(--i)*-.83s) linear infinite}
+@keyframes sneeuwv{0%{transform:none;opacity:0}10%{opacity:1}50%{transform:translate(7px,calc(var(--val)*.5))}85%{opacity:.9}100%{transform:translate(-3px,var(--val));opacity:0}}
+.kuil{opacity:.45}.kuil2{opacity:.85}
+.rij .vul{display:block;height:5px;border-radius:9px;margin-top:6px;background:light-dark(#e3e8e0,#33463d);overflow:hidden}.rij .vul em{display:block;height:100%;border-radius:9px;background:light-dark(#4f7d5b,#8dbb93)}
+.onder.gek{z-index:30}
+@media(min-width:861px){.tuin{left:23%}.oever{left:23%}.vijver{left:60%}#tLi{left:calc(23% - 6px)}}
+.bord.vul{top:56%!important}.neer{z-index:0}
+#gkWater .bw{fill:url(#beekwg)}#gkWater .vijver{scale:.82;transform-origin:50% 100%}
+.schuif.los{margin:4px 0 14px}
+/* geldrivier: erin, eruit, over */
+.scene{--vh:190px}.wb small{font-size:13px;line-height:1.2;opacity:1}.wb b{display:block;font-size:16px;line-height:1.15;font-weight:800;letter-spacing:-.01em}.vijver .bord.wb{padding:5px 11px;max-width:none}
+.wb.in b,.wb.over b{color:light-dark(#22643c,#a5d9ae)}.wb.uit b{color:light-dark(#8f3f22,#f0b698)}.wb.aan b{color:inherit}.wb.leegw{background:#e3b34c;color:#1b2b23;font-weight:700;min-height:44px}
+.bw{cursor:pointer}.golf,.bdiep,.bschad,.rand,.steen{pointer-events:none}.golf{opacity:.5;stroke-width:1.1}
+:is(.bk1,.bk2,.bw,.bdet).nieuw{animation:opkom 1.6s ease-out backwards}@keyframes opkom{from{opacity:0}}
+.peil{transform-origin:322px 64px}
+#gkWater{height:230px;background:linear-gradient(transparent 20%,var(--gras) 20%)}#gkWater .vijver{--vh:190px;scale:.86}
+.boom[data-k^="rk-"] .bv .bord:not(.vul):not(:focus-visible){opacity:0}
+@media(max-width:389px){#vijver{scale:.91;transform-origin:50% 100%}}
+/* geschilderd water */
+.scene{--vh:214px}.vijver canvas{position:absolute;top:0;pointer-events:none}.tik-p{fill:none;stroke:transparent;stroke-linecap:round;pointer-events:stroke;cursor:pointer}.vijver>svg{pointer-events:none}
+@media(max-width:860px){.scene{height:calc(690px + var(--oh))}}@media(max-width:860px) and (max-height:760px){.scene{height:calc(680px + var(--oh))}}
+#gkWater{height:226px;background:linear-gradient(transparent 14%,var(--gras) 14%)}#gkWater .vijver{--vh:214px}
+.scene.metpot{--oh:84px}
+.kiesk{flex-wrap:nowrap!important}
+.kortr{display:grid;grid-template-columns:42px 1fr 10px;gap:0 14px;align-items:center;width:100%;min-height:60px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;line-height:1.4;text-align:left;cursor:pointer}.kortr:first-of-type{border-top:0}.kortr::after{content:"";width:8px;height:8px;border:solid var(--ctl);border-width:2px 2px 0 0;rotate:45deg}
+.kortr i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--soft)}.kortr svg{width:21px;height:21px;fill:none;stroke:light-dark(#3f6e4b,#9ccaa3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* lege tuin */
+.leegst{position:absolute;z-index:4;left:clamp(16px,3vw,36px);top:64px;width:min(300px,62%)}.leegst[hidden],.struik[hidden]{display:none}.leegst p{margin:0 0 14px;font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.02em;text-wrap:balance}.leegst .btn{min-height:54px;padding:0 26px;font-size:17px;box-shadow:0 4px 16px rgba(60,40,5,.24)}
+.scene.begin .read{display:none}.struik{position:absolute;z-index:1;left:0;right:0;bottom:var(--vg);height:0;pointer-events:none}.struik svg{position:absolute;height:auto;overflow:visible}
+.bord.vul,.wb.leegw{background:light-dark(rgba(255,255,255,.95),rgba(17,31,26,.94));color:var(--ink)}.boom:has(.vul) p{visibility:hidden}.bord.vul{top:auto!important;bottom:0;white-space:nowrap;width:max-content;max-width:none!important}
+@media(max-width:860px){.bord.vul{font-size:14px;padding:0 12px}.leegst{top:70px}.leegst p{font-size:28px}}
+@media(min-width:861px){.leegst{top:92px;width:360px}.leegst p{font-size:40px}.struik{left:14%}.struik svg{scale:1.25;transform-origin:50% 100%}}
+/* samen beginnen */
+#velGids .vk h2{font-size:24px;line-height:1.2;text-wrap:balance}#gdI p{margin:0}
+.gdp{display:flex;gap:6px}.gdp i{flex:1;height:5px;border-radius:9px;background:var(--soft)}.gdp i.aan{background:light-dark(#4f7d5b,#8dbb93)}
+.gdb{height:170px;border-radius:20px;display:flex;justify-content:center;align-items:flex-end;gap:10px;overflow:hidden;background:linear-gradient(light-dark(#bfd6e2,#1d3346),light-dark(#e9eee2,#34505c) 72%,light-dark(#a9bf7f,#2e4a3a) 72%,light-dark(#8fab69,#263e32))}.gdb svg{height:250px;flex:none;margin-bottom:6px}
+.gdk{display:flex;gap:10px}.gdk .btn{flex:1}.vi .eur{position:relative;display:block}.eur::before{content:"€";position:absolute;left:16px;top:50%;translate:0 -50%;font-size:24px;font-weight:700;color:var(--mute);pointer-events:none}.vi .eur input.geld{padding-left:44px}
+.gdr{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:10px 12px;align-items:center}.vi .eur.klein input.geld{min-height:50px;font-size:19px;padding-left:34px}.eur.klein::before{font-size:18px;left:13px}
+.gdd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gdd button{border:2px solid transparent;border-radius:18px;min-height:104px;padding:8px 4px 10px;background:var(--soft);color:var(--ink);font:inherit;font-size:15px;font-weight:600;display:grid;justify-items:center;align-content:end;gap:6px}.gdd svg{height:58px;width:100%}.gdd [aria-pressed=true]{border-color:light-dark(#24443a,#8dbb93);background:light-dark(#dcebdc,#2c4a3b)}#gdDoel{display:grid;gap:6px}#gdDoel[hidden]{display:none}
+.meer{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.meer summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;list-style:none;font-weight:600}.meer summary::-webkit-details-marker{display:none}.meer summary b{margin-left:auto;font-weight:500;color:var(--mute)}.meer summary::after{content:"";width:8px;height:8px;border:solid var(--ctl);border-width:0 2px 2px 0;rotate:45deg;margin:-4px 4px 0 2px}.meer[open] summary::after{rotate:225deg;margin-top:4px}.meer>div{padding-bottom:16px}.meer label{display:none!important}
+.vi .fout{margin:8px 0 0}#gidsK{width:100%;margin:10px 0 6px}
+.struik{z-index:0}.tuin{z-index:1}@media(min-width:861px){.struik{left:16%;right:4%}}
+.zoek{display:grid;margin-top:8px;border-radius:16px;background:var(--soft);overflow:hidden}.zoek[hidden]{display:none}.zoek button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:6px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}.zoek button:first-child{border-top:0}.zoek b{font-weight:600}.zoek small{color:var(--mute);font-size:14px;flex:none}#hF .zoek{margin-top:-8px}
+.meer.code .hulp{margin:10px 0 16px}.meer.code>div{padding-bottom:0}
+.kt{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:15px}.kt i{width:8px;height:8px;border-radius:50%;background:#7cc08a;flex:none}
+#proefbalk{position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:light-dark(#24443a,#eef6f0);color:light-dark(#fff,#1b2b23);font-size:14px;line-height:1.3}#proefbalk[hidden]{display:none}#proefbalk b{display:block;font-size:15px}#proefbalk button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:13px;background:#e3b34c;color:#1b2b23;font:inherit;font-size:15px;font-weight:700}.proef #proefK{display:none}
 @media(prefers-reduced-motion:reduce){.rw s,.kring,.zwerm,.ster{display:none}*,*::before{animation:none!important}.neer{display:none}#pauze{display:none}*{transition:none!important}}
 /* app op je beginscherm */
 .live{display:none!important}
@@ -460,6 +546,7 @@ html.letters :is(main,.vi,.vk h2,#takInfo){zoom:1.14}
 <div id="appBtn"></div></div>
 
 <div class="app-in">
+<div id="proefbalk" role="status" hidden><span><b>Lege proefversie</b> Niets wordt bewaard</span><button type="button" id="proefT">Terug naar mijn tuin</button></div>
 <header class="hero" id="hero">
   <div class="top"><h1>Mijn netto vermogen</h1>
     <button type="button" class="rondk" id="themaK" data-bomen="thema" aria-label="Thema kiezen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c2 0 2-1.500 1.300-2.500-.8-1.300 0-2.500 1.700-2.500h2a4 4 0 0 0 4-4c0-5-4-9-9-9z"/><path d="M7.500 12h.01M9.500 7.500h.01M14.500 7.500h.01"/></svg></button>
@@ -467,28 +554,29 @@ html.letters :is(main,.vi,.vk h2,#takInfo){zoom:1.14}
     <button type="button" class="rondk" id="oog" aria-pressed="false" aria-label="Bedragen verbergen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="oogS" d="M4 20L20 4" hidden/></svg></button></div>
   <p class="status" id="status" role="status">Je gegevens worden geladen…</p>
   <div class="scene" id="scene">
-<div class="lucht" aria-hidden="true"><i class="zon"></i><i class="wolk"></i><i class="wolk w2"></i><svg class="zwerm" viewBox="0 0 80 40"><path d="M4 14q8-10 14 0q6-10 14 0"/><path d="M34 26q7-9 12 0q5-9 12 0"/><path d="M52 10q6-8 11 0q5-8 11 0"/></svg>
-        <svg class="heuvels" viewBox="0 0 400 100" preserveAspectRatio="none"><path class="h0" d="M0 46C24 40 44 22 70 25 98 28 112 12 146 16 178 20 196 36 232 30 270 24 300 8 334 14 364 19 382 30 400 28V100H0z"/><path class="h1" d="M0 60C52 40 108 44 176 58 240 70 320 52 400 44V100H0z"/><path class="hb" d="M5.6 59.0l1.6-3.2 1.6 3.2zM9.9 59.8l2.3-5.8 2.3 5.8zM14.2 58.8l2.0-5.2 2.0 5.2zM15.5 57.7l1.8-4.7 1.8 4.7zM19.8 58.5l1.6-4.2 1.6 4.2zM21.1 57.5l2.3-3.7 2.3 3.7zM25.4 56.5l2.0-3.2 2.0 3.2zM29.7 57.3l1.8-5.8 1.8 5.8zM31.0 56.2l1.6-5.2 1.6 5.2zM35.3 55.2l2.3-4.7 2.3 4.7zM36.6 56.0l2.0-4.2 2.0 4.2zM40.9 55.0l1.8-3.7 1.8 3.7zM45.2 54.0l1.6-3.2 1.6 3.2zM46.5 54.7l2.3-5.8 2.3 5.8zM50.8 53.7l2.0-5.2 2.0 5.2zM52.1 52.7l1.8-4.7 1.8 4.7zM56.4 53.5l1.6-4.2 1.6 4.2zM60.7 52.5l2.3-3.7 2.3 3.7zM62.0 51.4l2.0-3.2 2.0 3.2zM66.3 52.2l1.8-5.8 1.8 5.8zM67.6 51.2l1.6-5.2 1.6 5.2zM71.9 50.2l2.3-4.7 2.3 4.7zM76.2 51.0l2.0-4.2 2.0 4.2zM77.5 49.9l1.8-3.7 1.8 3.7zM81.8 48.9l1.6-3.2 1.6 3.2zM83.1 49.7l2.3-5.8 2.3 5.8zM87.4 48.7l2.0-5.2 2.0 5.2zM91.7 47.7l1.8-4.7 1.8 4.7zM93.0 48.4l1.6-4.2 1.6 4.2zM97.3 47.4l2.3-3.7 2.3 3.7zM261.6 63.0l1.6-2.8 1.6 2.8zM266.9 63.6l2.3-5.1 2.3 5.1zM269.4 62.8l2.0-4.6 2.0 4.6zM271.9 61.9l1.8-4.1 1.8 4.1zM274.4 62.6l1.6-3.7 1.6 3.7zM279.7 61.7l2.3-3.2 2.3 3.2zM282.2 60.8l2.0-2.8 2.0 2.8zM284.7 61.5l1.8-5.1 1.8 5.1zM287.2 60.6l1.6-4.6 1.6 4.6zM292.5 59.8l2.3-4.1 2.3 4.1zM295.0 60.4l2.0-3.7 2.0 3.7zM297.5 59.5l1.8-3.2 1.8 3.2zM300.0 58.7l1.6-2.8 1.6 2.8zM305.3 59.3l2.3-5.1 2.3 5.1zM307.8 58.5l2.0-4.6 2.0 4.6zM310.3 57.6l1.8-4.1 1.8 4.1zM312.8 58.2l1.6-3.7 1.6 3.7zM318.1 57.4l2.3-3.2 2.3 3.2zM320.6 56.5l2.0-2.8 2.0 2.8zM323.1 57.2l1.8-5.1 1.8 5.1zM325.6 56.3l1.6-4.6 1.6 4.6zM330.9 55.4l2.3-4.1 2.3 4.1zM333.4 56.1l2.0-3.7 2.0 3.7zM335.9 55.2l1.8-3.2 1.8 3.2zM338.4 54.4l1.6-2.8 1.6 2.8zM343.7 55.0l2.3-5.1 2.3 5.1zM346.2 54.1l2.0-4.6 2.0 4.6zM348.7 53.3l1.8-4.1 1.8 4.1zM351.2 53.9l1.6-3.7 1.6 3.7zM356.5 53.1l2.3-3.2 2.3 3.2zM359.0 52.2l2.0-2.8 2.0 2.8zM361.5 52.8l1.8-5.1 1.8 5.1zM364.0 52.0l1.6-4.6 1.6 4.6zM369.3 51.1l2.3-4.1 2.3 4.1z"/><path class="h2" d="M0 72C70 54 150 76 230 70 300 64 350 60 400 66V100H0z"/></svg>
-        <div class="decor" id="decor"></div><i class="nevel"></i><i class="gras"></i></div>
+<div class="lucht" aria-hidden="true"><canvas id="doek"></canvas><i class="zon"></i><i class="wolk"></i><i class="wolk w2"></i><svg class="zwerm" viewBox="0 0 80 40"><path d="M4 14q8-10 14 0q6-10 14 0"/><path d="M34 26q7-9 12 0q5-9 12 0"/><path d="M52 10q6-8 11 0q5-8 11 0"/></svg>
+        <div class="decor" id="decor"></div><i class="straal"></i><i class="nevel"></i><i class="gras"></i></div>
       
     <div class="neer" id="neer" aria-hidden="true"></div>
     <div class="read"><span id="today"></span><div class="big" id="net">€ …</div><span id="delta"></span></div>
-    <div class="wolken" id="wolken" role="group" aria-label="Regenwolken, je inkomen"></div>
+    <div class="leegst" id="leegst" hidden><p>Hier groeit straks jouw geld</p><button type="button" class="btn acc" id="leegK" data-gids>Begin je tuin</button></div><div class="struik" id="struik" aria-hidden="true" hidden></div>
+    <div class="wolken" id="wolken" role="group" aria-hidden="true"></div>
     <div class="grond" aria-hidden="true"></div>
     <div class="tuin" id="tuin" tabindex="-1" role="group" aria-label="Je tuin wordt geladen"></div>
     <button type="button" class="rondk pijl" id="tLi" aria-label="Vorige bomen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rondk pijl" id="tRe" aria-label="Volgende bomen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="oever" id="oever" role="group" aria-label="Je spaarpotjes"></div>
-    <div class="vijver" id="vijver" role="group" aria-label="Vijver met je vaste lasten als stroompjes"></div>
+    <div class="vijver" id="vijver" role="group" aria-label="Rivier: links je inkomen, daarna je vaste lasten, rechts wat je overhoudt"></div>
   </div>
 </header>
 <main id="inhoud" tabindex="-1">
 <div class="wrap" id="p-overzicht">
   <div class="vol"><div class="onder" id="takInfo" role="status"></div></div>
   <section class="kaart stap vol" id="stappen" hidden></section>
-  <div class="vol"><div class="kiesk"><button type="button" class="btn" data-bomen id="kiesBomen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 14a6 6 0 1 1 0-11 6 6 0 0 1 0 11z"/></svg>Tuin aanpassen</button><button type="button" class="btn zacht" id="uitlegK" data-uitleg>Wat betekent alles?</button></div></div>
+  <div class="vol"><div class="kiesk"><button type="button" class="btn" data-bomen id="kiesBomen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 14a6 6 0 1 1 0-11 6 6 0 0 1 0 11z"/></svg>Tuin aanpassen</button><button type="button" class="btn zacht" id="uitlegK" data-uitleg aria-label="Uitleg: wat betekent alles?">Uitleg</button></div></div>
   <div class="menutip vol" id="menuTip" hidden><p>Met het tandwieltje kies je of Aandelen in je menu staat.</p><button type="button" class="x" id="tipX" aria-label="Sluiten">×</button><button type="button" class="link" id="tipJa">Tonen of verbergen</button></div>
   <div class="kpis vol"><button type="button" class="kaart" data-ga="bezit"><span>Bezit</span><b id="kB">€ …</b></button><button type="button" class="kaart" data-ga="bezit"><span>Schulden</span><b id="kS">€ …</b></button><button type="button" class="kaart" data-ga="budget"><span>Over per maand</span><b id="kI">€ …</b></button></div>
   <section class="kaart vol" id="anders" hidden></section>
+  <section class="kaart vol" id="kort" hidden></section>
   <section class="kaart"><h2>Waar je geld zit</h2><div id="mix"></div></section>
   <section class="kaart"><h2>Verloop per maand</h2><div id="hist"></div></section>
 </div>
@@ -513,7 +601,7 @@ html.letters :is(main,.vi,.vk h2,#takInfo){zoom:1.14}
 </main></div>
 
 <dialog class="vel" id="velBomen" aria-labelledby="vBot"><div class="vk"><h2 id="vBot" tabindex="-1" autofocus>Tuin aanpassen</h2><button type="button" class="rondk" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vi"><div class="keus" id="kTabs" role="radiogroup" aria-label="Wat wil je aanpassen?"><label><input type="radio" name="kT" value="bomen">Bomen</label><label><input type="radio" name="kT" value="planten">Planten</label><label><input type="radio" name="kT" value="dieren">Potjes</label><label><input type="radio" name="kT" value="thema">Thema</label></div>
-<div class="kblok" id="k-bomen"><p class="mute">Wat heb je? Kies wat bij jou past.</p><div class="bks" id="bKeus" role="group" aria-label="Bomen"></div>
+<div class="kblok" id="k-bomen"><p class="mute">Wat heb je? Kies wat bij jou past.</p><label class="schuif los"><span><b>Elke rekening een eigen boom</b><small>Handig als je geen aandelen hebt.</small></span><input type="checkbox" role="switch" id="bLos"></label><div class="bks" id="bKeus" role="group" aria-label="Bomen"></div>
 <div><label for="bNaam" style="margin-bottom:6px">Staat jouw boom er niet bij? Bedenk er zelf een</label><div class="eigenb"><input id="bNaam" maxlength="24" placeholder="Bijv. Caravan of Kunst"><button type="button" class="btn zacht" id="bErbij">Toevoegen</button></div><p id="bNE" class="fout" role="alert" hidden></p></div></div>
 <div class="kblok" id="k-planten" hidden><p class="mute">Het hoeft geen boom te zijn. Kies wat je wilt veranderen en daarna de plant.</p><div class="chips" id="pVoor" role="group" aria-label="Wat wil je veranderen?" style="margin:0"></div><div class="bks" id="pKeus" role="radiogroup" aria-label="Plant"></div></div>
 <div class="kblok" id="k-dieren" hidden><p class="mute">Elk dier in je tuin is een spaarpotje. Hoe dichter bij je doel, hoe groter het dier.</p><p id="dE" class="fout" role="alert" hidden></p><div class="bks" id="dKeus" role="group" aria-label="Dieren"></div></div>
@@ -521,8 +609,9 @@ html.letters :is(main,.vi,.vk h2,#takInfo){zoom:1.14}
 
 <div class="klaar"><button class="btn acc" id="bKlaar" type="button">Klaar</button></div></div></dialog>
 
-<dialog class="vel" id="velSet" aria-labelledby="vSt"><div class="vk"><h2 id="vSt" tabindex="-1" autofocus>Instellingen</h2><button type="button" class="rondk" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vi"><p class="mute">Zo ziet je menu eruit:</p><div class="mvoor" id="mVoor" aria-hidden="true"></div><label class="schuif"><span><b>Aandelen in het menu</b><small>Gebruik je geen aandelen? Zet dit dan uit.</small></span><input type="checkbox" role="switch" id="mAand"></label><p class="mute" id="mUit" role="status"></p><label class="schuif"><span><b>Grotere letters</b><small>Voor alle tekst onder de tuin en in de vensters.</small></span><input type="checkbox" role="switch" id="mLet"></label><div class="setl"><button type="button" class="btn zacht" id="apKnop">Op je beginscherm zetten</button><button type="button" class="btn zacht" data-uitleg>Wat betekent alles in mijn tuin?</button><button type="button" class="btn zacht" data-bomen="thema">Achtergrond kiezen</button></div><button type="button" class="btn" data-dicht>Klaar</button></div></dialog>
+<dialog class="vel" id="velSet" aria-labelledby="vSt"><div class="vk"><h2 id="vSt" tabindex="-1" autofocus>Instellingen</h2><button type="button" class="rondk" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vi"><p class="mute">Zo ziet je menu eruit:</p><div class="mvoor" id="mVoor" aria-hidden="true"></div><label class="schuif"><span><b>Aandelen in het menu</b><small>Gebruik je geen aandelen? Zet dit dan uit.</small></span><input type="checkbox" role="switch" id="mAand"></label><p class="mute" id="mUit" role="status"></p><label class="schuif"><span><b>Grotere letters</b><small>Voor alle tekst onder de tuin en in de vensters.</small></span><input type="checkbox" role="switch" id="mLet"></label><div class="setl"><button type="button" class="btn zacht" id="apKnop">Op je beginscherm zetten</button><button type="button" class="btn zacht" data-uitleg>Wat betekent alles in mijn tuin?</button><button type="button" class="btn zacht" data-bomen="thema">Achtergrond kiezen</button><button type="button" class="btn zacht" id="proefK">App leeg bekijken, vanaf 0</button></div><button type="button" class="btn" data-dicht>Klaar</button></div></dialog>
 
+<dialog class="vel" id="velGids" aria-labelledby="gdT"><div class="vk"><h2 id="gdT" tabindex="-1" autofocus></h2><button type="button" class="rondk" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vi" id="gdI"></div></dialog>
 <dialog class="vel" id="velApp" aria-labelledby="vAp"><div class="vk"><h2 id="vAp" tabindex="-1" autofocus>Zet de app op je telefoon</h2><button type="button" class="rondk" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vi">
 <div class="appk"><img src="icoon-192.png" alt="" width="64" height="64"><p>Dan opent Geldtuin als gewone app, met een eigen icoon. Doe dit <b>voordat</b> je iets invult.</p></div>
 <ol class="stapl" id="apIos" hidden><li><p>Tik op het deelicoon <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>. Zie je dat niet? Tik dan eerst op de drie puntjes.</p></li><li><p>Kies <b>Zet op beginscherm</b>. Misschien moet je een stukje naar beneden vegen of op <b>Meer</b> tikken.</p></li><li><p>Tik op <b>Voeg toe</b> en open Geldtuin vanaf je beginscherm.</p></li></ol>
@@ -533,9 +622,9 @@ html.letters :is(main,.vi,.vk h2,#takInfo){zoom:1.14}
 <p id="wIntro">Hier zie je in één beeld hoe je er met je geld voor staat. Je vult alles zelf in. Een koppeling met je bank is er niet.</p>
 <div class="uitlegr"><i style="background:#b9d3b4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 14a6 6 0 1 1 0-11 6 6 0 0 1 0 11z"/></svg></i><p><b>Bomen: wat je hebt.</b> Elke tak is een rekening of aandeel. Meer geld, dikkere tak.</p>
 <i style="background:#e8d7a2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11c0-4 4-6 8-6s8 2 8 6-3 7-8 7-8-3-8-7zM9 9h5M7 17v3M16 17v3"/></svg></i><p><b>Dieren: je spaarpotjes.</b> Een dier groeit als je dichter bij je doel komt.</p>
-<i style="background:#b9d3d1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1 0-8 5 5 0 0 1 9.600-.5A4.300 4.300 0 0 1 17 15zM8 18v3M12 18v3M16 18v3"/></svg></i><p><b>Wolken: je inkomen.</b> De regen vult de vijver.</p>
-<i style="background:#e6c3ab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></i><p><b>Stroompjes: je vaste lasten.</b> Hoe hoger het bedrag, hoe breder het stroompje.</p>
-<i style="background:#cdc7dd"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="9" ry="5"/><path d="M8 13h5"/></svg></i><p><b>Vijver: wat je overhoudt.</b> Staat er veel water in, dan houd je elke maand veel over.</p></div>
+<i style="background:#b9d3d1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h13M11 6l6 6-6 6M21 5v14"/></svg></i><p><b>De rivier: je inkomen.</b> Links stroomt je geld binnen.</p>
+<i style="background:#e6c3ab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></i><p><b>De beekjes: je vaste lasten.</b> Ze takken af. Hoe hoger het bedrag, hoe breder het beekje.</p>
+<i style="background:#cdc7dd"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="9" ry="5"/><path d="M8 13h5"/></svg></i><p><b>De vijver: wat je overhoudt.</b> Hoe voller de vijver, hoe meer je elke maand overhoudt.</p></div>
 <p class="uitk" id="wPlek"></p>
 <button type="button" class="btn acc" id="wStart" data-nieuw="rekening">Beginnen met je rekening</button><button type="button" class="btn zacht" id="wDicht" data-dicht>Eerst rondkijken</button></div></dialog>
 
@@ -564,7 +653,7 @@ html.letters :is(main,.vi,.vk h2,#takInfo){zoom:1.14}
 <dialog class="vel" id="velH" aria-labelledby="vHt"><div class="vk"><h2 id="vHt" tabindex="-1" autofocus>Aandeel gekocht of verkocht</h2><button type="button" class="rondk" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vi"><form id="hF" autocomplete="off" novalidate>
 <div class="keus" role="radiogroup" aria-label="Gekocht of verkocht"><label><input type="radio" name="hK" id="hKoop" value="koop" checked>Gekocht</label><label><input type="radio" name="hK" id="hVerkoop" value="verkoop">Verkocht</label></div>
 <label>Aandeel<select id="hA"></select></label>
-<div class="twee"><label id="hNl">Naam<input id="hN" placeholder="Philips"></label><label id="hTl">Beurscode<input id="hT" placeholder="Hoeft niet"></label></div>
+<div class="twee"><label id="hNl">Naam<input id="hN" placeholder="Typ en kies"></label><label id="hTl">Beurscode<input id="hT" placeholder="Vanzelf"></label></div><div class="zoek" id="hZ" hidden></div>
 <div class="twee"><label>Aantal stuks<input id="hQ" inputmode="decimal" placeholder="Mag leeg"></label><label>Totaalbedrag<input id="hB" inputmode="decimal" placeholder="€ 250,00"></label></div>
 <label>Datum<input id="hD" type="date"></label>
 <label class="vink" id="hCl"><input type="checkbox" id="hC" checked>Mijn vrije geld ook aanpassen</label>
@@ -638,6 +727,9 @@ const CATS=[
   val:p=>+p.bedrag||0}];
 /* eigen soort: eerste letter altijd groot, zodat 'wonen' en 'Wonen' samen tellen */
 const net=v=>{v=String(v??'').trim().replace(/\s+/g,' ');return v&&v[0].toUpperCase()+v.slice(1)};
+/* de soort van een vaste last raden uit de naam; wat je zelf kiest blijft staan */
+const RAAD=[['Abonnementen',/sport/],['Verzekeringen',/verzeker|zorgpremie|\bpolis|uitvaart/],['Telefoon en internet',/telefoon|internet|mobiel|\bsim|wifi|provider/],['Vervoer',/auto|benzine|\btrein|\bov\b|parkeer|wegenbelasting|scooter|fiets/],['Studie',/studie|school|college|cursus|\bles/],['Wonen',/huur|hypotheek|energie|stroom|\bgas\b|water|gemeente|\bvve\b|servicekosten/],['Abonnementen',/abonnement|netflix|spotify|disney|sport|krant|icloud|youtube|videoland|\bgym/]];
+function raadSoort(t){if(vu?.k==='baan'&&t.name==='naam'){const c=document.getElementById('v-type'),s=CAT.baan.f.find(f=>f.n==='type').sug.concat('Pensioen','AOW','Uitkering').find(x=>x.toLowerCase()===t.value.trim().toLowerCase());if(c&&s&&(!c.value||c.dataset.raad)){c.value=s;c.dataset.raad=1}return}if(vu?.k!=='last')return;const c=document.getElementById('v-cat');if(!c)return;if(t===c){c.dataset.zelf=1;return}if(t.name!=='naam'||c.dataset.zelf||c.value&&!c.dataset.raad)return;const r=RAAD.find(x=>x[1].test(t.value.toLowerCase()));c.value=r?r[0]:'';c.dataset.raad=1}
 const schoon=(f,v)=>f.sug?net(v):f.up?v.trim().toUpperCase():v.trim();
 const CAT=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const val=p=>CAT[p.soort]?.val(p)||0;
@@ -645,14 +737,37 @@ const has=x=>x!=null&&x!=='';
 const inleg=p=>has(p.inleg)?+p.inleg:(+p.aantal||0)*(+(has(p.aankoop)?p.aankoop:p.start)||0);
 const tick=p=>String(p.ticker||'').trim().toUpperCase();
 const lv=p=>{const l=live[tick(p)];return l&&l.price>0&&l.rate>0?l:null};
-const eurK=p=>{const l=lv(p);return has(p.koers)?+p.koers:l?l.price*l.rate:has(p.aankoop)&&!has(p.inleg)?+p.aankoop:null};
-const valA=p=>{const k=eurK(p);return (+p.aantal&&k!=null)?(+p.aantal)*k:has(p.waarde)?+p.waarde:inleg(p)};
-const res=p=>!+p.aantal?(has(p.waarde)&&has(p.inleg)?+p.waarde-p.inleg:null):(eurK(p)!=null&&(has(p.inleg)||has(p.aankoop)||has(p.start)))?valA(p)-inleg(p):null;
+/* ---------- aandeel kiezen: naam en beurscode samen (codes gecontroleerd bij Google Finance) ---------- */
+const BEURS='ASML|AMS:ASML;Adyen|AMS:ADYEN;Shell|AMS:SHELL;ING|AMS:INGA;ABN AMRO|AMS:ABN;Ahold Delhaize|AMS:AD;Philips|AMS:PHIA;Heineken|AMS:HEIA;Unilever|AMS:UNA;KPN|AMS:KPN;Prosus|AMS:PRX;ASM International|AMS:ASM;BE Semiconductor|AMS:BESI;Wolters Kluwer|AMS:WKL;Randstad|AMS:RAND;NN Group|AMS:NN;ASR Nederland|AMS:ASRNL;Aegon|AMS:AGN;AkzoNobel|AMS:AKZA;ArcelorMittal|AMS:MT;DSM-Firmenich|AMS:DSFIR;Exor|AMS:EXO;IMCD|AMS:IMCD;RELX|AMS:REN;Universal Music Group|AMS:UMG;Air France-KLM|EPA:AF;Basic-Fit|AMS:BFIT;Signify|AMS:LIGHT;Corbion|AMS:CRBN;SBM Offshore|AMS:SBMO;BAM|AMS:BAMNB;Vopak|AMS:VPK;PostNL|AMS:PNL;Fugro|AMS:FUR;Aalberts|AMS:AALB;CM.com|AMS:CMCOM;Nvidia|NASDAQ:NVDA;Apple|NASDAQ:AAPL;Microsoft|NASDAQ:MSFT;Tesla|NASDAQ:TSLA;Amazon|NASDAQ:AMZN;Alphabet (Google)|NASDAQ:GOOGL;Meta (Facebook)|NASDAQ:META;Netflix|NASDAQ:NFLX;AMD|NASDAQ:AMD;Intel|NASDAQ:INTC;Broadcom|NASDAQ:AVGO;Micron|NASDAQ:MU;Seagate|NASDAQ:STX;Palantir|NASDAQ:PLTR;Coinbase|NASDAQ:COIN;PayPal|NASDAQ:PYPL;Costco|NASDAQ:COST;Starbucks|NASDAQ:SBUX;PepsiCo|NASDAQ:PEP;Booking|NASDAQ:BKNG;Airbnb|NASDAQ:ABNB;Qualcomm|NASDAQ:QCOM;Super Micro Computer|NASDAQ:SMCI;Strategy (MicroStrategy)|NASDAQ:MSTR;Robinhood|NASDAQ:HOOD;Coca-Cola|NYSE:KO;McDonald\'s|NYSE:MCD;Nike|NYSE:NKE;Disney|NYSE:DIS;Visa|NYSE:V;Mastercard|NYSE:MA;JPMorgan|NYSE:JPM;Berkshire Hathaway B|NYSE:BRK.B;Johnson & Johnson|NYSE:JNJ;Pfizer|NYSE:PFE;Eli Lilly|NYSE:LLY;Uber|NYSE:UBER;Spotify|NYSE:SPOT;Boeing|NYSE:BA;IBM|NYSE:IBM;Oracle|NYSE:ORCL;TSMC|NYSE:TSM;Alibaba|NYSE:BABA;ExxonMobil|NYSE:XOM;Walmart|NASDAQ:WMT;Novo Nordisk|NYSE:NVO;Ferrari|NYSE:RACE;SAP|ETR:SAP;Siemens|ETR:SIE;Adidas|ETR:ADS;Volkswagen|ETR:VOW3;BMW|ETR:BMW;Mercedes-Benz|ETR:MBG;Allianz|ETR:ALV;Rheinmetall|ETR:RHM;LVMH|EPA:MC;L\'Oréal|EPA:OR;Airbus|EPA:AIR;TotalEnergies|EPA:TTE;KBC|EBR:KBC;AB InBev|EBR:ABI;Vanguard FTSE All-World (VWRL)|AMS:VWRL;Vanguard FTSE All-World (VWCE)|AMS:VWCE;iShares MSCI World (IWDA)|AMS:IWDA;iShares Emerging Markets (EMIM)|AMS:EMIM;Vanguard S&P 500 (VUSA)|AMS:VUSA;iShares S&P 500 (CSPX)|AMS:CSPX;Vanguard S&P 500 (VUAA)|LON:VUAA;VanEck Developed Dividend (TDIV)|AMS:TDIV;Vanguard High Dividend (VHYL)|AMS:VHYL;Vanguard Developed Europe (VEUR)|AMS:VEUR;iShares AEX (IAEX)|AMS:IAEX;VanEck AEX (TDT)|AMS:TDT;VanEck Semiconductor Amerika (SMH)|NASDAQ:SMH;VanEck Defense (DFNS)|EPA:DFNS;VanEck World Equal Weight (TSWE)|AMS:TSWE;iShares Nasdaq 100 (CNDX)|AMS:CNDX;iShares MSCI ACWI (SSAC)|LON:SSAC;Vanguard Emerging Markets (VFEM)|AMS:VFEM;iShares World Small Cap (WLDS)|LON:WLDS;HAL Trust|AMS:HAL;AMG|AMS:AMG'.split(';').map(x=>{const[t,c]=x.split('|'),m=t.match(/\(([A-Z0-9]{3,5})\)$/);return{t,c,naam:m?m[1]:t}});
+const BEURSNAAM={AMS:'Amsterdam',NASDAQ:'New York',NYSE:'New York',ETR:'Frankfurt',EPA:'Parijs',EBR:'Brussel',LON:'Londen'};
+const plat=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const beursVan=s=>{s=plat(s);return s?BEURS.find(b=>plat(b.naam)===s||plat(b.t)===s||plat(b.c)===s||plat(b.c.split(':')[1])===s)||null:null};
+function beursZoek(s){s=plat(s);if(s.length<2)return[];const H=of('aandeel').map(tick);return BEURS.filter(b=>!H.includes(b.c)).map(b=>{const n=plat(b.t),c=plat(b.c.split(':')[1]);return[n.startsWith(s)||c===s?0:n.split(/[\s(]+/).some(w=>w.startsWith(s))||c.startsWith(s)?1:9,b]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,5).map(x=>x[1])}
+/* ni = naamvak, ti = vak voor de beurscode, el = plek voor de suggesties */
+function beursUI(ni,ti,el,typt){const b=beursVan(ni.value);if(b){if(!ti.dataset.zelf||!ti.value)ti.value=b.c,ti.dataset.raad=1}else if(ti.dataset.raad&&typt){ti.value='';delete ti.dataset.raad}
+  const L=typt&&!b?beursZoek(ni.value):[];el.innerHTML=L.map(x=>`<button type="button" data-beurs="${esc(x.c)}"><b>${esc(x.t)}</b><small>${esc(BEURSNAAM[x.c.split(':')[0]]||'')}</small></button>`).join('');el.hidden=!L.length}
+function beursKies(c,ni,ti,el){const b=BEURS.find(x=>x.c===c);if(!b)return;ni.value=b.naam;ti.value=b.c;ti.dataset.raad=1;delete ti.dataset.zelf;el.innerHTML='';el.hidden=true}
+/* wat er onder een aandeel staat over de koers */
+const koersStand=p=>!cfg()?.sheetId?'':!tick(p)?'koers niet gekoppeld':lv(p)?'':liveAt&&live[tick(p)]?'geen koers gevonden':'koers wordt opgehaald';
+/* de waarde volgt de koers: je eigen bedrag is het beginpunt, daarna telt elke stijging of daling mee */
+const koersNu=l=>l.price*l.rate;
+const koersMee=p=>{const l=lv(p);return l&&+p.basis>0?koersNu(l)/p.basis:1};
+function volgKoers(p,l,vandaag){const nu=koersNu(l),ch={};let q=p;
+  if(!+p.aantal&&!has(p.waarde)&&inleg(p)>0){ch.aantal=Math.round(inleg(p)/nu*1e4)/1e4;ch.geschat=new Date().toLocaleDateString('nl-NL');q={...p,...ch}}
+  if(+q.aantal&&!has(q.koers)){ch.koers=rnd(nu,6);ch.basis=rnd(nu,6)}
+  else if(has(q.koers)||has(q.waarde)){
+    if(!(+q.basis>0))ch.basis=rnd(nu,6);
+    else if(Math.abs(nu/q.basis-1)>1e-5&&Date.now()-(+q.koersOp||0)>6e5){const f=nu/q.basis;if(has(q.koers))ch.koers=rnd(q.koers*f,6);if(has(q.waarde))ch.waarde=rnd(q.waarde*f,4);ch.basis=rnd(nu,6);ch.koersOp=Date.now()}}
+  if(+q.aantal&&!has(q.inleg)&&!has(q.aankoop)&&!has(q.start)){ch.start=rnd(ch.koers??(has(q.koers)?q.koers*koersMee(q):nu),4);ch.startDatum=vandaag}
+  if(Object.keys(ch).length)patch(p.id,ch)}
+const eurK=p=>{const l=lv(p);return has(p.koers)?p.koers*koersMee(p):l?l.price*l.rate:has(p.aankoop)&&!has(p.inleg)?+p.aankoop:null};
+const valA=p=>{const k=eurK(p);return (+p.aantal&&k!=null)?(+p.aantal)*k:has(p.waarde)?p.waarde*koersMee(p):inleg(p)};
+const res=p=>!+p.aantal?(has(p.waarde)&&has(p.inleg)?valA(p)-p.inleg:null):(eurK(p)!=null&&(has(p.inleg)||has(p.aankoop)||has(p.start)))?valA(p)-inleg(p):null;
 const pct=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(2).replace('.',',')+'%';
 const maand=p=>+p.netto||((+p.uurloon||0)*(+p.uren||0));
 
 let live={},spark={},liveAt=0,liveErr=null,mcp=null,watching='',unwatch=null,busy=false;
-const PLEK_T={eigenaar:'Je gegevens staan bij je Claude-account en alleen jij kunt ze lezen, ook als je de app deelt.',account:'Je gegevens staan bij je Claude-account. Anderen zien ze niet.',toestel:'Je gegevens staan alleen op dit toestel. Niemand anders ziet ze. Haal je de app weg of stap je over op een ander toestel, dan ben je ze kwijt. Maak daarom af en toe een reservekopie.'};
+const PLEK_T={proef:'Dit is een lege proefversie. Wat je hier invult, wordt niet bewaard.',eigenaar:'Je gegevens staan bij je Claude-account en alleen jij kunt ze lezen, ook als je de app deelt.',account:'Je gegevens staan bij je Claude-account. Anderen zien ze niet.',toestel:'Je gegevens staan alleen op dit toestel. Niemand anders ziet ze. Haal je de app weg of stap je over op een ander toestel, dan ben je ze kwijt. Maak daarom af en toe een reservekopie.'};
 let plekW='',basis='posten',wacht=Promise.resolve();
 let db=null,items={},pending={},queue={},loaded=false,undoFn=null,toastT=0,lastStand='';
 
@@ -665,9 +780,9 @@ function save(id,data,del){
   render();
   if(!db)return;
   pending[id]=(pending[id]||0)+1;
-  wacht=wacht.then(()=>del?db.doc(basis+'/'+id).delete():db.doc(basis+'/'+id).set(data))
+  const D=db.doc(basis+'/'+id),wp=pending;wacht=wacht.then(()=>del?D.delete():D.set(data))
     .catch(e=>setStatus('Opslaan mislukt: '+(e?.message||e)+'. Probeer het opnieuw.'))
-    .finally(()=>{pending[id]--});
+    .finally(()=>{wp[id]--});
 }
 const patch=(id,ch)=>{const p=items[id];if(p)save(id,{...p,...ch,gewijzigd:Date.now()})};
 function setStatus(t){const s=$('#status');s.textContent=t||'';s.hidden=!t}
@@ -706,10 +821,20 @@ const BOMEN=[
  {k:'tegoed',t:'Tegoedboom',l:'Tegoed',d:'Geld dat je nog terugkrijgt',w:'tegoed',een:'Tegoed',vb:['Uitgeleend geld','Borg','Belastingteruggave','Cadeaubon']}];
 const bc=()=>items['config-bomen']||{};
 const eigen=()=>(bc().eigen||[]).map(e=>({k:e.k,t:e.naam,l:e.naam.length>12?e.naam.slice(0,11).trim()+'…':e.naam,d:'Je eigen boom',w:e.naam,een:'Iets',eigen:1}));
-const boomT=k=>BOMEN.find(b=>b.k===k)||eigen().find(b=>b.k===k)||{k,t:'Boom',l:'Overig',d:'',w:'bezit',een:'Iets'};
+const boomT=k=>RK.test(k)?rkBoom(k):BOMEN.find(b=>b.k===k)||eigen().find(b=>b.k===k)||{k,t:'Boom',l:'Overig',d:'',w:'bezit',een:'Iets'};
 const boomNaam=k=>{const b=boomT(k);const pl=vormVan(k)!=='boom';return b.eigen?`${pl?'plant':'boom'} ${b.t}`:pl?b.t.toLowerCase().replace(/boom$/,'plant'):b.t.toLowerCase()};
 const sleutel=p=>p.soort==='bezit'?p.boom:p.soort;
-const inBoom=k=>k==='rekening'||k==='aandeel'?of(k):of('bezit').filter(p=>p.boom===k);
+const inBoom=k=>RK.test(k)?of('rekening').filter(p=>'rk-'+p.id===k):k==='rekening'||k==='aandeel'?of(k):of('bezit').filter(p=>p.boom===k);
+/* zonder aandelen krijgt elke rekening een eigen boom; aan of uit te zetten bij Tuin aanpassen */
+const RK=/^rk-/;
+function apart(){const c=bc().los;return typeof c==='boolean'?c:!soorten_().includes('aandeel')&&soorten().length<3}
+function tuinKeys(){const L=soorten();if(!apart()||!L.includes('rekening'))return L;
+  const ps=of('rekening').sort((a,b)=>val(b)-val(a)),r=ps.map(p=>'rk-'+p.id),over=L.filter(k=>k!=='rekening');
+  if(ps.length+over.length<2){if(!ps.some(p=>p.type!=='spaar'))r.unshift('rk-betaal');if(!ps.some(p=>p.type==='spaar'))r.push('rk-spaar')}
+  return L.flatMap(k=>k==='rekening'?r:[k])}
+function rkBoom(k){const p=items[k.slice(3)],t=k==='rk-spaar'?'Spaarrekening':k==='rk-betaal'?'Betaalrekening':String(p?.naam||'Rekening').replace(/\s*\(.*\)\s*$/,''),l=t.length>14?kortNaam(t):t;
+  return{k,t,l:l.length>14?l.slice(0,13).trim()+'…':l,d:'',w:'geld',een:'Rekening',eigen:1}}
+const vulKnop=k=>k==='rk-spaar'?'data-nieuw="spaar"':k==='rk-betaal'?'data-boom="rekening"':RK.test(k)?`data-open="${esc(k.slice(3))}"`:`data-boom="${esc(k)}"`;
 /* gekozen bomen, plus elke boom waar al iets in zit */
 function soorten(){const L=soorten_();return L.length?L:['rekening']}
 function soorten_(){const kies=bc().bomen||['rekening'];return['aandeel','rekening',...BOMEN.slice(2).map(b=>b.k),...eigen().map(b=>b.k)].filter(k=>k!=='potje'&&(kies.includes(k)||inBoom(k).length))}
@@ -725,7 +850,7 @@ const LOOF=(()=>{const z=(...a)=>[...a,...a].slice(0,6).map(x=>[...x,'#fff']);re
  kind:z(['#b07d39','#cda15c','#d9c194'],['#557ca2','#7da0bf','#aec2d2'],['#ad545b','#cc7f84','#daaeae']),
  tegoed:z(['#526d8b','#728fac','#a5b8c8'],['#4c7d6f','#6ea090','#a2c1b5'],['#796c96','#988db3','#bdb5cb'])}})();
 const EIGENLOOF=[['#3f7847','#5f9a62','#9ac091','#fff'],['#85495f','#ac6c83','#cda2b0','#fff'],['#976c2e','#b9904d','#d2b887','#fff'],['#3f7847','#5f9a62','#9ac091','#fff'],['#85495f','#ac6c83','#cda2b0','#fff'],['#976c2e','#b9904d','#d2b887','#fff']];
-const loof=k=>LOOF[k]||EIGENLOOF;
+const loof=k=>{if(!RK.test(k))return LOOF[k]||EIGENLOOF;const i=Math.max(0,of('rekening').sort((a,b)=>val(b)-val(a)).findIndex(p=>'rk-'+p.id===k)),L=LOOF.rekening;return[...L.slice(i%6),...L.slice(0,i%6)]};
 /* wat er in de boom groeit, getekend rond 0,0 */
 const VRUCHT={
  rekening:'<circle r="8" fill="#a57c19"/><circle r="6.6" fill="#dbb247"/><path d="M2.6-2.8A3.6 3.6 0 1 0 2.6 2.8M-4.4-.9H.8M-4.4 1H.4" fill="none" stroke="#795a19" stroke-width="1.3"/>',
@@ -750,23 +875,25 @@ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),meng=(a,b,t)=>'#'+hx(a).
 const blaadje=(x,y,h,l)=>{const c=Math.cos(h)*l,s=Math.sin(h)*l,w=.36;return`M${f1(x)} ${f1(y)}q${f1(c*.5-s*w)} ${f1(s*.5+c*w)} ${f1(c)} ${f1(s)}q${f1(-c*.5+s*w)} ${f1(-s*.5-c*w)} ${f1(-c)} ${f1(-s)}`};
 const BES={rekening:'#d9a83c',aandeel:'#f1e6da',crypto:'#d08a3a',huis:'#a4472f',pensioen:'#cf7f34',goud:'#ecc65a',spullen:'#b5533f',kind:'#c4596a',tegoed:'#e9e4d6'};
 const bes=k=>`<circle r="4.300" cy=".8" fill="#1d1a12" opacity=".28"/><circle r="4" fill="${BES[k]||'#b5463a'}"/><circle cx="-1.300" cy="-1.400" r="1.200" fill="#fff" opacity=".6"/>`;
-function kruin(x,y,R,k,g,munt,aantal,wit){const o=g()*6.283,T=[meng(k[0],'#1c2620',.3),meng(k[0],k[1],.12),meng(k[0],k[1],.6),k[1],k[2],meng(k[2],'#fff3d6',.42)],B=T.map(()=>''),vorm=a=>1+.09*Math.sin(3*a+o)+.06*Math.sin(5*a+o*2);let sn='',s='M';
-  for(let i=0;i<22;i++){const a=i/22*6.283,d=R*.8*vorm(a);s+=(i?'L':'')+f1(x+Math.cos(a)*d)+' '+f1(y+Math.sin(a)*d*.86)}
-  const n=Math.round(R*(munt?8:4.6)),wi=wit&&SEIZOEN==='winter';
-  for(let i=0;i<n;i++){const a=g()*6.283,d=Math.sqrt(g())*R*1.02*vorm(a),dx=Math.cos(a)*d,dy=Math.sin(a)*d*.86,
-    li=.47-(dx*.32+dy*.72)/R*.6+(g()-.5)*.42+.2*Math.sin(dx*.17+o)*Math.cos(dy*.2+o),h=Math.atan2(dy+R*.3,dx)+(g()-.5)*1.9,b=blaadje(x+dx,y+dy,h,5+R*.045+g()*2.6);
-    if(wi&&dy<-R*.3*(.6+g())&&g()<.8)sn+=b;else B[Math.max(0,Math.min(5,Math.floor(li*5.6)))]+=b}
+function kruin(x,y,R,k,g,munt,aantal,wit){const o=g()*6.283,T=[meng(k[0],'#17211f',.42),meng(k[0],'#1c2620',.12),meng(k[0],k[1],.5),k[1],meng(k[1],k[2],.75),meng(k[2],'#fff0c4',.45)],B=T.map(()=>''),vorm=a=>1+.1*Math.sin(3*a+o)+.07*Math.sin(5*a+o*2);let sn='',s='M';
+  /* toefjes: elk met een eigen lichte bovenkant, zodat de kroon diepte krijgt */
+  const F=[[0,0,R*.5]];for(let i=0;i<11;i++){const a=o+i*2.4,d=R*(.3+.46*Math.sqrt((i+.5)/11));F.push([Math.cos(a)*d*1.06,Math.sin(a)*d*.86,R*(.27+g()*.13)])}
+  for(let i=0;i<26;i++){const a=i/26*6.283,d=R*.8*vorm(a);s+=(i?'L':'')+f1(x+Math.cos(a)*d)+' '+f1(y+Math.sin(a)*d*.86)}
+  const n=Math.round(R*(munt?9:5)),wi=wit&&SEIZOEN==='winter';
+  for(let i=0;i<n;i++){const a=g()*6.283,d=Math.sqrt(g())*R*1.04*vorm(a),dx=Math.cos(a)*d,dy=Math.sin(a)*d*.86;let f=F[0],m=9;for(const q of F){const e=Math.hypot(dx-q[0],(dy-q[1])*1.1)/q[2];if(e<m){m=e;f=q}}
+    const lx=(dx-f[0])/f[2],ly=(dy-f[1])/f[2],li=.43+lx*.17-ly*.34+(dx*.16-dy*.2)/R+(g()-.5)*.24,h=Math.atan2(dy+R*.35,dx)+(g()-.5)*1.7,b=blaadje(x+dx,y+dy,h,4.6+R*.04+g()*2.6);
+    if(wi&&ly<-.2-g()*.3&&dy<R*.25&&g()<.86)sn+=b;else B[Math.max(0,Math.min(5,Math.floor(li*6)))]+=b}
   s=`<path d="${s}z" fill="${T[0]}"/>`+B.map((b,i)=>b&&`<path d="${b}" fill="${T[i]}"/>`).join('');
   for(let i=0;i<aantal;i++){const a=o+i*2.4,d=R*.78*Math.sqrt((i+.4)/aantal);s+=`<g transform="translate(${f1(x+Math.cos(a)*d)} ${f1(y+Math.sin(a)*d*.8)})">${bes(munt)}</g>`}
-  return s+(sn?`<path d="${sn}" fill="#f4f7f8"/>`:'')}
+  return s+(sn?`<path d="${sn}" fill="#f7f8f8"/>`:'')}
 const boomMaat=t=>t>0?1-.24*Math.exp(-t/5000):.66;
 /* de tuin volgt de echte datum */
 const MM=now.getMonth()+1,JAARTIJD=MM===12||MM<3?'winter':MM<6?'lente':MM<9?'zomer':'herfst',KERST=MM===12||(MM===1&&now.getDate()<7);
 let SEIZOEN=JAARTIJD;
 /* een boom als svg plus naambordjes; van = {id: vorige waarde} geeft de groei aan */
-function boom(soort,ps,pre,van,knop,vm=vormVan(soort)){if(ps.length&&vm!=='boom')return plant(soort,ps,pre,van,knop,vm);
+function boom(soort,ps,pre,van,knop,vm=vormVan(soort)){if(ps.length&&vm!=='boom')return plant(soort,ps,pre,van,knop,vm);const lf=loof(soort);if(!ps.length)return jongBoompje(soort);if(RK.test(soort))soort='rekening';
   const n=ps.length,tot=ps.reduce((t,p)=>t+p.v,0),S=boomMaat(tot);
-  if(!n)return`<svg viewBox="24 0 252 420" aria-hidden="true"><g class="tak" style="--ox:150px;--oy:400px"><path d="M150 402V352" stroke="#588533" stroke-width="6" stroke-linecap="round"/><path d="M150 358c-24 2-36-10-38-28 24-2 38 8 38 28zM150 358c24 2 36-10 38-28-24-2-38 8-38 28z" fill="#71a150"/></g></svg>`;
+  if(!n)return jongBoompje(soort);
   const max=Math.max(...ps.map(p=>p.v)),top=[150,292];
   /* plek van elke tak in de kroon, grootste eerst */
   const PLEK=[[[150,165]],[[96,192],[206,160]],[[90,214],[212,196],[150,104]],[[88,226],[214,206],[106,122],[194,106]],[[88,232],[214,214],[90,142],[210,126],[150,76]],[[86,238],[214,222],[86,158],[214,144],[114,84],[188,74]]][n-1];
@@ -776,7 +903,7 @@ function boom(soort,ps,pre,van,knop,vm=vormVan(soort)){if(ps.length&&vm!=='boom'
   achter=`<g class="tak" style="--ox:150px;--oy:300px;--i:0">${achter}</g>`;
   ps.forEach((p,j)=>{
     const w=Math.sqrt(p.v/max),g=geluk(p.id||p.naam),e=PLEK[j],z=e[0]<150?-1:e[0]>150?1:0,R=n===1?82:n>4?22+38*w:25+45*w;
-    const a=[150+z*5,306-j*7],c=[150+z*Math.abs(e[0]-150)*.42,Math.max(e[1]+34,262-j*16)],kl=loof(soort)[j%6],aantal=soort==='rekening'?Math.min(14,Math.max(1,Math.round(p.v/250))):Math.round(soort==='aandeel'?2+9*w:2+5*w);
+    const a=[150+z*5,306-j*7],c=[150+z*Math.abs(e[0]-150)*.42,Math.max(e[1]+34,262-j*16)],kl=lf[j%6].map((q,i)=>i<3?meng(q,'#7d7f4e',.14):q),aantal=soort==='rekening'?Math.min(14,Math.max(1,Math.round(p.v/250))):Math.round(soort==='aandeel'?2+9*w:2+5*w);
     const v0=van?van[p.id]:undefined,v=v0===undefined?null:Math.sqrt(Math.max(0,v0)/p.v),sch=v==null?null:v0<=0?.02:v<1?Math.min(.7,v):Math.max(1.22,Math.min(1.5,v));
     const m=[(a[0]+2*c[0]+e[0])/4,(a[1]+2*c[1]+e[1])/4];
     takken+=`<g data-tak="${esc(p.id)}" class="tak${sch!=null?' nieuw':''}" style="--ox:${f1(a[0])}px;--oy:${f1(a[1])}px;--i:${j+1};${sch!=null?'--van:'+sch.toFixed(2):''}"><path d="${hout(a,c,e,7+11*w,2.5+3*w)}" fill="url(#${pre}s)"/><path d="${hout(m,[m[0]+z*20,m[1]-8],[e[0]+(z||1)*R*.5,e[1]+R*.3],3+4*w,1.5)}" fill="#6e4e31"/>${kruin(e[0],e[1],R,kl,g,soort,aantal,n>1)}</g>`;
@@ -785,7 +912,7 @@ function boom(soort,ps,pre,van,knop,vm=vormVan(soort)){if(ps.length&&vm!=='boom'
   const lamp='';
   let nerf='';[[139,384],[156,378],[146,352],[160,346],[142,326],[154,318]].forEach(([x,y],i)=>{nerf+=`<path d="M${x} ${y}q${i%2?4:-3}-11 1-22"/>`});
   const s0=van&&van._tot!=null?boomMaat(van._tot)/S:1,bv=s0<1?Math.min(.93,s0):s0>1?Math.max(1.05,s0):1;
-  return`<svg viewBox="24 0 252 420" aria-hidden="true"><defs><linearGradient id="${pre}s"><stop stop-color="#94806c"/><stop offset=".45" stop-color="#6f5b49"/><stop offset="1" stop-color="#43362b"/></linearGradient></defs><ellipse cx="156" cy="402" rx="${f1(82*S)}" ry="9" fill="#263e32" opacity=".28"/><g transform="translate(150 400) scale(${S.toFixed(3)}) translate(-150 -400)"><g class="heel" style="--bvan:${bv.toFixed(3)}"><g class="stam"><path d="${hout([150,399],[143,345],top,36,22)}" fill="url(#${pre}s)"/><path d="M130 380c-3 13-14 19-31 23 20 3 32 0 39-6 5 7 18 8 25 1 7 6 21 8 39 5-17-4-28-11-32-23z" fill="url(#${pre}s)"/><g fill="none" stroke="#553d27" stroke-width="2" stroke-linecap="round" opacity=".5">${nerf}</g></g>${achter}<ellipse cx="150" cy="303" rx="13" ry="13" fill="#66533f"/>${takken}${lamp}</g></g></svg>${bord}`}
+  return`<svg viewBox="24 0 252 420" aria-hidden="true"><defs><linearGradient id="${pre}s"><stop stop-color="#3b2f27"/><stop offset=".5" stop-color="#69543f"/><stop offset=".86" stop-color="#a08667"/><stop offset="1" stop-color="#8a7259"/></linearGradient><radialGradient id="${pre}g"><stop stop-color="#1d3328" stop-opacity=".5"/><stop offset=".55" stop-color="#1d3328" stop-opacity=".26"/><stop offset="1" stop-color="#1d3328" stop-opacity="0"/></radialGradient></defs><ellipse class="schaduw" cx="${f1(150-34*S)}" cy="405" rx="${f1(128*S)}" ry="15" fill="url(#${pre}g)"/><g transform="translate(150 400) scale(${S.toFixed(3)}) translate(-150 -400)"><g class="heel" style="--bvan:${bv.toFixed(3)}"><g class="stam"><path d="${hout([150,399],[143,345],top,36,22)}" fill="url(#${pre}s)"/><path d="M130 380c-3 13-14 19-31 23 20 3 32 0 39-6 5 7 18 8 25 1 7 6 21 8 39 5-17-4-28-11-32-23z" fill="url(#${pre}s)"/><g fill="none" stroke="#553d27" stroke-width="2" stroke-linecap="round" opacity=".5">${nerf}</g></g>${achter}<ellipse cx="150" cy="303" rx="13" ry="13" fill="#66533f"/>${takken}${lamp}</g></g></svg>${bord}`}
 /* gieter boven de tak waar geld bij komt */
 const gieter=(k,id)=>id==null?'':`<div class="gieter" data-bij="${esc(id)}" aria-hidden="true">${[0,1,2,3,4,5,6,7].map(i=>`<i style="--i:${i}"></i>`).join('')}</div>`;
 function zetGieter(root){const g=root.querySelector('.gieter');if(!g)return;const b=root.querySelector(`button.bord[data-tak="${CSS.escape(g.dataset.bij)}"],span.bord[data-tak="${CSS.escape(g.dataset.bij)}"]`);if(!b){g.remove();return}g.style.left=b.style.left;g.style.top=`max(0px,calc(${b.style.top} - 44%))`}
@@ -795,7 +922,7 @@ const boomLijst=k=>{let ps=inBoom(k).map(p=>{const naam=String(p.naam||tick(p)||
   if(ps.length>6)ps=[...ps.slice(0,5),{id:'overig-'+k,naam:'Overig',kort:'Overig',v:ps.slice(5).reduce((t,p)=>t+p.v,0)}];return ps};
 /* ---------- planten: zelfde gegevens als een boom, andere vorm ---------- */
 const VORMEN=[{k:'boom',t:'Boom',d:'Elke tak is iets wat je hebt'},{k:'zon',t:'Zonnebloemen',d:'Elke bloem is iets wat je hebt'},{k:'tulp',t:'Tulpen',d:'Een bosje dat meegroeit'},{k:'roos',t:'Rozen',d:'Volle bloemen op lange stelen'},{k:'cactus',t:'Cactussen',d:'Met een bloem op de top'},{k:'palm',t:'Palmbomen',d:'Mooi bij het strand'},{k:'paddo',t:'Paddenstoelen',d:'Uit een sprookjesbos'}];
-const vormVan=k=>{const v=bc().vorm?.[k];return VORMEN.some(x=>x.k===v)?v:'boom'};
+const vormVan=k=>{const v=bc().vorm?.[RK.test(k)?'rekening':k];return VORMEN.some(x=>x.k===v)?v:'boom'};
 const PLANTX=[[150],[104,200],[150,82,220],[122,190,64,240],[150,100,202,54,246],[128,178,84,220,48,252]],PLANTH=[1,.78,.9,.64,.72,.52];
 const KOP={
  zon:(x,y,R,k,v)=>[...Array(18)].map((_,i)=>`<ellipse cx="${f1(x)}" cy="${f1(y-R*.76)}" rx="${f1(R*.17)}" ry="${f1(R*.4)}" fill="${k[i%2?1:2]}" transform="rotate(${i*20} ${f1(x)} ${f1(y)})"/>`).join('')+`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(R*.55)}" fill="#583e27"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(R*.43)}" fill="#795431"/>${v(x,y,R*.034)}`,
@@ -841,12 +968,89 @@ const DECOR={
  sterren:'<i class="ster"></i><i class="ster s2"></i>',
 
   droom:''};
+/* ---------- het landschap: één keer geschilderd, per thema, tijd en schermmaat ---------- */
 let themaNu='';
+const RUIS=(()=>{const g=geluk('landschap');return Float32Array.from({length:4096},g)})();
+const ruis=(x,y)=>{const X=Math.floor(x),Y=Math.floor(y),a=x-X,b=y-Y,u=a*a*(3-2*a),v=b*b*(3-2*b),r=(i,j)=>RUIS[((i&63)+((j&63)<<6))];
+  return(r(X,Y)*(1-u)+r(X+1,Y)*u)*(1-v)+(r(X,Y+1)*(1-u)+r(X+1,Y+1)*u)*v};
+const wolkig=(x,y)=>ruis(x,y)*.53+ruis(x*2.1+9,y*2.1)*.29+ruis(x*4.3,y*4.3+7)*.18;
+const mx=(a,b,t)=>{t=t<0?0:t>1?1:t;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
+const css=(c,a=1)=>`rgba(${c.map(v=>Math.round(v)).join()},${a})`;
+const DAG={
+ lente:{l:['#86b4d1','#c6dfe4','#f6ecd9'],v:'#9fb9c8',m:'#8db086',n:'#73a067',g:['#b2c987','#5a8a4b'],bl:['#fbf7ee','#eab9c6','#f1d873','#fbf7ee'],bos:['#6b9268','#b5cd93']},
+ zomer:{l:['#76add0','#bddde4','#f8eed2'],v:'#94b1c1',m:'#7ea57c',n:'#5f8f58',g:['#b7c473','#487a40'],bl:['#fbf6e6','#ecca5c','#cf6a80','#9a90cb'],bos:['#4f7d52','#a1bd74']},
+ herfst:{l:['#86adc3','#d3dbd3','#f8dfb8'],v:'#a2b1b6',m:'#b49c66',n:'#a08548',g:['#cdb46c','#79733a'],bl:['#efe2b6','#cb7f3f','#efe2b6'],bos:['#8f5a2c','#dfa24e']},
+ winter:{l:['#7da8c8','#bdd3df','#fbe0c8'],v:'#9db4c7',m:'#bccbd7',n:'#d3dfe7',g:['#fbf5ef','#c6d8e6'],bl:[],bos:['#486663','#c9d9de'],sn:1}};
+const NACHT={
+ lente:{l:['#0c1728','#1b3045','#42606e'],v:'#2b4457',m:'#223e42',n:'#1f3b33',g:['#456449','#152a1f'],bl:['#b9c6c4','#a98a99','#b3a768'],bos:['#142a2a','#34534a']},
+ zomer:{l:['#0b1728','#1a3046','#446470'],v:'#2a4458',m:'#213d42',n:'#1d3a31',g:['#426347','#13291d'],bl:['#b9c6c4','#b5a35e','#8d8ab0'],bos:['#122827','#315146']},
+ herfst:{l:['#101828','#24313f','#5e5d55'],v:'#334453',m:'#3f4137',n:'#3b3a2a',g:['#5f5838','#252517'],bl:['#b5a878','#8f6138'],bos:['#241f17','#5e4a2b']},
+ winter:{l:['#0c1829','#213850','#5b7688'],v:'#34506a',m:'#3e586c',n:'#4a6578',g:['#8199a9','#33495b'],bl:[],bos:['#172c35','#4d6874'],sn:1}};
+const VERF=(t,dk)=>{const sz=SEIZOEN,P=structuredClone((dk?NACHT:DAG)[sz]);
+  if(t.eigen){const k=s=>{const m=/light-dark\((#\w{6}),(#\w{6})\)/.exec(s);return m?m[dk?2:1]:s},b=k(t.b),o=k(t.o),h1=k(t.h1),h2=k(t.h2),g=k(t.g),nd=dk||t.k==='sterren',wit=nd?'#8fa3b5':'#fff6e4';
+    P.l=[b,meng(b,o,.55),meng(o,wit,nd?.1:.35)];P.v=meng(h1,b,.55);P.m=h1;P.n=h2;P.g=[meng(g,wit,nd?.18:.34),meng(g,'#1c2620',.12)];P.bos=[meng(h2,'#17211f',.42),meng(h1,wit,.2)];P.sn=0;
+    P.soort={strand:'zee',woestijn:'duin'}[t.k]||'';P.bl={jungle:nd?['#9fb59a']:['#f3e9cf','#e08a6a'],droom:nd?['#a898cf','#8f7fc0']:['#7d68b8','#a893d6','#c9b6e6','#8f79c6'],avond:['#e9b28f','#c98aa0'],sterren:['#8f93b8']}[t.k]||[];P.veel=t.k==='droom'}
+  else{const u=$('[data-tijd]')?.dataset.tijd;if(!dk&&u==='ochtend')P.l=[meng(P.l[0],'#b9b4c4',.3),meng(P.l[1],'#f3dcc6',.4),meng(P.l[2],'#ffd0a4',.5)];if(!dk&&u==='avond')P.l=[meng(P.l[0],'#8a86ac',.5),meng(P.l[1],'#e8bfa8',.55),meng(P.l[2],'#fbb780',.65)]}
+  P.nacht=dk||t.k==='sterren';return P};
+let doekSig='',doekT=0;
+function schilder(){const sc=$('#scene'),cv=$('#doek'),W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;
+  const dk=(getComputedStyle(document.body).color.match(/\d+/g)||[0])[0]>128,t=THEMAS.find(x=>x.k===themaNu)||THEMAS[0],vg=parseFloat(getComputedStyle($('#tuin')).bottom)||168,D=Math.min(2,devicePixelRatio||1),zr=$('.zon').getBoundingClientRect(),cr=cv.getBoundingClientRect(),zx=zr.left+zr.width/2-cr.left,zy=zr.top+zr.height/2-cr.top,_=verfWater($('#vijver')),sig=[W,H,Math.round(zx),Math.round(zy),vg,dk,themaNu,SEIZOEN,$('[data-tijd]')?.dataset.tijd,D].join();
+  sc.style.setProperty('--zx',zx+'px');sc.style.setProperty('--zy',zy+'px');if(sig===doekSig)return;doekSig=sig;
+  const P=VERF(t,dk),c=cv.getContext('2d'),g=geluk('tuin'+themaNu),K=o=>typeof o==='string'?hx(o):o.map(hx),L=K(P.l),V=K(P.v),M=K(P.m),N=K(P.n),G=K(P.g),B=K(P.bos),wit=P.nacht?[168,190,208]:[255,250,240],smal=W<700,voet=H-vg-58,hor=voet-(smal?30:26),mh=Math.min(H*.33,smal?250:300);
+  cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0);
+  /* vlak met kleur per punt, op lage resolutie en zacht vergroot */
+  const vlak=(top,y0,y1,st,f)=>{const w=Math.ceil(W/st)+1,h=Math.ceil((y1-y0)/st)+1,o=document.createElement('canvas');o.width=w;o.height=h;const q=o.getContext('2d'),im=q.createImageData(w,h),T=[];for(let x=0;x<w;x++)T.push(top(x*st));
+    for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){const k=f(x*st,y0+y*st,T[x]);im.data[i]=k[0];im.data[i+1]=k[1];im.data[i+2]=k[2];im.data[i+3]=255}q.putImageData(im,0,0);
+    c.save();c.beginPath();c.moveTo(0,y1);for(let x=0;x<=W+4;x+=3)c.lineTo(x,top(x));c.lineTo(W+4,y1);c.closePath();c.clip();c.imageSmoothingQuality='high';c.drawImage(o,0,y0,w*st,h*st);c.restore()};
+  const zacht=(x,y,rx,ry,k,a)=>{c.save();c.translate(x,y);c.scale(1,ry/rx);const r=c.createRadialGradient(0,0,0,0,0,rx);r.addColorStop(0,css(k,a));r.addColorStop(.5,css(k,a*.45));r.addColorStop(1,css(k,0));c.fillStyle=r;c.fillRect(-rx,-rx,rx*2,rx*2);c.restore()};
+  /* lucht en zon */
+  let r=c.createLinearGradient(0,0,0,hor);r.addColorStop(0,css(L[0]));r.addColorStop(.5,css(L[1]));r.addColorStop(.92,css(L[2]));c.fillStyle=r;c.fillRect(0,0,W,H);
+  zacht(zx,zy,smal?260:420,smal?230:320,P.nacht?[190,205,215]:[255,240,205],P.nacht?.16:.7);
+  if(P.nacht)for(let i=0;i<(smal?70:170);i++){c.fillStyle=css([235,240,245],.25+g()*.6);c.beginPath();c.arc(g()*W,g()*g()*hor*.75,.5+g()*.8,0,7);c.fill()}
+  for(let i=0;i<(smal?7:13);i++){const y=hor-mh*(.75+g()*.75);zacht(g()*W,y,70+g()*(smal?130:230),4+g()*9,P.nacht?[110,135,155]:[255,250,243],P.nacht?.13:.42)}
+  const nevel=(y,h,a)=>{const q=c.createLinearGradient(0,y-h,0,y+h*.25);q.addColorStop(0,css(L[2],0));q.addColorStop(.75,css(L[2],a));q.addColorStop(1,css(L[2],0));c.fillStyle=q;c.fillRect(0,y-h,W,h*1.25)};
+  /* reliëf: licht van rechtsboven */
+  const reli=(x,y,s)=>(wolkig((x+s*.13)/s,(y-s*.13)/s+4)-wolkig(x/s,y/s+4));
+  const boompje=(x,y,h,den)=>{const a=.75+g()*.25;if(den){for(const[k,dx]of[[B[0],0],[mx(B[0],B[1],.55),.12]]){c.fillStyle=css(k,a);c.beginPath();c.moveTo(x+dx*h*.2,y-h);const w=h*(dx?.2:.27);for(let i=1;i<=4;i++){const q=y-h+h*i/4;c.lineTo(x+w*i/4,q);c.lineTo(x+w*i/4*.62,q-h*.03)}c.lineTo(x+(dx?w*.35:0),y);if(!dx)for(let i=4;i>=1;i--){const q=y-h+h*i/4;c.lineTo(x-w*i/4*.62,q-h*.03);c.lineTo(x-w*i/4,q)}c.closePath();c.fill()}}
+    else for(const[dx,dy,q,l]of[[-.2,.32,.34,0],[.2,.34,.33,.25],[0,.55,.36,.35],[.1,.68,.2,.8]]){c.fillStyle=css(mx(B[0],B[1],l+g()*.2),a);c.beginPath();c.ellipse(x+dx*h,y-dy*h,q*h,q*h*.9,0,0,7);c.fill()}};
+  if(P.soort==='zee'){const zt=hor-mh*.42;vlak(x=>zt-14-26*wolkig(x/170,3)*Math.max(0,1-x/(W*.55)),zt-60,zt+2,3,()=>mx(V,L[2],.35));
+    vlak(()=>zt,zt,H,2,(x,y)=>{const d=(y-zt)/(hor-zt),n=ruis(x/(14+d*50),y/(1.4+d*3.5)),s=Math.max(0,1-Math.abs(x-zx)/(60+d*120));return mx(mx(mx(M,L[2],.35*(1-d)),N,d),wit,n>.66?(n-.66)*(1+s*3.2):0)})}
+  else{
+    /* bergen */
+    const top0=P.soort==='duin'?x=>hor-mh*(.28+.42*ruis(x/240+3,1)):x=>{const q=1-Math.abs(2*ruis(x/(smal?120:210)+2.3,1.5)-1),e=1-Math.abs(2*ruis(x/47,8)-1);return hor-mh*(.36+.44*q+.13*e+.05*ruis(x/11,3))};
+    vlak(top0,hor-mh*1.05,hor+6,P.soort?2:1,(x,y,t0)=>{const d=(y-t0)/Math.max(30,hor-t0),e=P.soort?reli(x,y,90):1.25*reli(x+(y-t0)*.35,y*.5,30)+.55*reli(x-(y-t0)*.4,y*.6,11);let k=mx(V,L[2],.1+d*.72);k=e>0?mx(k,wit,e*2.1*(1-d*.7)):mx(k,meng(P.v,'#22384a',.5).startsWith('#')?hx(meng(P.v,'#22384a',.5)):k,-e*2*(1-d*.75));
+      if(!P.soort&&d<(P.sn?.95:.3)-.42*ruis(x/13,y/21)){const s=P.nacht?[150,172,192]:[255,251,247];k=e>-.035?mx(k,s,(P.nacht?.45:.8)*(1-d*.55)):mx(k,P.nacht?[60,84,108]:[124,150,178],.5*(1-d*.6))}return k});
+    nevel(hor-mh*.18,mh*.42,.55);
+    /* heuvels met bosranden */
+    const heuvel=(top,k,licht,n,hm)=>{vlak(top,hor-mh*.75,H,2,(x,y,t0)=>{const d=(y-t0)/90,e=reli(x,y,70);let q=mx(mx(k,wit,licht),mx(k,L[2],.45),d);return e>0?mx(q,P.nacht?wit:[255,244,205],e*1.1):mx(q,B[0],-e*.95)});
+      if(P.soort)return;const bs=[];for(let i=0;i<n;i++){const x=g()*W,s=wolkig(x/(smal?60:95)+n,6);if(s<.47)continue;bs.push([x,top(x)+2+g()*g()*42*(s-.3)*2.2,hm*(.7+g()*.6)])}bs.sort((a,b)=>a[1]-b[1]).forEach(([x,y,h])=>boompje(x,y,h,P.sn||SEIZOEN==='zomer'&&g()<.35||t.k==='avond'||t.k==='sterren'))};
+    heuvel(x=>hor-mh*(.16+.25*ruis(x/(smal?150:260)+7,2.2)),mx(M,L[2],.22),.12,smal?170:420,smal?12:14);nevel(hor-6,mh*.26,.4);
+    heuvel(x=>hor-mh*(.015+.17*ruis(x/(smal?190:330)+1.4,5.1)),N,.05,smal?90:240,smal?19:23);nevel(hor+4,46,.42)}
+  /* weide, sneeuw of zand */
+  const gt=x=>hor-2+7*ruis(x/130,12)-4*Math.sin(x/210),zand=!!P.soort;
+  vlak(gt,hor-8,H,2,(x,y)=>{const d=(y-hor)/(H-hor),gl=P.sn||zand,a=gl?150+d*170:70+d*150,b=gl?30+d*46:12+d*34,p=gl?ruis(x/a+3,y/b+x/520):wolkig(x/a+3,y/b),q=gl?ruis((x+14)/a+3,(y-6)/b+x/520)-p:wolkig((x+9)/a+3,(y-4)/b)-p;let k=mx(G[0],G[1],Math.pow(Math.max(0,d),.72)*.95);
+    k=P.sn||zand?(q>0?mx(k,wit,q*2.6):mx(k,P.nacht?[24,38,56]:zand?[140,104,64]:[122,156,192],-q*1.9)):mx(k,p>.5?(P.nacht?[96,128,104]:[236,226,140]):hx(meng(P.g[1],'#1b3324',.6)),Math.abs(p-.5)*(p>.5?1.15:1.5));return k});
+  zacht(zx*.92,hor+26,W*.42,30,P.nacht?[170,195,205]:[255,243,205],P.nacht?.1:.42);
+  /* grassprieten van ver naar dichtbij */
+  const spriet=(x,y,h,b)=>{c.moveTo(x,y);c.quadraticCurveTo(x+b*.15,y-h*.6,x+b,y-h)},tint=P.sn?[[158,146,118],[190,180,154]].map(k=>P.nacht?mx(k,[40,56,70],.55):k):zand?[mx(G[1],[90,104,60],.6),mx(G[0],[140,140,80],.6)]:[mx(G[1],[20,48,30],.45),G[1],mx(G[1],G[0],.55),mx(G[0],P.nacht?[130,160,130]:[250,240,160],.35)];
+  c.lineCap='round';for(let y=hor+3;y<H+14;){const d=(y-hor)/(H-hor),h=2.2+d*(smal?13:12),n=W/(2.1+h*.42);tint.forEach((k,j)=>{c.strokeStyle=css(mx(k,G[0],.35*(1-d)),.5+d*.35);c.lineWidth=.55+d*.75;c.beginPath();for(let i=0;i<n/tint.length;i++){const x=g()*W,q=wolkig(x/60+5,y/26);if(P.sn||zand?q<.66||g()<.55:q<.36&&g()<.8)continue;spriet(x,y+g()*h*.7,h*(.55+g()*.75),(g()-.42)*h*.7)}c.stroke()});y+=1.6+h*.5}
+  /* bloemen in groepjes */
+  if(P.bl.length)for(let i=0;i<(P.veel?3400:900)*Math.min(2.4,W/390);i++){const d=Math.pow(g(),1.25),y=hor+5+d*(H-hor-8),x=g()*W,s=wolkig(x/(34+d*46)+11,y/(10+d*26));if(s<(P.veel?.36:.565))continue;const j=Math.floor(ruis(x/55,y/24)*P.bl.length*1.6+g()*.8)%P.bl.length,q=.55+d*(P.veel?1.7:2.05)*(.7+g()*.5);c.fillStyle=css(mx(hx(P.bl[j]),G[0],.3*(1-d)),.92);c.beginPath();if(P.veel)c.ellipse(x,y-q*2,q*.62,q*2.1,0,0,7);else{c.ellipse(x,y,q,q*.72,0,0,7)}c.fill()}
+  if(P.sn&&!P.nacht)for(let i=0;i<W/5;i++){c.fillStyle=css([255,255,255],.5+g()*.5);c.fillRect(g()*W,hor+g()*(H-hor),1.1,1.1)}
+  /* hoge halmen in de hoeken geven diepte */
+  for(const s of[-1,1])for(let i=0;i<(smal?30:46);i++){const q=g(),x=s<0?q*q*W*(smal?.2:.13):W-q*q*W*(smal?.2:.13),h=(smal?62:84)*(1-q*.6)*(.55+g()*.6),b=-s*h*(.08+g()*.4),k=P.sn?mx([150,134,102],P.nacht?[34,50,64]:[205,196,176],g()*.6):mx(tint[0],tint[Math.min(2,tint.length-1)],g());c.strokeStyle=css(k,.95);c.lineWidth=1.1+g()*1.1;c.beginPath();spriet(x,H+6,h,b);c.stroke();
+    if(g()<.3){c.fillStyle=css(P.sn?(P.nacht?[96,112,122]:[176,156,120]):zand?[196,170,110]:mx(hx(P.bl[0]||'#cdbf8a'),[190,170,110],.45),.95);c.beginPath();c.ellipse(x+b*1.02,H+6-h-4,1.7,6,Math.atan2(b,h),0,7);c.fill()}}
+}
+const herschilder=()=>{clearTimeout(doekT);doekT=setTimeout(schilder,60)};
+new ResizeObserver(herschilder).observe($('#scene'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',herschilder);
+new MutationObserver(herschilder).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','style','class']});
+new MutationObserver(herschilder).observe($('#hero'),{attributes:true,attributeFilter:['data-tijd']});
+
 function zetThema(k){const t=THEMAS.find(x=>x.k===k)||THEMAS[0];if(themaNu===t.k)return;const eerste=!themaNu;themaNu=t.k;SEIZOEN=t.sz||JAARTIJD;const s=$('#scene');s.dataset.sz=SEIZOEN;document.body.dataset.th=t.eigen?t.k:'';
   for(const[v,w]of[['--tb',t.b],['--to',t.o],['--t1',t.h1],['--t2',t.h2],['--gras',t.g]])t.eigen?s.style.setProperty(v,w):s.style.removeProperty(v);
   $('#decor').innerHTML=t.eigen?DECOR[t.k]||'':'';
   $('#neer').innerHTML=[...Array(SEIZOEN==='winter'?26:14)].map((_,i)=>`<i style="left:${(i*37+5)%100}%;--i:${i};--d:${7+(i*5)%7}s;--g:${4+(i*3)%5}px"></i>`).join('');
-  tuinSig='';try{localStorage.setItem('thema',t.k)}catch{}
+  tuinSig='';herschilder();try{localStorage.setItem('thema',t.k)}catch{}
   if(!eerste&&!stil()){s.classList.remove('nieuwthema');void s.offsetWidth;s.classList.add('nieuwthema');setTimeout(()=>s.classList.remove('nieuwthema'),1000)}}
 const themaPlaat=t=>{const q=t.k==='auto'?null:t,H=c=>`<path d="M0 62C30 36 60 44 90 56S140 60 160 44V100H0z" fill="${c.h1}"/><path d="M0 72C40 56 70 76 100 68S140 60 160 68V100H0z" fill="${c.h2}"/><path d="M0 84H160V104H0z" fill="${c.g}"/>`,id='tp'+t.k;
   if(!q)return`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><defs><clipPath id="tpk"><rect width="160" height="100"/></clipPath></defs>${['lente','zomer','herfst','winter'].map((k,i)=>{const c=THEMAS.find(x=>x.k===k);return`<svg x="${i*40}" width="40" height="100" viewBox="${i*40} 0 40 100"><rect width="160" height="100" fill="${c.o}"/><rect width="160" height="48" fill="${c.b}" opacity=".8"/>${H(c)}<circle cx="${i*40+20}" cy="28" r="7" fill="${c.p[0]}"/><circle cx="${i*40+11}" cy="46" r="4" fill="${c.p[1]}"/></svg>`}).join('')}</svg>`;
@@ -878,10 +1082,28 @@ function renderPotten(){const ps=potten(),el=$('#oever'),sig=JSON.stringify([ps.
   const l=el.scrollLeft;el.innerHTML=ps.map((p,i)=>{const q=ver(p),n=p.naam||'Potje';return`<button type="button" class="pot" id="pot-${esc(p.id)}" data-pot="${esc(p.id)}" style="--i:${i}" aria-label="${esc(dierVan(p).t+', spaarpotje '+n+', '+eur(val(p))+'. '+potTekst(p))}">${dierPlaat(dierVan(p),q==null?.86:.7+.3*Math.min(1,q))}<span class="bord"><span>${esc(n.length>13?n.slice(0,12).trim()+'…':n)}</span><small>${q==null?esc(eur0(val(p))):q>=1?'Gehaald':proc(p)+'%'}</small>${q==null?'':`<i><b style="width:${proc(p)}%"></b></i>`}</span></button>`}).join('');el.scrollLeft=l;if(was)tuinSig=''}
 const nieuwPot=d=>{const vrij_=DIEREN.find(x=>!potten().some(p=>dierVan(p).k===x.k))||DIEREN[0];openVel('bezit',null,{boom:'potje',dier:d||vrij_.k,mee:of('rekening').length?'al':'los'})};
 let gekozen=null;
-function toonTak(){const pt=gekozen?.[0]==='potje';document.querySelectorAll('#oever .bord').forEach(q=>q.classList.toggle('aan',pt&&q.parentNode.dataset.pot===gekozen[1]));if(pt){const p=items[gekozen[1]],el=$('#takInfo');if(!p){gekozen=null;return toonTak()}document.querySelectorAll('#scene .bord.aan').forEach(q=>q.closest('.pot')||q.classList.remove('aan'));const h=`<p>${esc(p.naam||'Potje')}, ${esc(eur(val(p)))}<span>${esc(potTekst(p))}</span></p><button type="button" class="btn zacht" id="takOpen" data-open="${esc(p.id)}">Bekijken</button>`;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}el.classList.add('gek');return}if(!gekozen){const q=$('#takInfo');q.classList.remove('gek');q.dataset.h='';q.textContent=loaded?totals().posten?'Tik op iets in je tuin en lees hier wat het is.':'Je tuin is nog leeg. Begin hieronder met stap 1.':'';return}const[k,id]=gekozen,T=k==='vijver'?totals():null,nat=k==='baan'||k==='last',ps=T?[]:nat?waterLijst(k):boomLijst(k),p=T?(T.inkomen?{id,naam:T.inkomen<T.lasten?'Tekort':'Over',v:Math.abs(T.inkomen-T.lasten)}:null):ps.find(q=>q.id===id),el=$('#takInfo');
-  document.querySelectorAll('#scene .bord').forEach(q=>q.classList.toggle('aan',(q.dataset.tak||q.dataset.wid)===id));
-  if(!p){gekozen=null;return toonTak()}
-  const h=`<p>${esc(p.naam)}, ${esc(eur(p.v))}<span>${T?`per maand, ${esc(eur0(T.inkomen))} in en ${esc(eur0(T.lasten))} eruit`:(nat?'per maand, ':'')+Math.round(p.v/ps.reduce((t,q)=>t+q.v,0)*100)+'% van je '+({baan:'inkomen',last:'vaste lasten'}[k]||boomT(k).w)}</span></p>${items[p.id]?`<button type="button" class="btn zacht" id="takOpen" data-open="${esc(p.id)}">Bekijken</button>`:T||nat?'<button type="button" class="btn zacht" id="takOpen" data-ga="budget">Budget</button>':''}`;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}el.classList.add('gek')}
+/* het budget in gewone taal, onder de tuin */
+function zin(){const T=totals(),o=T.inkomen-T.lasten;if(!T.inkomen)return'Tik op een boom, dier of beekje voor meer.';return`Per maand komt er ${eur0(T.inkomen)} binnen${T.lasten?`, gaat er ${eur0(T.lasten)} uit en ${o<0?`kom je ${eur0(-o)} tekort`:`houd je ${eur0(o)} over`}`:''}. Tik op iets voor meer.`}
+/* tik in de tuin: een kaartje met uitleg en meteen de juiste knoppen */
+function toonTak(){const el=$('#takInfo'),kies=document.querySelectorAll('#scene .bord'),leeg=()=>{gekozen=null;kies.forEach(q=>q.classList.remove('aan'));el.classList.remove('gek');el.dataset.h='';el.textContent=loaded?totals().posten?zin():'Een paar korte vragen en je tuin staat er.':''};
+  if(!gekozen)return leeg();
+  const[k,id]=gekozen,T=k==='vijver'?totals():null,pot=k==='potje',nat=k==='baan'||k==='last',it=items[id];let naam,v,sub,balk=null,kn=[];
+  const K=(t,a,acc)=>kn.push(`<button type="button" class="btn ${acc?'acc':'zacht'}" ${a}>${t}</button>`),open_=`data-open="${esc(id)}" id="takOpen"`;
+  if(pot){if(!it)return leeg();naam=it.naam||'Potje';v=val(it);sub=potTekst(it);balk=ver(it)==null?null:proc(it);K('Geld erbij of eraf',`data-geld="${esc(id)}"`,1);K('Aanpassen',open_)}
+  else if(k==='in'){const bs=of('baan').filter(p=>val(p)>0).sort((a,b)=>val(b)-val(a));if(!bs.length)return leeg();naam='Dit komt er binnen';v=bs.reduce((t,p)=>t+val(p),0);sub='Per maand: '+(bs.length>1?bs.slice(0,4).map(p=>`${p.naam||'Inkomen'} ${eur0(val(p))}`).join(', '):bs[0].naam||'je inkomen');if(bs.length===1)K('Aanpassen',`data-open="${esc(bs[0].id)}" id="takOpen"`,1);K(bs.length>1?'Bekijk je inkomen':'Bekijk je budget','data-ga="budget"',bs.length>1)}
+  else if(T){if(!T.inkomen)return leeg();const te=T.inkomen<T.lasten;naam=te?'Je komt tekort':'Dit houd je over';v=Math.abs(T.inkomen-T.lasten);sub=`Per maand: ${eur0(T.inkomen)} erin, ${eur0(T.lasten)} eruit`;balk=te?0:Math.round(peil(T)*100);K('Bekijk je budget','data-ga="budget"',1)}
+  else{const rk=RK.test(k),ps=nat?waterLijst(k):rk?of('rekening').map(q=>({id:q.id,naam:q.naam||'Rekening',v:val(q)})).filter(q=>q.v>0):boomLijst(k),p=ps.find(q=>q.id===id);if(!p)return leeg();const deel=Math.round(p.v/ps.reduce((t,q)=>t+q.v,0)*100);naam=p.naam;v=p.v;
+    sub=(nat?'Per maand, ':'')+(ps.length>1?`${deel}% van je ${({baan:'inkomen',last:'vaste lasten'})[k]||boomT(k).w}`:({baan:'al je inkomen',last:'je enige vaste last'})[k]||rk&&'Dit is al je geld op rekeningen'||`alles in je ${boomNaam(k).replace(/^je /,'')}`);if(ps.length>1)balk=deel;
+    if(k==='last'){const t=totals();if(t.inkomen>0)sub+=`. Dat is ${Math.round(p.v/t.inkomen*100)}% van je inkomen`}
+    if(it){if(it.soort==='rekening')K('Geld erbij of eraf',`data-geld="${esc(id)}"`,1);else if(k==='aandeel'&&+it.aantal>0)K('Kopen of verkopen',`data-handel="koop" data-id="${esc(id)}"`,1);K('Aanpassen',open_,!kn.length)}else K('Bekijk alles','data-ga="budget"',1)}
+  kies.forEach(q=>q.classList.toggle('aan',(q.dataset.tak||q.dataset.wid||q.parentNode.dataset.pot)===id));
+  const h=`<div class="tkop"><p>${esc(naam)}<strong>${esc(eur(v))}</strong></p><button type="button" class="rondk" id="takWeg" aria-label="Kaartje sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span>${esc(sub)}</span>${balk==null?'':`<i class="tbalk" aria-hidden="true"><b style="width:${balk}%"></b></i>`}<div class="tkn">${kn.join('')}</div>`;
+  if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}el.classList.add('gek')}
+function sluitTak(){if(!gekozen)return;gekozen=null;toonTak()}
+document.addEventListener('click',e=>{if(!gekozen)return;const b=e.target.closest('button');if(b?.id==='takWeg'||b?.closest('.tkn')||!e.target.closest('#takInfo,[data-tak],[data-water],.pot,dialog,#toast,#pauze,#oog'))sluitTak()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))sluitTak()});
+/* wat je aantikt blijft zichtbaar boven het kaartje */
+$('#scene').addEventListener('click',e=>{const b=e.target.closest('[data-tak],[data-water],.pot');if(!b)return;requestAnimationFrame(()=>{const k=$('#takInfo');if(!k.classList.contains('gek'))return;const r=(b.closest('.boom')||b).getBoundingClientRect(),q=k.getBoundingClientRect();if(r.right<q.left||r.left>q.right)return;const d=Math.min(r.bottom-q.top+32,r.top-12);if(d>0)scrollBy({top:d,behavior:rustig()})})});
 /* bordjes zo breed als hun tekst, en uit elkaar als ze elkaar raken */
 function schik(root){if(!root||!root.getBoundingClientRect().width)return;
   root.querySelectorAll('.bv').forEach(m=>{const L=[...m.querySelectorAll('.bord:not(.vul)')];if(!L.length)return;const M=m.parentNode.getBoundingClientRect();
@@ -896,11 +1118,11 @@ function schik(root){if(!root||!root.getBoundingClientRect().width)return;
 const schikTuin=()=>schik($('#tuin'));addEventListener('resize',schikTuin);document.fonts?.ready.then(schikTuin);document.fonts?.addEventListener?.('loadingdone',schikTuin);
 let tuinSig='',groeiT=0,plantOoit=false;
 function renderTuin(van){
-  const t=$('#tuin'),L=soorten().map(k=>[k,boomLijst(k)]),links=t.scrollLeft,som=ps=>ps.reduce((t,p)=>t+p.v,0);
+  const t=$('#tuin'),L=tuinKeys().map(k=>[k,boomLijst(k)]),links=t.scrollLeft,som=ps=>ps.reduce((t,p)=>t+p.v,0);
   t.setAttribute('aria-label',L.map(([k,ps])=>boomT(k).t+(ps.length?', samen '+eur0(som(ps))+': '+ps.map(p=>p.naam+' '+eur0(p.v)).join(', '):', nog leeg')).join('. '));
   const sig=loaded||L.some(x=>x[1].length)?L.map(([k,ps])=>k+vormVan(k)+ps.map(p=>p.id+p.naam+Math.round(p.v)).join('|')).join('/'):'laden';
   if(sig===tuinSig&&!van)return;tuinSig=sig;t.dataset.n=L.length>3?'m':L.length;if(sig==='laden'){t.innerHTML='';return}
-  t.innerHTML=L.map(([k,ps])=>`<div class="boom${van?.k===k&&!stil()?' groeit'+(van.m?' nat':''):''}" data-k="${k}"><div class="bv">${boom(k,ps,'t'+k,van?.k===k?van.van:null,true)}${van?.k===k?gieter(k,van.m):''}</div>${ps.length?'':`<button type="button" class="bord vul" id="vl-${esc(k)}" data-boom="${esc(k)}">Invullen</button>`}<p>${esc(boomT(k).l)} <b>${ps.length?esc(eur0(som(ps))):'nog leeg'}</b></p></div>`).join('');t.scrollLeft=links;pijlen();if(van)naarBoom(van.k);
+  t.innerHTML=L.map(([k,ps])=>`<div class="boom${van?.k===k&&!stil()?' groeit'+(van.m?' nat':''):''}" data-k="${k}"><div class="bv">${boom(k,ps,'t'+k,van?.k===k?van.van:null,true)}${van?.k===k?gieter(k,van.m):''}</div>${ps.length?'':`<button type="button" class="bord vul" id="vl-${esc(k)}" ${vulKnop(k)}>+ ${esc(boomT(k).l)}</button>`}<p>${esc(boomT(k).l)} <b>${ps.length?esc(eur0(som(ps))):'nog leeg'}</b></p></div>`).join('');t.scrollLeft=links;pijlen();if(van)naarBoom(van.k);
   schik(t);zetGieter(t);toonTak();
   if(!plantOoit&&!stil()){plantOoit=true;t.classList.add('groei');clearTimeout(groeiT);groeiT=setTimeout(()=>t.classList.remove('groei'),2400)}
 }
@@ -910,7 +1132,7 @@ const isTak=p=>!!p&&(p.soort==='rekening'||(AANDELEN&&p.soort==='aandeel')||p.so
 function meld(m){meldingen.push(m);clearTimeout(meldT);meldT=setTimeout(groeiMoment,80)}
 function groeiMoment(){
   const per={};for(const m of meldingen){const p=per[m.id]=per[m.id]||{...m,d:0};p.d+=m.d}meldingen=[];
-  const ms=Object.values(per).filter(m=>Math.abs(m.d)>=.01).sort((a,b)=>b.d-a.d);if(!ms.length)return;
+  const ms=Object.values(per).map(m=>m.k==='rekening'&&apart()?{...m,k:'rk-'+m.id}:m).filter(m=>Math.abs(m.d)>=.01).sort((a,b)=>b.d-a.d);if(!ms.length)return;
   const m=ms[0].d>0?ms[0]:ms[ms.length-1];$('#gkBoom').classList.toggle('pk',m.k==='potje');if(m.k==='potje'){const p=items[m.id],g=$('#groeik');if(!p)return;$('#gkTekst').innerHTML=`<b>${esc(ver(p)>=1&&m.d>0?`${p.naam}: doel gehaald`:m.d>0?`${p.naam} groeit`:`${p.naam} is kleiner geworden`)}</b><span>${esc(sgn(m.d)+'. '+potTekst(p))}</span>`;$('#gkBoom').hidden=false;$('#gkBoom').innerHTML=dierPlaat(dierVan(p),ver(p)==null?.9:.75+.25*Math.min(1,ver(p)));$('#gkWater').hidden=true;g.classList.remove('groeit','nat');g.hidden=false;void g.offsetWidth;if(!stil())g.classList.add('groeit');{const ov=$('#oever'),b=document.getElementById('pot-'+m.id);if(b)ov.scrollTo({left:b.offsetLeft-(ov.clientWidth-b.offsetWidth)/2,behavior:rustig()})}if(m.d>0)setTimeout(()=>munten($('#gkBoom')),500);clearTimeout(weg);weg=setTimeout(()=>{g.hidden=true},7500);return}
   const ps=boomLijst(m.k),nu=items[m.id]?val(items[m.id]):0,tot=ps.reduce((t,p)=>t+p.v,0);
   const van={_tot:Math.max(0,tot-ms.filter(x=>x.k===m.k).reduce((t,x)=>t+x.d,0)),[m.id]:Math.max(0,nu-m.d)};
@@ -928,39 +1150,104 @@ const waterLijst=k=>{let ps=of(k).map(p=>({id:p.id,naam:p.naam||EEN[k],v:val(p)}
   if(ps.length>3)ps=[...ps.slice(0,2),{id:'overig-'+k,naam:'Overig',v:ps.slice(2).reduce((t,p)=>t+p.v,0)}];return ps.map(p=>({...p,kort:p.naam.length>11?p.naam.slice(0,10).trim()+'…':p.naam}))};
 /* 0 = droog, 1 = alles blijft over */
 const peil=T=>T.inkomen>0?Math.max(0,Math.min(1,(T.inkomen-T.lasten)/T.inkomen)):0;
-const BEEK=['M200 62C120 72 62 88 40 172','M200 62C176 96 212 118 204 172','M200 62C280 72 338 88 360 172'],BORD=[[58,118],[203,124],[342,118]];
-/* oud = {p, ids}: de stand van net daarvoor, voor de beweging */
+/* graspolletjes langs de oever */
+/* de geldrivier leest als een zin: links komt je inkomen binnen, elke vaste last takt af, rechts blijft de rest in de vijver.
+   de breedte van het water is overal naar verhouding van het bedrag. Het water wordt per beeldpunt geschilderd. */
+const RH=214,RY=x=>88+7*Math.sin(x/44+.5)+2.5*Math.sin(x/17+1)+(x<0?5*Math.sin(x/120):0),TAK={1:[[150,178]],2:[[112,88],[208,236]],3:[[100,60],[162,176],[222,292]]},POEL=[324,90];
+const glad=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
+function loopVan(T,ls){const rust=!T.inkomen&&!T.lasten;if(rust)T={...T,inkomen:1};const mx=Math.max(T.inkomen,T.lasten,1),B=38,nat=T.inkomen>0,TK=TAK[ls.length]||[],eind=ls.length?TK[ls.length-1][0]+6:-1e9;
+  const over=x=>{let v=nat?T.inkomen:0;if(nat)ls.forEach((l,i)=>{v-=l.v*glad(TK[i][0]-10,TK[i][0]+30,x)});return Math.max(0,v)/mx*B/2*(rust?.52:1)},hw=x=>nat?Math.max(over(x),x<eind?2.6:0):0;
+  const tak=ls.map((l,i)=>{const[a,e]=TK[i],w=Math.max(3.3,l.v/mx*B/2),P=[],y0=RY(a)+Math.max(0,over(a-8)-w)*.8,z=a>e?1:-1;for(let j=0;j<=30;j++){const t=j/30,u=1-t,c=[[a-26,y0-3],[a+14,y0+4],[e+z*16,132],[e,232]];
+    P.push([0,1].map(n=>u*u*u*c[0][n]+3*u*u*t*c[1][n]+3*u*t*t*c[2][n]+t*t*t*c[3][n]).concat(w*(.82+.6*t*t)));P[j][0]+=Math.sin(t*8.5+i*2.1)*4.5*t*(1-t*.5)}return P});
+  return{nat,hw,tak}}
+/* afstand tot de waterkant: boven nul is water */
+function peilveld(lp,p,x0,W){const n=W*RH,wa=new Float32Array(n),be=new Float32Array(n),fx=new Float32Array(n),fy=new Float32Array(n),smax=(a,b,k)=>{const h=Math.max(0,k-Math.abs(a-b))/k;return Math.max(a,b)+h*h*k*.25},[cx,cy]=POEL,rs=p>0?.74+.26*Math.sqrt(p):0;
+  for(let i=0;i<W;i++){const x=x0+i,y=RY(x),h=lp.hw(x),hb=Math.max(h,3.4),sl=(RY(x+1)-RY(x-1))/2,q=1/Math.hypot(1,sl);
+    for(let j=0;j<RH;j++){const k=j*W+i,r1=wolkig(x/15+3,j/9)-.5,r2=ruis(x/3.7,j/3.1)-.5;let d=Math.abs(j-y)*q,a=x<cx?h-d:-99,b=x<cx?hb-d:-99,ux=q,uy=sl*q,best=a,ruw=Math.min(1,.3+h/14);
+      for(const P of lp.tak){const f=P[0],l=P[30];if(j<f[1]-26||x<Math.min(f[0],l[0])-46||x>Math.max(f[0],l[0])+46)continue;let m=-99,g=0;for(let s=0;s<30;s++){const A=P[s],B=P[s+1],vx=B[0]-A[0],vy=B[1]-A[1];let t=((x-A[0])*vx+(j-A[1])*vy)/(vx*vx+vy*vy);t=t<0?0:t>1?1:t;const e=A[2]+(B[2]-A[2])*t-Math.hypot(x-A[0]-vx*t,j-A[1]-vy*t);if(e>m){m=e;g=s}}
+        if(m>best){best=m;const A=P[g],B=P[g+1],L=Math.hypot(B[0]-A[0],B[1]-A[1])||1;ux=(B[0]-A[0])/L;uy=(B[1]-A[1])/L;ruw=Math.min(1,.05+P[g][2]/15)}
+        if(lp.nat)a=smax(a,m,7);b=smax(b,Math.max(m,-60),7)}
+      const ex=(x-cx)/70,ey=(j-cy)/34,el=Math.hypot(ex,ey),po=(1-el)*34,pw=rs?(1-el/rs)*34*rs:-99;if(rs)a=smax(a,pw,12);b=smax(b,po,12);
+      const ro=Math.max(ruw,glad(-8,4,po)),R=(r1*6.5+r2*1.7)*ro;wa[k]=a+R;be[k]=b+R*.9;const st=glad(2,16,pw)*.88;fx[k]=ux*(1-st)+st*.16;fy[k]=uy*(1-st)}}
+  return{wa,be,fx,fy}}
+function verfWater(el,forceer){const cv=el.querySelector('.wv'),T=totals(),ls=waterLijst('last');if(!cv||!el.clientWidth)return;const dk=(getComputedStyle(document.body).color.match(/\d+/g)||[0])[0]>128,klein=el.id!=='vijver',sm=innerWidth<861||klein,D=Math.min(sm?2:1.5,devicePixelRatio||1);
+  const x0=sm?-24:-Math.ceil(el.offsetLeft+4),W=(sm?424:Math.min(424,el.parentNode.clientWidth-el.offsetLeft))-x0,p=!T.inkomen&&!T.lasten?.42:peil(T),sig=[x0,W,dk,themaNu,SEIZOEN,$('[data-tijd]')?.dataset.tijd,D,T.inkomen,T.lasten,...ls.map(l=>l.v)].join();if(cv.dataset.sig===sig&&!forceer)return;cv.dataset.sig=sig;
+  const lp=loopVan(T,ls),F=peilveld(lp,p,x0,W),P=VERF(THEMAS.find(x=>x.k===themaNu)||THEMAS[0],dk),H=o=>typeof o==='string'?hx(o):o.map(hx),L=H(P.l),G=H(P.g),n8=P.nacht,zand=!!P.soort,w=Math.round(W*D),h=Math.round(RH*D),c=cv.getContext('2d'),g=geluk('water');
+  for(const q of[cv,el.querySelector('.wg')]){q.width=w;q.height=h;q.style.cssText=`left:${x0}px;width:${W}px;height:${RH}px`}
+  const grs=mx(G[0],G[1],.62),aarde=P.sn?(n8?[62,82,100]:[150,170,190]):n8?[34,34,30]:zand?[150,116,78]:[92,74,50],diep=n8?mx([9,27,40],L[0],.25):mx([28,72,82],L[0],.22),mid=n8?mx([24,54,70],L[1],.35):mx(P.sn?[74,130,156]:[66,122,136],L[1],.38),lucht=n8?mx(L[1],L[2],.4):mx(L[1],L[2],.35),oev=mx(aarde,grs,.35),ondiep=mx(aarde,mid,n8?.45:.4),sneeuw=n8?[128,150,168]:[250,250,250];
+  if(klein){const q=el.closest('#gkWater');if(q)q.style.background=`linear-gradient(transparent 14%,${css(G[0])} 14%,${css(grs)})`}
+  const s=(A,x,y)=>{x=x<0?0:x>W-1.01?W-1.01:x;y=y<0?0:y>RH-1.01?RH-1.01:y;const X=x|0,Y=y|0,u=x-X,v=y-Y,k=Y*W+X;return(A[k]*(1-u)+A[k+1]*u)*(1-v)+(A[k+W]*(1-u)+A[k+W+1]*u)*v};
+  const im=c.createImageData(w,h),dt=im.data;
+  for(let J=0,o=0;J<h;J++)for(let I=0;I<w;I++,o+=4){const x=I/D,y=J/D,b=s(F.be,x,y);if(b<-12)continue;const a=s(F.wa,x,y),X=x+x0;let k,al=1;
+    if(a>0){/* water: ondiep aan de kant, diep in het midden, met doffe weerspiegeling */
+      const boven=1-glad(-3,8,s(F.wa,x,y-9)),onder=1-glad(-2,6,s(F.wa,x,y+5)),vert=wolkig(X/17+20+ruis(X/9,y/5)*.25,y/38),rim=ruis(X/19,y/1.9)*.6+ruis(X/8+5,y/1.1)*.4,d=glad(0,11,a);
+      k=mx(ondiep,mid,glad(0,4.5,a));k=mx(k,diep,d*.62);k=mx(k,lucht,(.22+.32*glad(.34,.7,vert))*glad(1,9,a)*(1-boven*.8));
+      k=mx(k,mx(grs,[14,34,30],.62),boven*.66);k=mx(k,rim>.5?lucht:diep,Math.abs(rim-.5)*.62*glad(1,5,a));k=mx(k,aarde,onder*.16);
+      if(P.sn){const ijs=(1-glad(0,3.5+3*ruis(X/11,y/7),a));k=mx(k,sneeuw,ijs*.62)}
+      const rnd=(1-glad(.2,1.3,a));if(ruis(X/6,y/4+9)>.45)k=mx(k,P.sn?sneeuw:lucht,rnd*.5);al=glad(0,.7,a)*.999+.001}
+    else{/* oever: aan de overkant zie je de wand, aan deze kant groeit het gras tot de rand */
+      const wand=glad(-1.5,3,s(F.be,x,y+6)),bed=glad(-.5,2.5,b),ko=wolkig(X/5,y/4);k=mx(oev,mx(aarde,[20,18,14],.42),wand*.75);k=mx(k,mx(aarde,[255,240,210],.25),(ko-.5)*.7);
+      if(bed>0)k=mx(k,mx(mx(aarde,[30,26,20],.25),[225,205,170],(ko-.42)*.7),bed);
+      if(P.sn)k=mx(k,b>-1&&bed<.4?mx(sneeuw,[120,150,180],wand*.75):sneeuw,.62);al=Math.max(bed,glad(-6.5-4*ko,-.4,b)*(.35+.65*wand));if(P.sn)al*=.96}
+    if(a>0&&a<.7){const e=mx(aarde,P.sn?[90,120,146]:[18,18,14],.4);k=mx(P.sn?sneeuw:e,k,al);al=1}
+    dt[o]=k[0];dt[o+1]=k[1];dt[o+2]=k[2];dt[o+3]=al*255*Math.min(1,(W-x)/14)}
+  c.setTransform(1,0,0,1,0,0);c.putImageData(im,0,0);c.setTransform(D,0,0,D,0,0);c.lineCap='round';
+  /* stenen en gras precies op de rand, van achter naar voren */
+  const rand=[];for(let j=4;j<RH-1;j++)for(let i=2;i<W-2;i++){const b=F.be[j*W+i];if(b>-2.6&&b<.2){const ny=F.be[(j-2>0?j-2:0)*W+i]-b;if(g()<(ny>0?.36:.2))rand.push([i,j,ny>0?1:0,g()])}}
+  const tint=P.sn?[[150,136,106],[186,176,150],[240,243,246]].map(k=>n8?mx(k,[44,62,78],.6):k):[mx(G[1],[18,42,28],.5),G[1],mx(G[1],G[0],.6),mx(G[0],n8?[130,160,130]:[246,238,160],.4)];
+  const steen=(x,y,r)=>{const b=P.sn?[126,134,142]:[132,128,116],q=n8?.55:0,K=v=>css(mx(mx(b,[255,250,238],v),[22,34,44],q));c.fillStyle='rgba(14,24,22,.3)';c.beginPath();c.ellipse(x-r*.12,y+r*.34,r*1.12,r*.46,0,0,7);c.fill();const m=g()*.5,vorm=(sx,sy,u)=>{c.beginPath();for(let i=0;i<=9;i++){const a=i/9*6.283,q=1+.13*Math.sin(a*2+m*9)+.08*Math.sin(a*3+m*20),X=x+Math.cos(a)*r*sx*q+u*r*.12,Y=y-r*.1+Math.sin(a)*r*sy*q-u*r*.14;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath();c.fill()};c.lineJoin='round';
+    const gr=c.createLinearGradient(x+r*.5,y-r*.7,x-r*.4,y+r*.5);gr.addColorStop(0,K(.42));gr.addColorStop(.45,K(.05));gr.addColorStop(1,css(mx(mx(b,[24,28,30],.55),[14,24,34],q)));c.fillStyle=gr;vorm(1,.66,0);if(P.sn){c.fillStyle=css(sneeuw,.95);c.beginPath();c.ellipse(x+r*.05,y-r*.44,r*.74,r*.3,0,3.14,6.283);c.fill()}};
+  let st=0;for(const[i,j,na,q]of rand){const X=i+x0,dp=.62+.5*j/RH;
+    if(q<.012&&st<60){st++;const r=(2+g()*3.6)*dp;steen(i,j,r);if(g()<.6)steen(i+r*1.3,j+r*.3,r*.55)}
+    else if(q<(P.sn?.34:zand?.3:.95)&&wolkig(X/17,j/12)>.33){const lang=wolkig(X/23+8,j/18)>.56?1.5:1,H=(na?6.5:3.6)*dp*(.6+g()*.8)*lang,b=(g()-.42)*H*.8,y=j+(na?2.4:.6);c.strokeStyle=css(tint[(g()*tint.length)|0],.92);c.lineWidth=.6+dp*.45;c.beginPath();c.moveTo(i,y);c.quadraticCurveTo(i+b*.15,y-H*.6,i+b,y-H);c.stroke()}
+    if(P.bl.length&&na&&g()<.018){c.fillStyle=css(hx(P.bl[(g()*P.bl.length)|0]),.95);c.beginPath();c.ellipse(i,j-4*dp,1.5*dp,1.1*dp,0,0,7);c.fill()}}
+  /* riet en lisdodde bij de vijver */
+  const riet=(x,y,n,S)=>{for(let i=0;i<n;i++){const bx=x-x0+(g()-.5)*20*S,H=(24+g()*24)*S,b=(g()-.45)*H*.42,k=P.sn?mx([158,140,104],n8?[40,56,72]:[210,200,180],g()*.5):mx(tint[0],tint[2],g());c.strokeStyle=css(k,.96);c.lineWidth=(1+g()*.8)*S;c.beginPath();c.moveTo(bx,y+g()*3);c.quadraticCurveTo(bx+b*.1,y-H*.6,bx+b,y-H);c.stroke();if(i%4===1){c.strokeStyle=css(n8?[62,48,40]:[104,70,46]);c.lineWidth=3.1*S;c.beginPath();c.moveTo(bx+b*.82,y-H*.86);c.lineTo(bx+b*.97,y-H*1.02);c.stroke()}}};
+  riet(388,84,15,1);riet(262,118,8,.72);
+  if(!P.sn&&p>.12&&!zand)for(const[x,y,r]of[[352,104,7],[365,99,5],[343,110,4.500],[300,76,4]]){const X=x-x0;if(s(F.wa,X,y)<4)continue;c.fillStyle='rgba(8,26,30,.28)';c.beginPath();c.ellipse(X-.6,y+1.2,r,r*.42,0,0,7);c.fill();const gr=c.createLinearGradient(X-r,y,X+r,y-2);gr.addColorStop(0,css(mx(tint[0],[60,110,70],.4)));gr.addColorStop(1,css(mx(tint[2],n8?[60,90,70]:[170,200,120],.3)));c.fillStyle=gr;c.beginPath();c.moveTo(X,y);c.ellipse(X,y,r,r*.42,0,.35,6.1);c.closePath();c.fill();
+    if(r===7){for(const[a,q]of[[-.9,.8],[.9,.8],[-.45,1],[.45,1],[0,1.1]]){c.save();c.translate(X-2,y-.6);c.rotate(a);c.fillStyle=css(mx(n8?[150,138,152]:[252,240,242],[226,150,172],Math.abs(a)*.35));c.beginPath();c.ellipse(0,-3.4*q,1.5,3.6*q,0,0,7);c.fill();c.restore()}}}
+  stroomGL(el,F,W,{licht:n8?[150,180,196]:mx(lucht,[255,255,255],.62),donker:mx(diep,[6,24,32],.45),k:n8?.5:1})}
+/* het bewegende water: rimpels die met de stroom meelopen (WebGL); zonder WebGL blijft het geschilderde water gewoon staan */
+const VS='attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+const FS=`precision highp float;varying vec2 v;uniform sampler2D m;uniform vec2 s;uniform float t,k;uniform vec3 l,d;
+float h(vec2 p){p=fract(p*vec2(.1031,.1137));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float lic(vec2 p,vec2 f,float g){float r=0.;for(int i=-3;i<=3;i++){vec2 q=p+f*float(i)*2.6-f*g;r+=n(q*vec2(.36,.62))*.62+n(q*vec2(.85,1.3)+7.)*.38;}return r/7.;}
+void main(){vec4 c=texture2D(m,v);float a=c.b*40.-8.;if(a<.2){gl_FragColor=vec4(0.);return;}vec2 f=c.rg*2.-1.;float sp=length(f);vec2 e=sp>.02?f/max(sp,.02):vec2(1.,0.);vec2 p=v*s;
+float w=.18+sp,T=t*.22,p0=fract(T),p1=fract(T+.5);float r=mix(lic(p,e,p0*58.*w),lic(p+31.,e,p1*58.*w),abs(p0*2.-1.));
+float rand=smoothstep(.2,2.6,a),li=smoothstep(.535,.66,r)*.5*rand,ds=smoothstep(.46,.35,r)*.3*rand,sch=(1.-smoothstep(.4,2.2,a))*smoothstep(.5,.6,r)*.55;
+float gl=smoothstep(.8,.96,n(p*vec2(.5,1.1)+vec2(t*.5,0.)))*smoothstep(.55,.62,r)*.5;float A=clamp(li+sch+gl,0.,.8)*k;float B=ds*k*(1.-A);gl_FragColor=vec4(l*A+d*B,A+B);}`;
+function stroomGL(el,F,W,kl){const cv=el.querySelector('.wg');let o=cv._o;
+  if(!o){const g=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false,powerPreference:'low-power'});if(!g)return;const mk=(ty,src)=>{const s=g.createShader(ty);g.shaderSource(s,src);g.compileShader(s);return s},pr=g.createProgram();g.attachShader(pr,mk(g.VERTEX_SHADER,VS));g.attachShader(pr,mk(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return;
+    g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const[q,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,q,v);
+    o=cv._o={g,u:n=>g.getUniformLocation(pr,n),zicht:true,vorig:0};new IntersectionObserver(e=>{o.zicht=e[0].isIntersecting}).observe(cv);
+    const lus=n=>{if(!cv.isConnected){g.getExtension('WEBGL_lose_context')?.loseContext();return}requestAnimationFrame(lus);if(!o.zicht||document.hidden||n-o.vorig<30||stil()&&!o.vers)return;o.vorig=n;o.vers=false;g.uniform1f(o.ut,n/1000%3600);g.drawArrays(g.TRIANGLES,0,3)};requestAnimationFrame(lus)}
+  const{g}=o,n=W*RH,b=new Uint8Array(n*4);for(let i=0;i<n;i++){b[i*4]=F.fx[i]*127+128;b[i*4+1]=F.fy[i]*127+128;b[i*4+2]=Math.max(0,Math.min(255,(F.wa[i]+8)/40*255));b[i*4+3]=255}
+  g.viewport(0,0,cv.width,cv.height);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,W,RH,0,g.RGBA,g.UNSIGNED_BYTE,b);o.ut=o.u('t');g.uniform2f(o.u('s'),W,RH);g.uniform1f(o.u('k'),kl.k);g.uniform3fv(o.u('l'),kl.licht.map(x=>x/255));g.uniform3fv(o.u('d'),kl.donker.map(x=>x/255));o.vers=true}
 function waterHtml(T,oud,knop){
-  const bs=waterLijst('baan'),ls=waterLijst('last'),p=peil(T),over=T.inkomen-T.lasten,mb=Math.max(1,...bs.map(b=>b.v)),nieuw=id=>oud&&!oud.ids.includes(id)?' nieuw':'',maat=x=>x>0?(.42+.58*Math.sqrt(x)).toFixed(3):T.inkomen||T.lasten?.24:0;
+  const ls=waterLijst('last'),over=T.inkomen-T.lasten,lp=loopVan(T,ls),tk=TAK[ls.length]||[];
   const el=(id,k,naam,kl,st,bin,v)=>knop?`<button type="button" id="w-${esc(id)}" class="${kl}" data-water="${k}" data-wid="${esc(id)}" aria-label="${esc(naam+', '+eur(v)+' per maand')}" style="${st}">${bin}</button>`:`<span class="${kl}" style="${st}">${bin}</span>`;
-  const wolken=bs.map(b=>{const w=Math.sqrt(b.v/mb),n=Math.round(8+10*w);
-    return el(b.id,'baan',b.naam,'rw'+nieuw(b.id),`--b:${Math.round(76+42*w)}px;--n:${n}`,`${Array.from({length:n},(_,i)=>`<s aria-hidden="true" style="--i:${i}"></s>`).join('')}<svg viewBox="0 0 120 70" aria-hidden="true"><g fill="url(#wolkw)"><ellipse cx="34" cy="38" rx="34" ry="21"/><ellipse cx="64" cy="27" rx="38" ry="27"/><ellipse cx="90" cy="40" rx="32" ry="20"/></g><ellipse cx="60" cy="50" rx="60" ry="17" fill="url(#wolkd)"/><g fill="url(#wolkw)"><ellipse cx="46" cy="33" rx="26" ry="16"/><ellipse cx="78" cy="31" rx="24" ry="15"/></g></svg><span class="bord" data-wid="${esc(b.id)}">${esc(b.kort)}<small>+${esc(eur0(b.v))}</small></span>`,b.v)}).join('');
-  const plek=ls.length===1?[1]:ls.length===2?[0,2]:[1,0,2],mx=Math.max(T.inkomen,T.lasten,1);
-  const beken=ls.map((l,i)=>{const d=BEEK[plek[i]],w=(5+19*Math.sqrt(l.v/mx)).toFixed(1);return`<path class="oeverb" d="${d}" stroke-width="${(+w+5).toFixed(1)}"/><path class="stroom${nieuw(l.id)}" d="${d}" stroke-width="${w}"/><path class="golf" d="${d}" style="animation-duration:${(2.1-1.1*l.v/mx).toFixed(2)}s"/>`}).join('');
-  const riet=(x,y)=>`<g class="riet" transform="translate(${x} ${y})"><path d="M0 0Q-2-20-12-34M2 0Q0-22-4-42M5 0Q5-24 6-46M8 0Q10-20 13-36M10 0Q14-14 23-26"/><ellipse cx="6" cy="-45" rx="2" ry="6"/><ellipse cx="-4" cy="-41" rx="1.700" ry="5"/></g>`;
-
-  const naam=!T.inkomen?'':over<0?`Tekort ${eur0(-over)}`:`Over ${eur0(over)}`;
-  const vijver=`<svg viewBox="0 0 400 150" aria-hidden="true"><path class="kuil" d="M58 66C54 36 118 19 186 19 266 17 342 32 344 61 346 94 272 109 196 108 122 109 62 98 58 66z"/><path class="kuil2" d="M70 66C66 42 126 26 188 26 260 25 330 38 332 62 334 88 266 101 196 100 128 101 72 92 70 66z"/>${beken}<g class="peil" style="--p:${maat(p)};--pv:${oud?maat(oud.p):.05}"><path d="M73 65C70 43 128 28 188 28 260 27 327 39 329 62 330 86 264 99 196 98 130 99 75 89 73 65z" fill="url(#water)"/><g>${[[150,44,34],[240,40,42],[196,54,56],[262,62,30],[132,66,30]].map(([x,y,w],i)=>`<ellipse class="glim" style="--i:${i}" cx="${x}" cy="${y}" rx="${w}" ry="2.2"/>`).join('')}</g></g>${[[60,82,9,5],[74,91,6,4],[336,80,10,6],[322,91,6,3.500],[112,23,7,4],[290,25,8,4.500]].map(([x,y,a,b],i)=>`<ellipse class="steen" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/><ellipse class="steen l" cx="${x-a*.15}" cy="${y-b*.3}" rx="${a*.7}" ry="${b*.55}"/>`).join('')}${T.inkomen?[[150,60],[242,54],[206,74]].map(([x,y],i)=>`<ellipse class="kring" style="--i:${i}" cx="${200+(x-200)*maat(p)}" cy="${y}" rx="17" ry="6"/>`).join('')+[[168,50],[226,60],[190,72],[250,48]].map(([x,y],i)=>`<path class="schitter" style="--i:${i}" d="M${f1(200+(x-200)*maat(p))} ${y}h9"/>`).join(''):''}${riet(66,72)}${riet(330,58)}</svg>`
-    +(naam?el('vijver','vijver',over<0?'Vijver, je komt tekort':'Vijver, dit houd je over','bord','left:50%;top:41%',esc(naam),Math.abs(over)):knop?`<button type="button" class="bord" id="w-leeg" data-nieuw="baan" style="left:50%;top:41%">Vul je inkomen in</button>`:'')
-    +ls.map((l,i)=>{const[x,y]=BORD[plek[i]];return el(l.id,'last',l.naam,'bord',`left:${x/4}%;top:${(y/1.5).toFixed(1)}%`,esc(l.kort)+`<small>−${esc(eur0(l.v))}</small>`,l.v)}).join('');
-  return{wolken,vijver}}
+  const b=(kop,bedrag)=>`<small>${kop}</small><b>${esc(bedrag)}</b>`,pl=(x,y)=>`left:${f1(x/4)}%;top:${f1(y/RH*100)}%`;
+  return{wolken:'',vijver:`<canvas class="wv" aria-hidden="true"></canvas><canvas class="wg" aria-hidden="true"></canvas><svg viewBox="0 0 400 ${RH}" aria-hidden="true">${ls.map((l,i)=>`<path class="tik-p" data-water="last" data-wid="${esc(l.id)}" d="M${lp.tak[i].slice(8).map(p=>f1(p[0])+' '+f1(p[1])).join('L')}" stroke-width="${f1(lp.tak[i][0][2]*2+18)}"/>`).join('')}</svg>`
+    +(T.inkomen?el('in','in','Komt binnen','bord wb in',pl(52,40),b('Erin',eur0(T.inkomen)),T.inkomen):knop?`<button type="button" class="bord wb leegw" id="w-leeg" data-nieuw="baan" style="${pl(120,46)}">Vul je inkomen in</button>`:'')
+    +(T.inkomen?el('vijver','vijver',over<0?'Je komt tekort':'Dit houd je over','bord wb'+(over<0?' uit':' over'),pl(POEL[0],40),b(over<0?'Tekort':'Over',eur0(Math.abs(over))),Math.abs(over)):'')
+    +ls.map((l,i)=>el(l.id,'last',l.naam,'bord wb uit',pl(tk[i][1],180),b(esc(l.kort),'−'+eur0(l.v)),l.v)).join('')}}
 const waterNu=()=>({p:peil(totals()),ids:[...waterLijst('baan'),...waterLijst('last')].map(x=>x.id)});
-let waterSig='',waterOud=null;
+let waterSig='',waterOud=null;matchMedia('(max-width:860px)').addEventListener('change',()=>renderWater(totals()));
 function renderWater(T){if(!loaded)return;
-  const sig=JSON.stringify([waterLijst('baan'),waterLijst('last'),geheim]);if(sig===waterSig)return;waterSig=sig;
-  const h=waterHtml(T,waterOud,true);$('#wolken').innerHTML=h.wolken;$('#vijver').innerHTML=h.vijver;$('#scene').toggleAttribute('data-regen',!!h.wolken);waterOud=waterNu();toonTak()}
+  const sig=JSON.stringify([innerWidth<861,waterLijst('baan'),waterLijst('last'),geheim]);if(sig===waterSig)return;waterSig=sig;
+  const h=waterHtml(T,waterOud,true);$('#wolken').innerHTML=h.wolken;$('#vijver').innerHTML=h.vijver;verfWater($('#vijver'));$('#scene').toggleAttribute('data-regen',!!h.wolken);waterOud=waterNu();toonTak()}
 /* na een wijziging: laat zien wat er met het water gebeurt */
 let waterVan=null,waterT=0;
 function waterMeld(p,d){if(!waterVan)waterVan={oud:waterNu(),d:{}};const q=waterVan.d[p.id]=waterVan.d[p.id]||{p,d:0};q.d+=d;clearTimeout(waterT);waterT=setTimeout(waterMoment,80)}
 function waterMoment(){const w=waterVan;waterVan=null;const m=Object.values(w?.d||{}).filter(x=>Math.abs(x.d)>=.01).pop();if(!m)return;
   const q=$('#scene').getBoundingClientRect();if(q.height>0&&q.bottom>200)return;
-  const in_=m.p.soort==='baan',kop=in_?(m.d>0?'Het gaat harder regenen!':'Er valt minder regen'):(m.d>0?'Er stroomt meer water weg':'Er blijft meer water staan');
+  const in_=m.p.soort==='baan',kop=in_?(m.d>0?'Er komt meer binnen':'Er komt minder binnen'):(m.d>0?'Er gaat meer uit, je houdt minder over':'Er gaat minder uit, je houdt meer over');
   $('#gkTekst').innerHTML=`<b>${kop}</b><span>${esc(m.p.naam||EEN[m.p.soort])}: ${esc(sgn(m.d))} per maand</span>`;
   const h=waterHtml(totals(),w.oud,false);$('#gkBoom').hidden=true;$('#gkBoom').innerHTML='';const g=$('#gkWater');g.innerHTML=`<div class="wolken">${h.wolken}</div><div class="vijver">${h.vijver}</div>`;g.hidden=false;
-  const gk=$('#groeik');gk.classList.remove('groeit','nat');gk.hidden=false;void gk.offsetWidth;if(!stil())gk.classList.add('groeit');clearTimeout(weg);weg=setTimeout(()=>{gk.hidden=true;g.innerHTML=''},7500)}
+  const gk=$('#groeik');gk.classList.remove('groeit','nat');gk.hidden=false;verfWater(g.querySelector('.vijver'));void gk.offsetWidth;if(!stil())gk.classList.add('groeit');clearTimeout(weg);weg=setTimeout(()=>{gk.hidden=true;g.innerHTML=''},7500)}
 $('#scene').addEventListener('click',e=>{const b=e.target.closest('[data-water]');if(!b)return;gekozen=[b.dataset.water,b.dataset.wid];toonTak();if(!stil()){b.classList.remove('nieuw','tik');void b.offsetWidth;b.classList.add('tik');setTimeout(()=>b.classList.remove('tik'),500)}});
 /* de uitleg onder de tuin in beeld houden */
-$('#scene').addEventListener('click',e=>{if(!e.target.closest('[data-tak],[data-water],.pot'))return;const d=$('#takInfo').getBoundingClientRect().bottom-(innerHeight-(matchMedia('(max-width:860px)').matches?96:16));if(d>0)scrollBy({top:d,behavior:rustig()})});
 
 /* tak aantikken: schudden, iets laten vallen en vertellen wat erin zit */
 function strooi(el,k,kl){if(stil()||!el)return;const q=el.getBoundingClientRect();
@@ -991,7 +1278,7 @@ let netNu=null,telT=0;
 function toonNet(x){const n=$('#net'),pt=EUR.formatToParts(x),z=t=>esc(pt.filter(t).map(q=>q.value).join(''));
   n.innerHTML=(x<0?'−':'')+'<span class="cur">€</span>'+(geheim?'•••':z(q=>q.type==='integer'||q.type==='group')+'<span class="dec">,'+z(q=>q.type==='fraction')+'</span>')}
 function renderHero(T){
-  renderPotten();renderTuin();renderWater(T);if(!gekozen)toonTak();
+  leegBeeld(T);renderPotten();renderTuin();renderWater(T);if(!gekozen)toonTak();
   const van=netNu;if(loaded)netNu=T.netto;cancelAnimationFrame(telT);
   if(van!=null&&Math.abs(van-T.netto)>=.01&&loaded&&!geheim&&!stil()){const t0=performance.now(),stap=t=>{const f=Math.min(1,(t-t0)/900),e=1-(1-f)**3;toonNet(van+(T.netto-van)*e);if(f<1)telT=requestAnimationFrame(stap);else toonNet(T.netto)};telT=requestAnimationFrame(stap)}else if(loaded)toonNet(T.netto);
   $('#kB').textContent=eur0(T.bezit);$('#kS').textContent=eur0(T.schuld);
@@ -1003,13 +1290,20 @@ function renderHero(T){
     :'<p class="none">Voeg je eerste rekening toe, dan zie je hier hoe je geld verdeeld is.</p>';
   let klaar='';try{klaar=localStorage.getItem('stappen')}catch{}
   const ex=soorten().filter(k=>k!=='rekening'&&!inBoom(k).length).map(k=>['boom:'+k,boomT(k).eigen?`Vul je boom ${esc(boomT(k).t)}`:`Vul je ${boomT(k).t.toLowerCase()}`,esc(boomT(k).d),loof(k)[0][2]]);
-  const st=[['rekening','Vul een rekening in','Je betaal- of spaarrekening. Dit wordt je eerste boom.','#b9d3b4',of('rekening')],['baan','Vul je inkomen in','Dit worden wolken. Ze vullen je vijver.','#b9d3d1',of('baan')],['last','Vul je vaste lasten in','Zoals huur en telefoon. Dit worden stroompjes uit je vijver.','#e6c3ab',of('last')],['potje','Maak een spaarpotje','Voor een vakantie bijvoorbeeld. Dit wordt een dier.','#e8d7a2',potten()]],af=st.filter(x=>x[4].length),uit=klaar==='weg'||af.length===st.length;
+  const st=[['rekening','Vul een rekening in','Je betaal- of spaarrekening. Dit wordt je eerste boom.','#b9d3b4',of('rekening')],['baan','Vul je inkomen in','Dit wordt een rivier door je tuin.','#b9d3d1',of('baan')],['last','Vul je vaste lasten in','Zoals huur en telefoon. Dit worden beekjes die van de rivier aftakken.','#e6c3ab',of('last')],['potje','Maak een spaarpotje','Voor een vakantie bijvoorbeeld. Dit wordt een dier.','#e8d7a2',potten()]],af=st.filter(x=>x[4].length),uit=klaar==='weg'||af.length===st.length;
   const s=$('#stappen');s.hidden=!loaded||uit&&!ex.length;
   const knop=x=>`<button type="button" class="rij" id="s-${esc(x[0])}" ${x[0].startsWith('boom:')?`data-boom="${esc(x[0].slice(5))}"`:`data-nieuw="${x[0]}"`} aria-haspopup="dialog"><i aria-hidden="true" style="background:${x[3]}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span><b>${x[1]}</b><small>${x[2]}</small></span><span></span></button>`;
-  s.innerHTML=s.hidden?'':uit?`<h2>Nog in te vullen</h2>${ex.map(knop).join('')}`:`<div class="kh"><h2>Zo begin je</h2><span class="mute">${af.length} van ${st.length} klaar</span></div>${st.map(x=>x[4].length?`<div class="rij ok"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l5 5 9-11"/></svg></i><span><b>${x[1].replace(/^Vul /,'').replace(/ in$/,'').replace(/^Maak /,'').replace(/^./,c=>c.toUpperCase())}<span class="skip">, klaar</span></b></span></div>`:knop(x)).join('')}${ex.map(knop).join('')}<button type="button" class="link" id="stapWeg">Niet meer tonen</button>`;
+  s.innerHTML=s.hidden?'':uit?`<h2>Nog in te vullen</h2>${ex.map(knop).join('')}`:`<div class="kh"><h2>Zo begin je</h2><span class="mute">${af.length} van ${st.length} klaar</span></div>${T.posten?'<button type="button" class="btn acc" id="gidsK" data-gids>Stap voor stap verder</button>':''}${st.map(x=>x[4].length?`<div class="rij ok"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l5 5 9-11"/></svg></i><span><b>${x[1].replace(/^Vul /,'').replace(/ in$/,'').replace(/^Maak /,'').replace(/^./,c=>c.toUpperCase())}<span class="skip">, klaar</span></b></span></div>`:knop(x)).join('')}${ex.map(knop).join('')}<button type="button" class="link" id="stapWeg">Niet meer tonen</button>`;
 }
 const standen=()=>Object.values(items).filter(p=>p.soort==='stand').sort((a,b)=>a.maand<b.maand?-1:1);
 let maandK=KEY;
+/* in het kort: wat je cijfers betekenen, alleen rekenwerk en geen advies */
+function renderKort(T){const el=$('#kort'),R=[],over=T.inkomen-T.lasten,ls=waterLijst('last').filter(l=>items[l.id]);
+  if(T.lasten>0&&T.spaar>0){const m=T.spaar/T.lasten;R.push([m>=1?`Met je spaargeld betaal je ${m>=24?'meer dan 2 jaar':m<1.95?'ruim een maand':String(rnd(m,1)).replace('.',',')+' maanden'} al je vaste lasten.`:'Je spaargeld is minder dan één maand vaste lasten.','data-ga="bezit"','M4 11h16v9H4zM8 11V8a4 4 0 0 1 8 0v3'])}
+  const ps=potten().filter(p=>+p.doel>val(p)).sort((a,b)=>ver(b)-ver(a)),p=ps[0];
+  if(p){const op=klaarOp(val(p),+p.doel,+p.plan||0),n=over>0?Math.ceil((p.doel-val(p))/over-1e-9):0,nm=esc(p.naam||'Je potje');R.push([op?`${nm} is vol in ${op} als je zo doorgaat.`:n>0&&n<=60?`Zet je alles wat overblijft in ${nm}, dan is het doel in ${n===1?'één maand':n+' maanden'} gehaald.`:`Voor ${nm} heb je nog ${esc(eur0(p.doel-val(p)))} nodig.`,`data-open="${esc(p.id)}"`,'M12 3v18M5 10l7-7 7 7'])}
+  if(ls.length>1&&T.inkomen>0)R.push([`${esc(ls[0].naam)} is je grootste vaste last: ${Math.round(ls[0].v/T.inkomen*100)}% van je inkomen.`,`data-open="${esc(ls[0].id)}"`,'M4 20V10M10 20V4M16 20v-7M22 20H2']);
+  el.hidden=!R.length;const h=`<h2>In het kort</h2>`+R.map(([t,a,d])=>`<button type="button" class="kortr" ${a}><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></i><span>${t}</span></button>`).join('');if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
 function renderDuo(T){
   const st=standen().filter(s=>s.maand!==KEY).slice(-11);if(T.posten)st.push({maand:KEY,netto:T.netto});
   const max=Math.max(1,...st.map(s=>Math.abs(+s.netto||0))),leeg=[];
@@ -1027,13 +1321,13 @@ function renderDuo(T){
 }
 function renderLists(){
   const PER={maand:'per maand',kwartaal:'per kwartaal',jaar:'per jaar'};
-  const zet=(k,f,leeg)=>{const ps=of(k),el=$('#lijst-'+k),s=$('#som-'+k);el.innerHTML=ps.length?ps.map(f).join(''):`<p class="none">${leeg}</p>`;if(s)s.textContent=ps.length?eur0(ps.reduce((t,p)=>t+val(p),0)):''};
+  const zet=(k,f,leeg)=>{const w=p=>k==='baan'||k==='last'?pm(p):val(p),ps=of(k).sort((a,b)=>w(b)-w(a)),el=$('#lijst-'+k),s=$('#som-'+k);el.innerHTML=ps.length?ps.map(f).join(''):`<p class="none">${leeg}</p>`;if(s)s.textContent=ps.length?eur0(ps.reduce((t,p)=>t+val(p),0)):''};
   zet('baan',p=>rij(p,esc(net(p.type)||'Inkomen'),eur(maand(p)),`<small>${+p.netto?'per maand':esc(ed(+p.uren||0))+' uur'}</small>`),'Nog geen inkomen. Voeg bijvoorbeeld je bijbaan toe.');
   zet('last',p=>rij(p,esc(net(p.cat)||'Overig'),eur(+p.bedrag||0),`<small>${PER[p.per]||PER.maand}</small>`),'Nog geen vaste lasten. Denk aan huur, telefoon of een abonnement.');
   zet('rekening',p=>rij(p,{spaar:'Spaarrekening',vrij:'Geld om te beleggen'}[p.type]||'Betaalrekening',eur(val(p))),'Nog geen rekeningen.');
-  {const ps=potten();$('#lijst-potje').innerHTML=ps.length?ps.map(p=>rij(p,esc(potTekst(p)),eur(val(p)))).join(''):'<p class="none">Spaar je ergens voor? Maak een potje. Elk potje wordt een dier in je tuin.</p>';$('#som-potje').textContent=ps.length?eur0(ps.reduce((t,p)=>t+val(p),0)):''}
+  {const ps=potten();$('#lijst-potje').innerHTML=ps.length?ps.map(p=>rij(p,esc(potTekst(p))+(ver(p)==null?'':`<i class="vul"><em style="width:${proc(p)}%"></em></i>`),eur(val(p)))).join(''):'<p class="none">Spaar je ergens voor? Maak een potje. Elk potje wordt een dier in je tuin.</p>';$('#som-potje').textContent=ps.length?eur0(ps.reduce((t,p)=>t+val(p),0)):''}
   zet('schuld',p=>rij(p,'Nog terug te betalen',eur(val(p))),'Geen schulden ingevuld.');
-  zet('aandeel',p=>{const r=res(p);return rij(p,+p.aantal?esc(stuks(p.aantal)):'Totale waarde',eur(valA(p)),r==null?'':`<small class="${r>=0?'up':'dn'}">${esc(sgn(r))}</small>`)},'Heb je aandelen of een ETF? Vul in wat ze nu waard zijn. Een koppeling is niet nodig.');
+  const aT=of('aandeel').reduce((t,p)=>t+valA(p),0);zet('aandeel',p=>{const r=res(p);return rij(p,[+p.aantal?esc(stuks(p.aantal)):'',aT>0?Math.round(valA(p)/aT*100)+'% van je aandelen':'',koersStand(p)].filter(Boolean).join(', ')||'Totale waarde',eur(valA(p)),r==null?'':`<small class="${r>=0?'up':'dn'}">${esc(sgn(r))}</small>`)},'Heb je aandelen of een ETF? Vul in wat ze nu waard zijn. Een koppeling is niet nodig.');
   $('#aKnop').hidden=!of('aandeel').length;$('#geldKnop').hidden=!of('rekening').length;
   const q=$('#gR'),ps=[...of('rekening'),...inBoom('potje'),...inBoom('kind')],h=ps.map(p=>`<option value="${esc(p.id)}">${esc(p.naam||'Rekening')} (${esc(eur0(val(p)))})</option>`).join('');
   if(q.dataset.h!==h){const was=q.value;q.innerHTML=h;q.dataset.h=h;const sp=ps.find(p=>p.type==='spaar');if(q.dataset.zelf&&ps.some(p=>p.id===was))q.value=was;else if(sp)q.value=sp.id}
@@ -1041,7 +1335,7 @@ function renderLists(){
 }
 function geldUI(){const p=items[$('#gR').value],b=pn($('#gB').value),e=$('#gP');e.hidden=!(p&&b>0);if(!e.hidden)e.textContent=`${p.naam||'Rekening'} wordt ${eur(val(p)+($('#gMin').checked?-b:b))}.`+(p.mee==='al'?' Je totaal blijft gelijk, want dit geld staat al op een rekening.':'')}
 
-function render(){const fid=document.activeElement?.id,T=totals();document.body.classList.toggle('laden',!loaded);if(loaded)zetThema(bc().thema||'auto');renderHero(T);renderDuo(T);renderLists();renderBomen();renderLive(T);renderHandel();if(fid&&document.activeElement?.id!==fid)document.getElementById(fid)?.focus({preventScroll:true});if(loaded)keepStand(T)}
+function render(){const fid=document.activeElement?.id,T=totals();document.body.classList.toggle('laden',!loaded);if(loaded)zetThema(bc().thema||'auto');renderHero(T);renderDuo(T);if(loaded)renderKort(T);renderLists();renderBomen();renderLive(T);renderHandel();if(fid&&document.activeElement?.id!==fid)document.getElementById(fid)?.focus({preventScroll:true});if(loaded)keepStand(T)}
 
 /* maandstand bijhouden */
 function keepStand(T){
@@ -1053,7 +1347,7 @@ function keepStand(T){
   if(cur&&cur.netto===next.netto&&cur.bezit===next.bezit&&cur.schuld===next.schuld){lastStand=sig;return}
   lastStand=sig;items[next.id]=next;
   pending[next.id]=(pending[next.id]||0)+1;
-  wacht=wacht.then(()=>db.doc(basis+'/'+next.id).set(next)).catch(()=>{lastStand=''}).finally(()=>{pending[next.id]--});
+  const D=db.doc(basis+'/'+next.id),wp=pending;wacht=wacht.then(()=>D.set(next)).catch(()=>{lastStand=''}).finally(()=>{wp[next.id]--});
 }
 
 /* ---------- kopen en verkopen ---------- */
@@ -1073,14 +1367,14 @@ function plan(){
   if(!(b>0))return{fout:'Vul het totaalbedrag in euro in, bijv. 250,00.'};
   if(los){const w=oud?valA(oud):0,i=oud?oud.inleg:0;
     if(!koop&&b>w+.005)return{fout:`${naam} staat in de app op ${eur(w)}. Werk eerst de waarde bij.`};
-    const t=rnd(koop?w+b:w-b,2);na=t>0?{...(oud||{soort:'aandeel',naam,ticker:$('#hT').value.trim().toUpperCase()}),waarde:t,inleg:has(i)?rnd(koop?+i+b:i*t/w,2):null}:null}
+    const t=rnd(koop?w+b:w-b,2);na=t>0?{...(oud||{soort:'aandeel',naam,ticker:$('#hT').value.trim().toUpperCase()}),waarde:t,basis:null,inleg:has(i)?rnd(koop?+i+b:i*t/w,2):null}:null}
   else if(nieuw)na={soort:'aandeel',naam,ticker:$('#hT').value.trim().toUpperCase(),inleg:rnd(b,2),aantal:n,koers:rnd(b/n,4)};
   else if(koop){
     if(!h)return{fout:'Vul eerst bij dit aandeel in hoeveel stuks je al had.'};
     const t=rnd(h+n,6);na={...oud,aantal:t};
     if(has(oud.inleg))na.inleg=rnd(+oud.inleg+b,2);
     else for(const k of['aankoop','start'])if(has(oud[k]))na[k]=rnd((h*oud[k]+b)/t,4);
-    if(has(oud.koers))na.koers=rnd((h*oud.koers+b)/t,4);
+    if(has(oud.koers)){na.koers=rnd((h*eurK(oud)+b)/t,6);na.basis=null}
   }else{
     if(n>h+1e-9)return{fout:`Je hebt maar ${stuks(h)} ${naam}.`};
     const t=rnd(h-n,6);na=t>0?{...oud,aantal:t}:null;
@@ -1126,6 +1420,7 @@ $('#hF').addEventListener('submit',e=>{
 });
 $('#hL').addEventListener('click',e=>{const b=e.target.closest('[data-terug]');if(b)terug(b.dataset.terug)});
 
+$('#hN').addEventListener('input',e=>beursUI(e.target,$('#hT'),$('#hZ'),true));$('#hT').addEventListener('input',e=>{e.target.dataset.zelf=1});$('#hZ').addEventListener('click',e=>{const b=e.target.closest('[data-beurs]');if(b){beursKies(b.dataset.beurs,$('#hN'),$('#hT'),$('#hZ'));$('#hQ').focus()}});
 /* ---------- live koersen via Google Sheets ---------- */
 const GS='Google Sheets',ROWS=40;
 const cfg=()=>items['config-live']||null;
@@ -1164,8 +1459,7 @@ function onRows(result){
   live=next;liveAt=at;liveErr=null;
   const vandaag=new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
   geenGroei=true;of('aandeel').forEach(p=>{const l=lv(p);if(!l)return;
-    if(!+p.aantal&&!has(p.waarde)&&inleg(p)>0)patch(p.id,{aantal:Math.round(inleg(p)/(l.price*l.rate)*1e4)/1e4,geschat:new Date().toLocaleDateString('nl-NL')});
-    else if(+p.aantal&&!has(p.inleg)&&!has(p.aankoop)&&!has(p.start))patch(p.id,{start:Math.round(l.price*l.rate*1e4)/1e4,startDatum:vandaag})});geenGroei=false;
+    volgKoers(p,l,vandaag)});geenGroei=false;
   render();
 }
 function watch(){
@@ -1182,7 +1476,7 @@ async function writeSheet(id,first){
   await mcp.callTool(GS,'update_formulas',{spreadsheetId:id,range:'A1:F'+(ROWS+1),formulas:formulas(ts)});
   save('config-live',{...(cfg()||{}),id:'config-live',soort:'config',sheetId:id,tickers:ts.join(',')});
   watch();
-  setTimeout(()=>mcp.invalidate(GS,'get_values').catch(()=>{}),4000);
+  [3000,9000,20000].forEach(t=>setTimeout(()=>mcp?.invalidate(GS,'get_values').catch(()=>{}),t));
 }
 let syncT=0;
 function syncSoon(){clearTimeout(syncT);syncT=setTimeout(async()=>{
@@ -1196,17 +1490,17 @@ function money(v,c){try{return new Intl.NumberFormat('nl-NL',{style:'currency',c
 const since=()=>{const d=[...new Set(of('aandeel').filter(p=>!has(p.inleg)&&has(p.start)).map(p=>p.startDatum))];return d.length===1?d[0]:''};
 function renderLive(T){
   const c=cfg(),ps=of('aandeel'),rows=ps.filter(p=>lv(p)),aan=!!(liveAt&&!liveErr&&rows.length);
-  const day=rows.reduce((t,p)=>{const l=lv(p);return t+(l.pct!=null&&+p.aantal?valA(p)*l.pct/(100+l.pct):0)},0);
+  const day=rows.reduce((t,p)=>{const l=lv(p);return t+(l.pct!=null?valA(p)*l.pct/(100+l.pct):0)},0);
   const tr=ps.reduce((t,p)=>t+(res(p)||0),0),ti=ps.reduce((t,p)=>t+(res(p)==null?0:inleg(p)),0);
-  $('#live').innerHTML=`<p class="mute">Waarde van je aandelen</p><div class="groot">${esc(eur(T.aand))}</div>${aan||ti?`<dl class="duo2">${aan?`<div><dt>Vandaag</dt><dd class="${day>=0?'up':'dn'}">${esc(sgn(day))}</dd></div>`:''}${ti?`<div><dt>Resultaat${since()?' sinds '+esc(since()):''}</dt><dd class="${tr>=0?'up':'dn'}">${esc(sgn(tr))} (${esc(pct(tr/ti*100))})</dd></div>`:''}</dl>`:''}`;
+  $('#live').innerHTML=`<p class="mute">Waarde van je aandelen</p><div class="groot">${esc(eur(T.aand))}</div>${aan||ti?`<dl class="duo2">${aan?`<div><dt>Vandaag</dt><dd class="${day>=0?'up':'dn'}">${esc(sgn(day))}</dd></div>`:''}${ti?`<div><dt>Resultaat${since()?' sinds '+esc(since()):''}</dt><dd class="${tr>=0?'up':'dn'}">${esc(sgn(tr))} (${esc(pct(tr/ti*100))})</dd></div>`:''}</dl>`:''}${aan?`<p class="mute kt"><i aria-hidden="true"></i>Koersen lopen vanzelf mee, bijgewerkt om ${new Date(liveAt).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</p>`:''}`;
   $('#liveInst').hidden=!mcp||plekW==='toestel';
   const el=$('#liveInst'),tm=liveAt?new Date(liveAt).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}):'';
   if(el.querySelector('#sheetUrl')&&!c?.sheetId&&mcp&&!liveErr)return;
   const open=el.querySelector('details')?.open||!!liveErr;
-  const kop=!mcp?'Live koersen werken hier niet':!c?.sheetId?'Extra: automatische koersen (hoeft niet)':tm?'Live koersen, bijgewerkt om '+tm:'Koersen worden opgehaald…';
+  const kop=!mcp?'Live koersen werken hier niet':!c?.sheetId?'Automatische koersen aanzetten':tm?'Live koersen, bijgewerkt om '+tm:'Koersen worden opgehaald…';
   el.innerHTML=`<details class="live"${open?' open':''}><summary id="liveS"><span class="pulse${aan?' on':''}" aria-hidden="true"></span>${esc(kop)}</summary><div class="setup">${!mcp?'<p class="mute">Open de app in Claude met je Google Sheets-koppeling. Tot dan telt de prijs die je zelf invult.</p>'
-   :!c?.sheetId?`<ol><li>Maak een nieuwe, lege Google Sheet (sheets.new) die je alleen hiervoor gebruikt.</li><li>Plak hieronder de link.</li><li>Vul bij je aandelen een beurscode in, zoals NVDA of AMS:ASML.</li></ol><form id="sheetF" autocomplete="off"><input id="sheetUrl" aria-label="Link naar je Google Sheet" placeholder="https://docs.google.com/spreadsheets/d/…" required><button class="btn acc" type="submit">Koppelen</button></form>`
-   :'<p class="mute">Koersen komen via Google Sheets en kunnen 20 minuten achterlopen. Heb je bij een aandeel zelf een prijs ingevuld, dan telt die.</p>'}
+   :!c?.sheetId?`<ol><li>Maak een nieuwe, lege Google Sheet (sheets.new) die je alleen hiervoor gebruikt.</li><li>Plak hieronder de link.</li><li>Kies daarna je aandelen. De beurscode komt er vanzelf bij.</li></ol><form id="sheetF" autocomplete="off"><input id="sheetUrl" aria-label="Link naar je Google Sheet" placeholder="https://docs.google.com/spreadsheets/d/…" required><button class="btn acc" type="submit">Koppelen</button></form>`
+   :'<p class="mute">Je aandelen lopen vanzelf mee met de koers zodra je de app opent. Vul je zelf een waarde in, dan telt de app vanaf dat bedrag verder. De koersen komen via Google Sheets en kunnen 20 minuten achterlopen.</p>'}
    ${liveErr?`<p class="fout">${esc(errText(liveErr))}</p>${c?.sheetId?'<button type="button" class="btn zacht" id="liveRetry">Opnieuw proberen</button>':''}`:''}
    ${mcp&&c?.sheetId?'<div style="display:flex;flex-wrap:wrap;gap:0 20px"><button type="button" class="link" id="resetAll">Resultaat vanaf nu meten</button><button type="button" class="link" id="liveOff">Sheet ontkoppelen</button></div>':''}</div></details>`;
 }
@@ -1249,46 +1543,49 @@ if(window.visualViewport){const vv=()=>{const v=visualViewport,b=Math.max(0,inne
 function veld(c,p,f){if(f.n==='dier')return veldDier(p);const id='v-'+f.n,l=c.k==='bezit'&&f.n==='bedrag'&&['potje','kind'].includes(p.boom)?'Hoeveel zit er nu in?':LABEL[f.n]||f.l;
   if(f.opt)return`<fieldset class="veld"><legend>${l}</legend><div class="keus">${f.opt.map(([v,t],i)=>`<label><input type="radio" name="${f.n}" id="${id}${i?i:''}" value="${v}"${(p[f.n]||f.opt[0][0])===v?' checked':''}>${t.replace('rekening','')}</label>`).join('')}</div></fieldset>`;
   const inp=`<input id="${id}" name="${f.n}" ${f.num?'inputmode="decimal"':'autocapitalize="sentences"'} class="${['saldo','bedrag','netto','waarde'].includes(f.n)?'geld':''}" value="${esc(f.num?ed(p[f.n]):f.sug?net(p[f.n]):p[f.n]||'')}" placeholder="${esc(f.sug?'Typ zelf of kies hieronder':f.n==='netto'?'0,00':['inleg','aantal'].includes(f.n)&&c.k==='aandeel'?'Mag leeg':f.ph||'')}">`;
-  const keuze=c.k==='bezit'&&f.n==='naam'&&!p.id?(boomT(p.boom).vb||[]):c.k==='aandeel'&&f.n==='naam'&&!p.id?['ASML','Nvidia','Apple','Microsoft','Tesla','Wereldwijd ETF','S&P 500 ETF'].filter(x=>!of('aandeel').some(q=>q.naam===x)):f.sug?[...new Set([...of(c.k).map(q=>net(q[f.n])).filter(Boolean),...f.sug])].slice(0,9):[];
-  return`<div><label for="${id}" style="margin-bottom:6px">${l}</label>${inp}${keuze.length?`<div class="chips" data-voor="${id}">${keuze.map(x=>`<button type="button" aria-pressed="${x===net(p[f.n])}">${esc(x)}</button>`).join('')}</div>`:''}</div>`}
+  const keuze=c.k==='bezit'&&f.n==='naam'&&!p.id?(boomT(p.boom).vb||[]):c.k==='aandeel'&&f.n==='naam'&&!p.id?['ASML','Nvidia','Apple','Microsoft','Tesla','Shell','ING','VWRL','IWDA','VUSA'].filter(x=>!of('aandeel').some(q=>q.naam===x)):f.n==='naam'&&!p.id&&(c.k==='last'||c.k==='baan')?(c.k==='last'?['Huur','Hypotheek','Energie','Zorgverzekering','Telefoon','Internet','Sportschool','Autoverzekering']:['Salaris','Bijbaan','Pensioen','AOW','Zorgtoeslag','Huurtoeslag','Zakgeld']).filter(x=>!of(c.k).some(q=>q.naam===x)):f.sug?[...new Set([...of(c.k).map(q=>net(q[f.n])).filter(Boolean),...f.sug])].slice(0,9):[];
+  return`<div><label for="${id}" style="margin-bottom:6px">${l}</label>${['saldo','bedrag','netto','waarde'].includes(f.n)?`<span class="eur">${inp}</span>`:inp}${keuze.length?`<div class="chips" data-voor="${id}">${keuze.map(x=>`<button type="button" aria-pressed="${x===net(p[f.n])}">${esc(x)}</button>`).join('')}</div>`:''}</div>`}
 const lees=()=>Object.fromEntries([...new FormData($('#vF'))]);
+const meer=h=>`<details class="meer"><summary><span>Soort</span><b id="vS"></b></summary>${h}</details>`;
 function openVel(k,id,wijs){
   const c=CAT[k];let p=id?items[id]:{...wijs};if(!c||!p)return;if(p.boom==='potje'&&!p.mee)p={...p,mee:'los'};if(id&&k==='aandeel')p={...p,waarde:rnd(valA(p),2)};const f=n=>veld(c,p,c.f.find(x=>x.n===n));let h='';
   if(id&&k==='aandeel'){const l=lv(p),r=res(p),a=spark[tick(p)];h=`<dl class="cijf"><div><dt>Waarde nu</dt><dd>${esc(eur(valA(p)))}</dd></div><div><dt>Resultaat</dt><dd class="${r>=0?'up':'dn'}">${r==null?'<span class="mute">Nog onbekend</span>':esc(sgn(r))}</dd></div>${l?`<div><dt>Koers nu</dt><dd>${esc(money(l.price,l.cur))}</dd></div><div><dt>Vandaag</dt><dd class="${(l.pct||0)>=0?'up':'dn'}">${l.pct!=null?esc(pct(l.pct)):'onbekend'}</dd></div>${a?.length>1?line(a,(l.pct||0)>=0):''}`:''}</dl><div class="twee"><button type="button" class="btn acc" data-handel="koop" data-id="${esc(id)}">Gekocht</button><button type="button" class="btn zacht" data-handel="verkoop" data-id="${esc(id)}">Verkocht</button></div>`}
   if(id&&(k==='rekening'||p.boom==='potje'||p.boom==='kind'))h=`<button type="button" class="btn acc" data-geld="${esc(id)}">Geld erbij of eraf</button>`;
   const uur=k==='baan'&&!(+p.netto)&&(+p.uurloon||+p.uren);
-  const velden={bezit:()=>p.boom==='potje'?f('naam')+f('dier')+f('bedrag')+(p.mee==='al'||of('rekening').length?f('mee'):'')+f('doel')+f('plan'):f('naam')+f('bedrag')+(p.boom==='potje'||p.boom==='kind'?f('doel'):'')+(boomT(p.boom).hulp?`<p class="hulp">${boomT(p.boom).hulp}</p>`:''),rekening:()=>f('naam')+f('type')+f('saldo'),schuld:()=>f('naam')+f('bedrag'),last:()=>f('naam')+f('bedrag')+f('per')+f('cat'),
-    baan:()=>f('naam')+`<fieldset class="veld"><legend>Wat krijg je?</legend><div class="keus"><label><input type="radio" name="wijze" id="v-w1" value="vast"${uur?'':' checked'}>Vast bedrag</label><label><input type="radio" name="wijze" id="v-w2" value="uur"${uur?' checked':''}>Per uur</label></div></fieldset><div data-w="vast">${f('netto')}</div><div class="twee" data-w="uur">${f('uurloon')+f('uren')}</div>`+f('type'),
-    aandeel:()=>f('naam')+f('waarde')+`<div class="twee">${f('aantal')+f('inleg')}</div>`+(cfg()?.sheetId?f('ticker')+'<p class="hulp">Maak de waarde leeg om de live koers van de beurscode te gebruiken.</p>':'<p class="hulp">Neem de waarde over uit de app van je bank of broker. Vul je in wat je zelf hebt ingelegd, dan zie je ook je winst of verlies.</p>')}[k]();
+  const velden={bezit:()=>p.boom==='potje'?f('naam')+f('dier')+f('bedrag')+(p.mee==='al'||of('rekening').length?f('mee'):'')+f('doel')+f('plan'):f('naam')+f('bedrag')+(p.boom==='potje'||p.boom==='kind'?f('doel'):'')+(boomT(p.boom).hulp?`<p class="hulp">${boomT(p.boom).hulp}</p>`:''),rekening:()=>f('type')+f('saldo')+f('naam'),schuld:()=>f('naam')+f('bedrag'),last:()=>f('naam')+f('bedrag')+f('per')+meer(f('cat')),
+    baan:()=>f('naam')+`<fieldset class="veld"><legend>Wat krijg je?</legend><div class="keus"><label><input type="radio" name="wijze" id="v-w1" value="vast"${uur?'':' checked'}>Vast bedrag</label><label><input type="radio" name="wijze" id="v-w2" value="uur"${uur?' checked':''}>Per uur</label></div></fieldset><div data-w="vast">${f('netto')}</div><div class="twee" data-w="uur">${f('uurloon')+f('uren')}</div>`+meer(f('type')),
+    aandeel:()=>f('naam')+(cfg()?.sheetId?`<div class="twee">${f('aantal')+f('inleg')}</div>`+f('waarde')+'<p class="hulp">Vul het aantal in, of wat het nu waard is. Daarna loopt de waarde vanzelf mee met de koers. Met je inleg erbij zie je ook je winst of verlies.</p>'+`<details class="meer code"><summary><span>Beurscode</span><b id="vK"></b></summary>${f('ticker')}<p class="hulp">Zoek op google.com/finance. Je ziet dan bijvoorbeeld ASML : AMS. Vul dat hier in als AMS:ASML.</p></details>`:f('waarde')+`<div class="twee">${f('aantal')+f('inleg')}</div><p class="hulp">Neem de waarde over uit de app van je bank of broker. Vul je in wat je zelf hebt ingelegd, dan zie je ook je winst of verlies.</p><input type="hidden" id="v-ticker" name="ticker" value="${esc(p.ticker||'')}">`)}[k]();
   $('#vT').textContent=id?(p.naam||EEN[k]):(k==='bezit'?(boomT(p.boom).eigen?boomT(p.boom).t:boomT(p.boom).een):EEN[k])+' toevoegen';
-  $('#vI').innerHTML=h+`<form id="vF" autocomplete="off" novalidate>${velden}<p class="uitk" id="vU" role="status" hidden></p><p class="fout" id="vE" role="alert" hidden></p><button class="btn" type="submit">Bewaren</button></form>`+(id?'<button type="button" class="btn weg" id="vWeg">Verwijderen</button>':'');
-  vu={k,id,boom:p.boom,klaar:false};velUI();vu.sig=JSON.stringify(lees());open($('#vel'));
+  $('#vI').innerHTML=h+`<form id="vF" autocomplete="off" novalidate>${velden}<p class="uitk" id="vU" role="status" hidden></p><p class="fout" id="vE" role="alert" hidden></p><button class="btn" type="submit">Bewaren</button>${k==='last'&&!id?'<button class="btn zacht" type="submit" value="nog">Bewaren en nog een toevoegen</button>':''}</form>`+(id?'<button type="button" class="btn weg" id="vWeg">Verwijderen</button>':'');
+  vu={k,id,boom:p.boom,klaar:false};if(k==='aandeel'){(document.querySelector('#vF .chips')||$('#v-naam')).insertAdjacentHTML(document.querySelector('#vF .chips')?'beforebegin':'afterend','<div class="zoek" id="vZ" hidden></div>');if(p.ticker&&beursVan(p.naam)?.c!==tick(p))$('#v-ticker').dataset.zelf=1;if(cfg()?.sheetId)$('#v-waarde').placeholder='Mag leeg'}document.querySelectorAll('#vF .geld').forEach(mooiGeld);if(k==='rekening')$('#v-naam').placeholder='Mag leeg';velUI();vu.sig=JSON.stringify(lees());open($('#vel'));
 }
-function velUI(){const v=lees(),e=$('#vU');document.querySelectorAll('#vF [data-w]').forEach(x=>x.hidden=x.dataset.w!==v.wijze);
+function velUI(){const v=lees(),e=$('#vU'),vs=$('#vS'),vk=$('#vK');if(vk)vk.textContent=v.ticker||'Nog niet bekend';if(vs)vs.textContent=net(v.cat??v.type)||'Kies of typ zelf';document.querySelectorAll('#vF [data-w]').forEach(x=>x.hidden=x.dataset.w!==v.wijze);
   document.querySelectorAll('#vF .chips').forEach(x=>{const n=net(document.getElementById(x.dataset.voor).value);x.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))});
   const m=vu.k==='baan'&&v.wijze==='uur'?(pn(v.uurloon)||0)*(pn(v.uren)||0):vu.k==='last'&&v.per!=='maand'?pm({bedrag:pn(v.bedrag),per:v.per}):0;e.hidden=!m;if(m)e.textContent=`Dat is ${EUR.format(m)} per maand`;
   if(vu.boom==='potje'){const h=pn(v.bedrag)||0,g=pn(v.doel)||0,l=pn(v.plan)||0,op=klaarOp(h,g,l),t=[op?`Met ${EUR.format(l)} per maand ben je klaar in ${op}.`:g>0&&h>=g?'Je hebt je doel gehaald.':'',v.mee==='al'?'Dit potje telt niet nog een keer mee in je totaal.':''].filter(Boolean).join(' ');e.hidden=!t;e.textContent=t}}
 function herstel(q){openVel(q.k,q.id&&items[q.id]?q.id:null,{boom:q.boom});for(const[n,v]of Object.entries(q.v)){const r=document.querySelectorAll(`#vF [name="${n}"]`);r.forEach(x=>{if(x.type==='radio')x.checked=x.value===v;else x.value=v})}velUI()}
 $('#vel').addEventListener('close',()=>{if(!vu||vu.klaar||!$('#vF'))return;const v=lees();if(JSON.stringify(v)===vu.sig)return;const q={k:vu.k,id:vu.id,boom:vu.boom,v};toast('Nog niet bewaard',()=>herstel(q),'Verder invullen')});
-$('#vel').addEventListener('input',()=>{$('#vE').hidden=true;document.querySelectorAll('#vF [aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));velUI()});
+$('#vel').addEventListener('input',e=>{raadSoort(e.target);if(vu?.k==='aandeel'){if(e.target.id==='v-ticker')e.target.dataset.zelf=1;else if(e.target.id==='v-naam')beursUI(e.target,$('#v-ticker'),$('#vZ'),true)}$('#vE').hidden=true;document.querySelectorAll('#vF [aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));velUI()});
 $('#vel').addEventListener('click',e=>{
-  const ch=e.target.closest('.chips button');if(ch){const i=document.getElementById(ch.parentNode.dataset.voor);i.value=ch.textContent;if(vu.boom==='potje'&&!vu.id){const d=DIEREN.find(x=>x.vb===ch.textContent),q=d&&document.getElementById('v-d-'+d.k);if(q){q.checked=true;q.closest('label').scrollIntoView({block:'nearest',inline:'center',behavior:rustig()})}}velUI();return}
+  const bk=e.target.closest('[data-beurs]');if(bk){beursKies(bk.dataset.beurs,$('#v-naam'),$('#v-ticker'),$('#vZ'));velUI();$('#v-'+(cfg()?.sheetId?'aantal':'waarde')).focus();return}
+  const ch=e.target.closest('.chips button');if(ch){const i=document.getElementById(ch.parentNode.dataset.voor);i.value=ch.textContent;raadSoort(i);if(vu.k==='aandeel')beursUI(i,$('#v-ticker'),$('#vZ'));if(vu.boom==='potje'&&!vu.id){const d=DIEREN.find(x=>x.vb===ch.textContent),q=d&&document.getElementById('v-d-'+d.k);if(q){q.checked=true;q.closest('label').scrollIntoView({block:'nearest',inline:'center',behavior:rustig()})}}velUI();return}
   if(e.target.id==='vWeg'){const p=items[vu.id];vu.klaar=true;$('#vel').close();if(p){save(p.id,null,true);syncSoon();toast((p.naam||EEN[p.soort])+' verwijderd',()=>{save(p.id,p);syncSoon()})}}
 });
 $('#vel').addEventListener('submit',e=>{
-  e.preventDefault();const{k,id}=vu,c=CAT[k],v=lees(),d={};
-  const fout=(n,t)=>{const i=$('#v-'+n),q=$('#vE');q.textContent=t;q.hidden=false;i?.setAttribute('aria-invalid','true');i?.focus()};
+  e.preventDefault();const nog=e.submitter?.value==='nog',{k,id}=vu,c=CAT[k],v=lees(),d={};
+  const fout=(n,t)=>{const i=$('#v-'+n),q=$('#vE');q.textContent=t;q.hidden=false;i?.setAttribute('aria-invalid','true');if(i)(i.closest('.eur')||i).after(q);i?.focus()};
   if(!loaded)return fout('','Je gegevens worden nog geladen, probeer het zo opnieuw.');
   for(const f of c.f){if(!(f.n in v)&&(id||k==='aandeel'||k==='bezit'))continue;const x=v[f.n]??'';if(f.num){const g=pn(x);if(String(x).trim()&&g==null)return fout(f.n,'Vul een getal in, bijvoorbeeld 12,50.');d[f.n]=g}else d[f.n]=schoon(f,x)}
+  if(!d.naam)d.naam=k==='rekening'?{betaal:'Betaalrekening',spaar:'Spaarrekening'}[d.type]||'Beleggingen':k==='last'?d.cat:k==='baan'?d.type:k==='schuld'?'Schuld':'';
   if(!d.naam)return fout('naam','Vul nog een naam in.');
   if(k==='aandeel'){const q=id&&items[id],a=+d.aantal||0,w=d.waarde,live=cfg()?.sheetId&&d.ticker&&a>0;
-    if(w==null&&!live||w<0)return fout('waarde','Vul in wat het nu waard is.');if(d.aantal<0)return fout('aantal','Vul een aantal in, of laat het leeg.');
-    if(w==null)Object.assign(d,{waarde:null,koers:null});else if(q&&w===rnd(valA(q),2)&&a===(+q.aantal||0)){d.waarde=q.waarde??null;d.koers=q.koers??null}else Object.assign(d,zetWaarde(w,a))}
+    if(w==null&&!live||w<0)return fout(d.ticker&&cfg()?.sheetId?'aantal':'waarde',d.ticker&&cfg()?.sheetId?'Vul in hoeveel stuks je hebt, of hieronder wat het waard is.':'Vul in wat het nu waard is.');if(d.aantal<0)return fout('aantal','Vul een aantal in, of laat het leeg.');
+    const qa=+q?.aantal||0;if(w==null)Object.assign(d,{waarde:null,koers:null,basis:null});else if(q&&tick(q)===d.ticker&&w===rnd(valA(q),2)&&(a===qa||a>0&&qa>0&&has(q.koers))){d.waarde=q.waarde??null;d.koers=q.koers??null}else Object.assign(d,zetWaarde(w,a))}
   if(k==='baan'){if(v.wijze==='uur'){d.netto=null;if(!(d.uurloon>0&&d.uren>0))return fout(d.uurloon>0?'uren':'uurloon','Vul je uurloon en je uren in.')}else if(!(d.netto>0))return fout('netto','Vul in wat je per maand krijgt.')}
   for(const f of c.f)if(f.req&&d[f.n]==null)return fout(f.n,'Vul nog een bedrag in.');
   vu.klaar=true;$('#vel').close();
-  if(id){const o=items[id];if(o&&c.f.some(f=>f.n in d&&(o[f.n]??(f.num?null:''))!==(d[f.n]??(f.num?null:'')))){patch(id,d);toast(`${d.naam} bijgewerkt`,()=>patch(id,Object.fromEntries(c.f.map(f=>[f.n,o[f.n]??null]))))}}
-  else{const n=uid();save(n,{id:n,soort:k,gemaakt:Date.now(),...(k==='bezit'?{boom:vu.boom}:{}),...d});tab(k==='bezit'&&tabNu()==='overzicht'?'overzicht':THUIS[k]);toast(`${d.naam} toegevoegd`,()=>save(n,null,true))}
+  if(id){const o=items[id];if(o&&c.f.some(f=>f.n in d&&(o[f.n]??(f.num?null:''))!==(d[f.n]??(f.num?null:'')))){patch(id,d);toast(`${d.naam} bijgewerkt`,()=>patch(id,Object.fromEntries(c.f.map(f=>f.n).concat(k==='aandeel'?['basis','koersOp']:[]).map(n=>[n,o[n]??null]))))}}
+  else{const n=uid();if(nog)stilW=true;save(n,{id:n,soort:k,gemaakt:Date.now(),...(k==='bezit'?{boom:vu.boom}:{}),...d});tab(k==='bezit'&&tabNu()==='overzicht'?'overzicht':THUIS[k]);stilW=false;toast(`${d.naam} toegevoegd`,()=>save(n,null,true));if(nog){openVel(k,null,{});$('#vI').insertAdjacentHTML('afterbegin',`<p class="uitk" role="status">${esc(d.naam)} staat erin. Wat gaat er nog meer af?</p>`)}}
   syncSoon();
 });
 function openGeld(id){if(!$('#gR').options.length)return openVel('rekening');if(id){$('#gR').value=id;$('#gR').dataset.zelf=1}$('#gE').hidden=true;geldUI();open($('#velG'))}
@@ -1300,7 +1597,7 @@ $('#gF').addEventListener('submit',e=>{e.preventDefault();
   $('#gB').value='';$('#gPlus').checked=true;$('#velG').close();zet(d);toast(`${sgn(d)} op ${p.naam||'je rekening'}`,()=>zet(-d))});
 function openHandel(soort,id){$(soort==='verkoop'?'#hVerkoop':'#hKoop').checked=true;$('#hE').hidden=true;handelUI();if(id){$('#hA').value=id;$('#hA').dataset.zelf=1;handelUI()}open($('#velH'))}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.bomen!=null)openBomen(d.bomen);else if(d.potdier)nieuwPot(d.potdier);else if(d.nieuw==='potje')nieuwPot();else if(d.uitleg!=null)openUitleg(false);else if(d.boom)inVullen(d.boom);else if(d.waarde!=null)openWaarde();else if(d.kopie)openKopie(d.kopie);else if(d.aandelen!=null){of('aandeel').length?openHandel('koop'):openVel('aandeel')}else if(d.open)openVel(items[d.open]?.soort,d.open);else if(d.nieuw)d.nieuw==='spaar'?openVel('rekening',null,{type:'spaar',naam:'Spaarrekening'}):openVel(d.nieuw);
+  if(d.gids!=null)openGids();else if(d.bomen!=null)openBomen(d.bomen);else if(d.potdier)nieuwPot(d.potdier);else if(d.nieuw==='potje')nieuwPot();else if(d.uitleg!=null)openUitleg(false);else if(d.boom)inVullen(d.boom);else if(d.waarde!=null)openWaarde();else if(d.kopie)openKopie(d.kopie);else if(d.aandelen!=null){of('aandeel').length?openHandel('koop'):openVel('aandeel')}else if(d.open)openVel(items[d.open]?.soort,d.open);else if(d.nieuw)d.nieuw==='spaar'?openVel('rekening',null,{type:'spaar',naam:'Spaarrekening'}):openVel(d.nieuw);
   else if(d.geld!=null)openGeld(d.geld);else if(d.handel)openHandel(d.handel,d.id);else if(d.ga)tab(d.ga);
   else if(d.maand){maandK=d.maand;renderDuo(totals());document.getElementById(b.id)?.focus({preventScroll:true})}
   else if(b.id==='plus')open($('#velPlus'));
@@ -1313,7 +1610,8 @@ const bewaarT=ch=>save('config-bomen',{...bc(),id:'config-bomen',soort:'config',
 function kaartje({id,naam,type='checkbox',v,aan,vast,plaat,badge='',t,em='',d=''}){return`<label class="bk"><input type="${type}" name="${naam}" id="${esc(id)}" value="${esc(v)}"${aan?' checked':''}${vast?' disabled':''}><span class="bkp" aria-hidden="true">${plaat}${badge}</span><b>${esc(t)}</b>${em?`<em>${em}</em>`:''}<small>${d}</small></label>`}
 const VB=[{id:'a',naam:'',kort:'',v:900},{id:'b',naam:'',kort:'',v:600},{id:'c',naam:'',kort:'',v:420}];
 const voorbeeld=(k,pre,vm)=>boom(k,VB,pre,null,false,vm).split('</svg>')[0]+'</svg>';
-function tekenBomen(){bEigen=(bc().eigen||[]).map(e=>({...e}));const nu=soorten();
+$('#bLos').addEventListener('change',e=>bewaarT({los:e.target.checked}));
+function tekenBomen(){$('#bLos').checked=apart();bEigen=(bc().eigen||[]).map(e=>({...e}));const nu=soorten();
   const rijst=[...AANB.map(boomT),...BOMEN.filter(b=>b.k!=='potje'&&!AANB.includes(b.k)),...bEigen.map(e=>({k:e.k,t:e.naam,d:'Je eigen boom'}))];
   $('#bKeus').innerHTML=rijst.map((b,i)=>{const vast=inBoom(b.k).length>0;
     return(i===0?`<div class="bkop"><h3>Aanbevolen</h3><button type="button" class="link" id="bAlle"${AANB.every(k=>nu.includes(k))?' style="visibility:hidden"':''}>Alle ${AANB.length} kiezen</button></div>`:i===AANB.length?'<div class="bkop"><h3>Meer bomen</h3></div>':'')
@@ -1360,7 +1658,7 @@ $('#mAand').addEventListener('change',e=>{bewaarT({aandMenu:e.target.checked});t
 /* ---------- het venster ---------- */
 const TEKEN={bomen:tekenBomen,planten:tekenPlanten,dieren:tekenDieren,thema:tekenThema};
 function kiesNaar(t){kiesTab=t;document.querySelectorAll('#kTabs input').forEach(i=>i.checked=i.value===t);for(const k in TEKEN)$('#k-'+k).hidden=k!==t;TEKEN[t]();$('#velBomen').scrollTop=0}
-function openBomen(t){if(!loaded)return;bVoor=items['config-bomen']?JSON.stringify(items['config-bomen']):'';bVoor={c:bVoor,s:soorten(),v:soorten().map(vormVan).join()};$('#bNaam').value='';$('#bNE').hidden=true;$('#dE').hidden=true;kiesNaar(TEKEN[t]?t:'bomen');open($('#velBomen'))}
+function openBomen(t){if(!loaded)return;bVoor=items['config-bomen']?JSON.stringify(items['config-bomen']):'';bVoor={c:bVoor,s:soorten(),v:soorten().map(vormVan).join()+apart()};$('#bNaam').value='';$('#bNE').hidden=true;$('#dE').hidden=true;kiesNaar(TEKEN[t]?t:'bomen');open($('#velBomen'))}
 $('#kTabs').addEventListener('change',e=>kiesNaar(e.target.value));
 $('#k-bomen').addEventListener('click',e=>{if(e.target.id!=='bAlle')return;bewaarT({bomen:[...new Set([...soorten(),...AANB])]});tekenBomen()});
 $('#bKeus').addEventListener('change',e=>{const k=e.target.value,s=new Set(soorten());e.target.checked?s.add(k):s.delete(k);
@@ -1375,7 +1673,7 @@ $('#pKeus').addEventListener('change',e=>{const v={...(bc().vorm||{})};(vormVoor
 $('#tKeus').addEventListener('change',e=>bewaarT({thema:e.target.value}));
 $('#bKlaar').addEventListener('click',()=>{if(kiesTab==='bomen'&&$('#bNaam').value.trim()){bErbij();if(!$('#bNE').hidden)return}$('#velBomen').close()});
 $('#velBomen').addEventListener('close',()=>{const v=bVoor;bVoor=null;if(!v)return;const nu=items['config-bomen'];if((nu?JSON.stringify(nu):'')===v.c)return;
-  const weg_=v.c?JSON.parse(v.c):null,erbij=soorten().filter(k=>!v.s.includes(k)),vorm=soorten().map(vormVan).join()!==v.v;
+  const weg_=v.c?JSON.parse(v.c):null,erbij=soorten().filter(k=>!v.s.includes(k)),vorm=soorten().map(vormVan).join()+apart()!==v.v;
   if(erbij.length||vorm){if(!stil())plantOoit=false;tuinSig='';tab('overzicht');scrollTo(0,0);renderTuin();if(erbij.length)setTimeout(()=>naarBoom(erbij[0]),60)}
   toast(erbij.length===1?`${boomT(erbij[0]).t} geplant`:erbij.length?`${erbij.length} bomen geplant`:'Je keuze is bewaard',()=>save('config-bomen',weg_,!weg_))});
 /* uitleg bij het menu, tot je hem sluit */
@@ -1402,12 +1700,12 @@ function renderBomen(){const L=soorten(),ex=L.filter(k=>k!=='rekening'&&k!=='aan
 
 /* ---------- waarde van alle aandelen in één keer bijwerken ---------- */
 /* w is de totale waarde in euro; met een aantal erbij onthouden we de prijs per stuk */
-const zetWaarde=(w,a)=>a>0?{koers:rnd(w/a,6),waarde:null}:{waarde:w,koers:null};
+const zetWaarde=(w,a)=>a>0?{koers:rnd(w/a,6),waarde:null,basis:null}:{waarde:w,koers:null,basis:null};
 function openWaarde(){const ps=of('aandeel');if(!ps.length)return openVel('aandeel');
   $('#wL').innerHTML=ps.map(p=>`<label class="wr"><span>${esc(p.naam||'Aandeel')}<small>${esc(+p.aantal?stuks(p.aantal):'')}</small></span><input id="wa-${esc(p.id)}" data-id="${esc(p.id)}" inputmode="decimal" value="${esc(ed(rnd(valA(p),2)))}"></label>`).join('');$('#wE').hidden=true;open($('#velW'))}
 $('#wF').addEventListener('submit',e=>{e.preventDefault();const oud=[],nieuw=[];
   for(const i of $('#wL').querySelectorAll('input')){const p=items[i.dataset.id],w=pn(i.value);if(!p)continue;if(w==null||w<0){$('#wE').textContent=`Vul bij ${p.naam} een bedrag in.`;$('#wE').hidden=false;i.focus();return}
-    if(w!==rnd(valA(p),2)){oud.push([p.id,{koers:p.koers??null,waarde:p.waarde??null}]);nieuw.push([p.id,zetWaarde(w,+p.aantal)])}}
+    if(w!==rnd(valA(p),2)){oud.push([p.id,{koers:p.koers??null,waarde:p.waarde??null,basis:p.basis??null}]);nieuw.push([p.id,zetWaarde(w,+p.aantal)])}}
   $('#velW').close();nieuw.forEach(([id,c])=>patch(id,c));if(nieuw.length)toast('Waarde bijgewerkt',()=>oud.forEach(([id,c])=>patch(id,c)))});
 
 /* ---------- reservekopie ---------- */
@@ -1416,7 +1714,7 @@ const BEWAAR=['bezit','rekening','aandeel','baan','last','schuld','stand','trans
 function kopie(){return JSON.stringify({app:'geldtuin',v:1,posten:Object.values(items).filter(mee)})}
 /* alleen bekende, eenvoudige waarden toelaten: de tekst kan van iemand anders komen */
 function kuis(p){if(p?.id==='config-bomen'){const ok=k=>typeof k==='string'&&/^[\w-]{1,40}$/.test(k);return{id:p.id,soort:'config',bomen:(Array.isArray(p.bomen)?p.bomen:[]).filter(ok).slice(0,30),vorm:Object.fromEntries(Object.entries(p.vorm&&typeof p.vorm==='object'?p.vorm:{}).filter(([k,v])=>ok(k)&&ok(v)).slice(0,30)),...(Array.isArray(p.dieren)?{dieren:p.dieren.filter(ok).slice(0,12)}:{}),...(ok(p.thema)?{thema:p.thema}:{}),...(typeof p.aandMenu==='boolean'?{aandMenu:p.aandMenu}:{}),eigen:(Array.isArray(p.eigen)?p.eigen:[]).filter(e=>e&&ok(e.k)&&typeof e.naam==='string').slice(0,8).map(e=>({k:e.k,naam:e.naam.slice(0,24)}))}}
-  if(!p||typeof p!=='object'||!BEWAAR.includes(p.soort)||!/^[\w-]{1,60}$/.test(p.id))return null;const q={},G=new Set(['doel','plan','saldo','bedrag','inleg','aantal','koers','waarde','start','aankoop','uurloon','uren','netto','bezit','schuld','cash','rest','gemaakt','gewijzigd']);
+  if(!p||typeof p!=='object'||!BEWAAR.includes(p.soort)||!/^[\w-]{1,60}$/.test(p.id))return null;const q={},G=new Set(['doel','plan','saldo','bedrag','inleg','aantal','koers','basis','koersOp','waarde','start','aankoop','uurloon','uren','netto','bezit','schuld','cash','rest','gemaakt','gewijzigd']);
   for(const[k,v]of Object.entries(p)){if(!/^\w{1,20}$/.test(k))continue;if(G.has(k))q[k]=typeof v==='number'&&isFinite(v)?v:null;else if(typeof v==='string')q[k]=v.slice(0,120);else if(k==='voor'&&v)q[k]=kuis(v)}
   if(q.soort==='bezit'&&!/^[\w-]{1,40}$/.test(q.boom||''))q.boom='spullen';if(q.soort==='stand'&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(q.maand))return null;if(q.soort==='trans'&&!/^\d{4}-(0[1-9]|1[0-2])-\d\d$/.test(q.datum))return null;return q}
 function vervang(ps){geenGroei=true;stilW=true;const nu=new Set(ps.map(p=>p.id));Object.values(items).filter(p=>mee(p)&&!nu.has(p.id)).forEach(p=>save(p.id,null,true));ps.forEach(p=>save(p.id,p));geenGroei=false;stilW=false}
@@ -1428,8 +1726,62 @@ $('#bF').addEventListener('submit',e=>{e.preventDefault();let ps=null;try{const 
   const oud=Object.values(items).filter(mee);$('#velB').close();vervang(ps);tab('overzicht');toast('Reservekopie teruggezet',()=>vervang(oud))});
 $('#bWeg').addEventListener('click',()=>{const oud=Object.values(items).filter(mee);$('#velB').close();vervang([]);tab('overzicht');toast('Alles is gewist',()=>vervang(oud))});
 
+/* jong boompje: klein maar vol, zodat de tuin ook leeg al leeft */
+const jongBoompje=k=>{const g=geluk('jong'+k),sp=k==='rk-spaar',L=loof(k)[sp?1:0].map((q,i)=>i<3?meng(q,'#7d7f4e',.12):q),D=[meng(L[0],'#1c2620',.3),meng(L[0],'#1c2620',.1),L[1]],m=sp?-1:1,X=x=>150+(x-150)*m;
+  return`<svg viewBox="24 0 252 420" aria-hidden="true"><ellipse class="schaduw" cx="138" cy="403" rx="62" ry="8" fill="#1d3328" opacity=".26"/><g class="tak" style="--ox:150px;--oy:400px"><path d="${hout([150,404],[X(143),340],[X(152),250],11,5)}" fill="#6a523c"/><path d="${hout([X(148),322],[X(162),296],[X(188),268],5,2)}${hout([X(148),334],[X(132),306],[X(112),288],4.500,2)}" fill="#5c4632"/><path d="M152 402C149 362 148 330 153 268" fill="none" stroke="#a08667" stroke-width="1.600" opacity=".7"/>${kruin(X(148),252,50,D,g,false,0,true)}${kruin(X(108),268,33,L,g,false,0,true)}${kruin(X(190),248,37,L,g,false,0,true)}${kruin(X(150),210,46,L,g,false,0,true)}</g></svg>`};
+/* struiken met bessen of bloemen in de nog lege tuin */
+let struikSig='';
+function leegBeeld(T){const leeg=loaded&&!T.posten,sc=$('#scene'),el=$('#leegst');sc.classList.toggle('begin',leeg);el.hidden=!leeg;$('#struik').hidden=!leeg;if(!leeg)return;const sig=themaNu+SEIZOEN;if(sig===struikSig)return;struikSig=sig;
+  const wi=SEIZOEN==='winter',K=wi?[['#2c4f3b','#3e6b4c','#658a63'],['#35553f','#4c7452','#789a6c']]:SEIZOEN==='herfst'?[['#7b4426','#a8602f','#cf9048'],['#6f5a2b','#9a7d38','#c9aa5c']]:[['#2f5f42','#4b8052','#82a865'],['#3d6b3f','#5f8f4c','#9cb968']],M=wi?['spullen','rekening']:SEIZOEN==='herfst'?['pensioen','spullen']:SEIZOEN==='lente'?['aandeel','kind']:['kind','aandeel'];
+  $('#struik').innerHTML=[[-15,58,1.050,0],[90,52,1,1],[58,-40,.62,0]].map(([x,y,s,k],i)=>{const g=geluk('struik'+i),D=[meng(K[k][0],'#17211f',.35),meng(K[k][0],'#17211f',.12),K[k][1]];
+    return`<svg viewBox="0 0 220 130" style="left:${x}%;bottom:${y}px;width:${Math.round(118*s)}px"><ellipse cx="104" cy="118" rx="94" ry="9" fill="#1d3328" opacity=".26"/>${kruin(108,72,48,D,g,false,0,true)}${kruin(52,86,33,K[k],g,M[k],6,true)}${kruin(166,84,36,K[k],g,M[k],7,true)}${kruin(110,82,42,K[k],g,M[k],9,true)}</svg>`}).join('')}
+/* ---------- samen beginnen: een vraag per scherm, overslaan mag altijd ---------- */
+const UIT=[['Huur of hypotheek','Wonen'],['Energie','Wonen'],['Zorgverzekering','Verzekeringen'],['Telefoon en internet','Telefoon en internet'],['Abonnementen','Abonnementen']];
+let gd=null;
+function openGids(){const rk=of('rekening'),S=[];if(!totals().posten)S.push('hoi');if(!rk.some(p=>p.type!=='spaar'))S.push('betaal');if(!rk.some(p=>p.type==='spaar'))S.push('spaar');if(!of('baan').length)S.push('in');if(!of('last').length)S.push('uit');if(!potten().length)S.push('doel');if(!S.length)return nieuwPot();gd={S,i:0,a:{}};gidsScherm();open($('#velGids'));gidsFocus()}
+const gidsFocus=()=>{const i=$('#gdF input');if(i&&gd.S[gd.i]!=='hoi')i.focus({preventScroll:true});else $('#gdT').focus()};
+const geldIn=(id,naam,v,groot=true)=>`<span class="eur${groot?'':' klein'}"><input id="${id}" name="${naam}" class="geld" inputmode="decimal" placeholder="0" value="${esc(v||'')}" autocomplete="off"></span>`;
+function gidsScherm(){const s=gd.S[gd.i],a=gd.a,V=gd.S.filter(x=>x!=='hoi'),n=V.indexOf(s),laatste=gd.i===gd.S.length-1;
+  $('#gdT').textContent={hoi:'Welkom in je geldtuin',betaal:'Hoeveel staat er op je betaalrekening?',spaar:'Hoeveel spaargeld heb je?',in:'Hoeveel komt er elke maand binnen?',uit:'Wat gaat er elke maand vast af?',doel:'Waar wil je voor sparen?'}[s];
+  const h={hoi:()=>`<div class="gdb" aria-hidden="true">${jongBoompje('rk-betaal')}${jongBoompje('rk-spaar')}</div><p>Je ziet straks in één beeld hoe je er met je geld voor staat. Je geld wordt een boom, je inkomen een rivier.</p><p>Je beantwoordt ${V.length} korte vragen. Overslaan mag altijd, en een schatting is goed genoeg.</p><p class="hulp">${PLEK_T[plekW]||''} Een koppeling met je bank is er niet.</p>`,
+    betaal:()=>`<p>Dit wordt je eerste boom. Een schatting is goed genoeg.</p>${geldIn('gd-betaal','betaal',a.betaal)}`,
+    spaar:()=>`<p>Tel al je spaarrekeningen bij elkaar op. Later kun je ze splitsen.</p>${geldIn('gd-spaar','spaar',a.spaar)}`,
+    in:()=>`<p>Vul in wat je echt op je rekening krijgt, dus netto.</p>${geldIn('gd-in','in',a.in)}<div><b>Waar komt het vandaan?</b><div class="chips" id="gdW">${['Salaris','Pensioen','AOW','Uitkering','Bijbaan','Studiefinanciering','Zakgeld'].map(x=>`<button type="button" aria-pressed="${x===(a.bron||'Salaris')}">${x}</button>`).join('')}</div></div>`,
+    uit:()=>`<p>Vul in wat je weet. De rest mag leeg blijven.</p><div class="gdr">${UIT.map(([t],i)=>`<label for="gd-u${i}">${t}</label>${geldIn('gd-u'+i,'u'+i,a['u'+i],false)}`).join('')}</div>`,
+    doel:()=>`<p>Elk spaardoel krijgt een eigen dier in je tuin.</p><div class="gdd">${DIEREN.slice(0,6).map(d=>`<button type="button" data-gdd="${d.k}" aria-pressed="${a.dier===d.k}"><svg viewBox="-55 -84 110 88" aria-hidden="true">${d.svg}</svg>${esc(d.vb)}</button>`).join('')}</div><div id="gdDoel"${a.dier?'':' hidden'}><label for="gd-doel">Hoeveel heb je daarvoor nodig?</label>${geldIn('gd-doel','doel',a.doel)}</div>`}[s]();
+  $('#gdI').innerHTML=`${n>=0?`<div class="gdp" role="img" aria-label="Vraag ${n+1} van ${V.length}">${V.map((_,i)=>`<i class="${i<=n?'aan':''}"></i>`).join('')}</div>`:''}<form id="gdF" autocomplete="off" novalidate>${h}<p class="uitk" id="gdU" role="status" hidden></p><p class="fout" id="gdE" role="alert" hidden></p><button class="btn acc" type="submit" id="gdV"></button><div class="gdk">${gd.i>(gd.S[0]==='hoi'?1:0)?'<button type="button" class="btn zacht" id="gdT0">Terug</button>':''}<button type="button" class="btn zacht" id="gdO">${s==='hoi'?'Eerst rondkijken':'Overslaan'}</button></div></form>`;
+  gd.laatste=laatste;gidsUI();$('#velGids').scrollTop=0}
+function gidsUI(){const s=gd.S[gd.i],F=Object.fromEntries(new FormData($('#gdF')));Object.assign(gd.a,F);const a=gd.a,som=UIT.reduce((t,_,i)=>t+(pn(a['u'+i])||0),0),ink=pn(a.in)||totals().inkomen,u=$('#gdU');
+  let t='';if(s==='uit'&&som)t=`Samen ${eur0(som)} per maand.${ink?ink>=som?` Je houdt ${eur0(ink-som)} over.`:` Dat is ${eur0(som-ink)} meer dan er binnenkomt.`:''}`;u.hidden=!t;u.textContent=t;
+  $('#gdV').textContent=s==='hoi'?'Beginnen':gd.laatste?'Klaar, laat mijn tuin zien':'Volgende'}
+const leegStap=(s,a)=>s==='uit'?UIT.forEach((_,i)=>delete a['u'+i]):s==='doel'?(delete a.dier,delete a.doel):delete a[s];
+function gidsVerder(over){const s=gd.S[gd.i],a=gd.a,q=$('#gdE');if(over)leegStap(s,a);else if(s!=='hoi'){gidsUI();
+    const vs=[...$('#gdF').querySelectorAll('input')],mis=vs.find(i=>i.value.trim()&&!(pn(i.value)>=0)),geen=['betaal','spaar','in'].includes(s)&&!vs[0].value.trim();
+    if(mis||geen){const i=mis||vs[0];q.textContent=mis?'Vul een getal in, bijvoorbeeld 1.250 of 12,50.':'Vul een bedrag in, of kies Overslaan.';q.hidden=false;i.setAttribute('aria-invalid','true');i.closest('.eur').after(q);i.focus();return}}
+  if(gd.laatste)return gidsKlaar();gd.i++;gidsScherm();gidsFocus()}
+function gidsKlaar(){const a=gd.a,N=[],nieuw=o=>{const n=uid()+N.length;N.push({id:n,gemaakt:Date.now()+N.length,...o})},b=pn(a.betaal),s=pn(a.spaar),i=pn(a.in);
+  if(b!=null)nieuw({soort:'rekening',naam:'Betaalrekening',type:'betaal',saldo:b});if(s!=null)nieuw({soort:'rekening',naam:'Spaarrekening',type:'spaar',saldo:s});
+  if(i>0){const w=a.bron||'Salaris';nieuw({soort:'baan',naam:w,type:w,netto:i,uurloon:null,uren:null})}
+  UIT.forEach(([t,c],j)=>{const v=pn(a['u'+j]);if(v>0)nieuw({soort:'last',naam:t,cat:c,bedrag:v,per:'maand'})});
+  if(a.dier){const d=DIEREN.find(x=>x.k===a.dier);nieuw({soort:'bezit',boom:'potje',naam:d.vb,dier:d.k,bedrag:0,doel:pn(a.doel)||null,plan:null,mee:b!=null||s!=null||of('rekening').length?'al':'los'})}
+  gd=null;$('#velGids').close();if(!N.length)return;
+  const stilte=f=>{const x=geenGroei;geenGroei=stilW=true;try{f()}finally{geenGroei=x;stilW=false}};plantOoit=false;stilte(()=>N.forEach(p=>save(p.id,p)));tab('overzicht');scrollTo({top:0,behavior:rustig()});syncSoon();toast('Je tuin staat er',()=>stilte(()=>N.forEach(p=>save(p.id,null,true))))}
+$('#velGids').addEventListener('submit',e=>{e.preventDefault();gidsVerder()});
+$('#velGids').addEventListener('input',()=>{$('#gdE').hidden=true;$('#gdF').querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));gidsUI()});
+$('#velGids').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!gd)return;
+  if(b.id==='gdO')gd.S[gd.i]==='hoi'?$('#velGids').close():gidsVerder(true);
+  else if(b.id==='gdT0'){gidsUI();gd.i--;gidsScherm();gidsFocus()}
+  else if(b.closest('#gdW')){gd.a.bron=b.textContent;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else if(b.dataset.gdd){gd.a.dier=b.dataset.gdd;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#gdDoel').hidden=false;$('#gd-doel').focus({preventScroll:true});$('#gdV').scrollIntoView({block:'nearest',behavior:rustig()})}});
+/* halverwege gestopt: niets kwijt */
+$('#velGids').addEventListener('close',()=>{if(!gd)return;const q=gd,iets=Object.entries(q.a).some(([k,v])=>k!=='bron'&&v);gd=null;if(iets)toast('Nog niet bewaard',()=>{gd=q;gidsScherm();open($('#velGids'));gidsFocus()},'Verder invullen')});
+/* bedragen leesbaar maken: 1200 wordt 1.200 */
+const mooiGeld=i=>{const x=pn(i.value);if(x!=null)i.value=x.toLocaleString('nl-NL',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2})};
+document.addEventListener('focusout',e=>{if(e.target.matches?.('.vel input.geld'))mooiGeld(e.target)});
+/* enter op het toetsenbord springt naar het volgende lege vak */
+$('#vel').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('#vF input:not([type=radio])'))return;const L=[...$('#vF').querySelectorAll('input:not([type=radio])')].filter(i=>i.checkVisibility()),n=L.slice(L.indexOf(e.target)+1).find(i=>!i.value&&/^(naam|saldo|bedrag|netto|uurloon|uren|waarde)$/.test(i.name));if(n){e.preventDefault();n.focus()}});
 /* ---------- welkom ---------- */
-function welkom(){if(!loaded||totals().posten||document.querySelector('dialog[open]'))return;try{if(localStorage.getItem('welkom'))return;localStorage.setItem('welkom','1')}catch{}openUitleg(true)}
+function welkom(){if(!loaded||totals().posten||document.querySelector('dialog[open]'))return;try{if(localStorage.getItem('welkom'))return;localStorage.setItem('welkom','1')}catch{}openGids()}
 
 /* bedragen verbergen */
 function oog(aan){geheim=aan;const b=$('#oog');b.setAttribute('aria-pressed',aan);$('#oogS').toggleAttribute('hidden',!aan);try{localStorage.setItem('geheim',aan?1:0)}catch{}tuinSig='';waterSig='';if(aan){$('#groeik').hidden=true;$('#toast').hidden=true}render()}
@@ -1445,7 +1797,7 @@ const rustig=()=>stil()?'auto':'smooth';
 let wisT=0;const plek={};
 let tabK='';const tabNu=()=>tabK;
 const tabOk=t=>!!TITELS[t];
-function tab(t){if(!tabOk(t))t='overzicht';const was=tabNu(),anders=t!==was;if(anders&&was)plek[was]=scrollY;tabK=t;document.body.dataset.tab=t;if(t==='overzicht')schikTuin();
+function tab(t){if(!tabOk(t))t='overzicht';const was=tabNu(),anders=t!==was;if(anders&&was)plek[was]=scrollY;tabK=t;document.body.dataset.tab=t;if(t==='overzicht'){schikTuin();herschilder()}
   document.querySelectorAll('#tabs button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   $('h1').textContent=TITELS[t];if(anders&&was){scrollTo(0,plek[t]||0);if(!stil()){document.body.classList.add('wissel');clearTimeout(wisT);wisT=setTimeout(()=>document.body.classList.remove('wissel'),500)}}try{localStorage.setItem('tab',t)}catch{}}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.t===tabNu()?scrollTo({top:0,behavior:rustig()}):tab(b.dataset.t)});
@@ -1497,6 +1849,16 @@ function appIcon(){
   try{offer(await d.install.state())}catch{}
 })();
 
+/* ---------- app leeg bekijken: alles in het geheugen, je eigen gegevens blijven buiten schot ---------- */
+let proef=null;
+const PROEF_LS=['thema','menu','stappen','welkom','menutip','tab'],LEEGDB={doc:()=>({set:async()=>{},delete:async()=>{}})};
+function proefWissel(){clearTimeout(meldT);clearTimeout(syncT);clearTimeout(toastT);cancelAnimationFrame(telT);meldingen=[];undoFn=null;gd=null;vu=null;$('#toast').hidden=true;$('#groeik').hidden=true;document.querySelectorAll('dialog[open]').forEach(x=>x.close());
+  unwatch?.();unwatch=null;watching='';live={};spark={};liveAt=0;liveErr=null;lastStand='';tuinSig='';waterSig='';struikSig='';netNu=null;gekozen=null;plantOoit=false;maandK=KEY}
+function proefAan(){if(proef||!loaded)return;if(busy){toast('Even wachten, je koersen worden bijgewerkt');return}const ls={};PROEF_LS.forEach(k=>{try{ls[k]=localStorage.getItem(k);localStorage.removeItem(k)}catch{}});
+  proef={db,basis,plekW,mcp,items,pending,ls,snap:null};proefWissel();db=LEEGDB;basis='proef';plekW='proef';mcp=null;items={};pending={};$('#proefbalk').hidden=false;document.body.classList.add('proef');$('#plekT').textContent=PLEK_T.proef;render();tab('overzicht');scrollTo(0,0);setTimeout(()=>{if(proef)welkom()},700)}
+function proefUit(){const p=proef;if(!p)return;proefWissel();proef=null;({db,basis,plekW,mcp,items,pending}=p);Object.entries(p.ls).forEach(([k,v])=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}});$('#proefbalk').hidden=true;document.body.classList.remove('proef');$('#plekT').textContent=PLEK_T[plekW];
+  if(p.snap)p.snap();else render();tab('overzicht');scrollTo(0,0);watch();syncSoon()}
+$('#proefK').addEventListener('click',proefAan);$('#proefT').addEventListener('click',proefUit);
 /* ---------- waar staan de gegevens? ----------
    eigenaar: 'posten' (alleen de eigenaar mag erbij)
    lid dat mag schrijven: data/users/<id>, door niemand anders te lezen
@@ -1510,9 +1872,10 @@ function toestel(){let m={},cb=null,mag=true;const lees=()=>{try{m=JSON.parse(lo
   return{doc:p=>{const id=p.split('/').pop();return{set:async v=>{m={...m,[id]:v};schrijf()},delete:async()=>{const{[id]:_,...r}=m;m=r;schrijf()}}},collection:()=>({onSnapshot:f=>{cb=f;setTimeout(snap,0)}})}}
 const heeftToestel=()=>{try{return Object.keys(JSON.parse(localStorage.getItem(LS)||'{}')).length>0}catch{return false}};
 function kies(w,d,b){plekW=w;db=d;basis=b;$('#plekT').textContent=PLEK_T[w];
-  if(w!=='toestel')window.claude?.use?.('mcp').then(m=>{mcp=m;render();if(loaded){watch();syncSoon()}}).catch(()=>{});
+  if(w!=='toestel')window.claude?.use?.('mcp').then(m=>{if(proef){proef.mcp=m;return}mcp=m;render();if(loaded){watch();syncSoon()}}).catch(()=>{});
   let eerste=true;
-  db.collection(basis).onSnapshot(snap=>{
+  const verwerk=snap=>{
+    if(proef){proef.snap=()=>verwerk(snap);return}
     clearTimeout(slow);
     const next={};
     snap.docs.forEach(d=>{const v={...d.data()};v.id=v.id||d.id;next[v.id]=v});
@@ -1520,7 +1883,8 @@ function kies(w,d,b){plekW=w;db=d;basis=b;$('#plekT').textContent=PLEK_T[w];
     for(const id in next)if(pending[id]&&!items[id])delete next[id];
     items=next;if(!snap.metadata?.fromCache)loaded=true;setStatus('');render();
     if(loaded){watch();syncSoon();if(eerste){eerste=false;setTimeout(welkom,500)}}
-  },err=>{clearTimeout(slow);setStatus('Je gegevens konden niet geladen worden: '+(err?.message||err))});
+  };
+  db.collection(basis).onSnapshot(verwerk,err=>{clearTimeout(slow);setStatus('Je gegevens konden niet geladen worden: '+(err?.message||err))});
 }
 (async()=>{
   const use=async n=>{try{return await window.claude?.use?.(n)??null}catch{return null}};
