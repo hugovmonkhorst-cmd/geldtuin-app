@@ -572,6 +572,10 @@ body:is([data-th=strand],[data-th=woestijn]) .rand.a{stroke:light-dark(#8c8a52,#
 .rdk{display:flex;gap:8px;margin-top:16px}.rdk .btn{flex:1;width:auto;margin:0;min-height:48px}.rust :is(#rdS,#rdK){transition:none}@media(prefers-reduced-motion:reduce){#rdS,#rdK{transition:none}}
 #stappen h2{margin-bottom:4px}
 .rdt{display:flex;justify-content:space-between;align-items:center}.rdt .link{margin:-8px 0;padding:8px 0;min-height:44px}
+:is(#browserTip,#gdOver) p{margin:6px 0 14px}:is(#browserTip,#gdOver) .btn{width:100%}#btX{display:block;margin:6px auto 0;min-height:44px}
+.vi select{-webkit-appearance:none;appearance:none;padding-right:42px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23788a80' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center/20px}
+.linkjes{gap:0 20px}@media(max-width:480px){.linkjes{flex-direction:column;align-items:flex-start}}
+.keuzes svg.vr{margin-left:-4px}
 @media(prefers-reduced-motion:reduce){.rw s,.kring,.zwerm,.ster{display:none}*,*::before{animation:none!important}.neer{display:none}#pauze{display:none}*{transition:none!important}}
 /* app op je beginscherm */
 .live{display:none!important}
@@ -612,6 +616,8 @@ body:is([data-th=strand],[data-th=woestijn]) .rand.a{stroke:light-dark(#8c8a52,#
 </header>
 <main id="inhoud" tabindex="-1">
 <div class="wrap" id="p-overzicht">
+  <section class="kaart stap vol" id="browserTip" hidden><h2>Je zit nu in de browser</h2><p>Wat je hier invult, zie je niet in de app op je beginscherm. Neem je gegevens mee: maak hier een kopie en zet die terug in de app.</p><button type="button" class="btn acc" data-kopie="maak">Kopie maken</button><button type="button" class="link" id="btX">Nu niet</button></section>
+  <section class="kaart vol" id="gdOver" hidden><h2>Al eerder iets ingevuld?</h2><p>Deed je dat in de browser? Maak daar een reservekopie en zet die hier terug.</p><button type="button" class="btn zacht" data-kopie="terug">Kopie terugzetten</button></section>
   <div class="vol"><div class="onder" id="takInfo" role="status"></div></div>
   <section class="kaart stap vol" id="stappen" hidden></section>
   <div class="vol"><div class="kiesk"><button type="button" class="btn" data-bomen id="kiesBomen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 14a6 6 0 1 1 0-11 6 6 0 0 1 0 11z"/></svg>Tuin aanpassen</button><button type="button" class="btn zacht" id="uitlegK" data-uitleg aria-label="Uitleg: wat betekent alles?">Uitleg</button></div></div>
@@ -638,7 +644,7 @@ body:is([data-th=strand],[data-th=woestijn]) .rand.a{stroke:light-dark(#8c8a52,#
   <section class="kaart"><div class="kh"><h2>Spaarpotjes</h2><span class="sum" id="som-potje"></span></div><div class="rijen" id="lijst-potje"></div><button type="button" class="btn zacht bij" data-nieuw="potje">Spaarpotje maken</button></section>
   <span id="boomLijsten"></span>
   <section class="kaart"><div class="kh"><h2>Schulden</h2><span class="sum" id="som-schuld"></span></div><div class="rijen" id="lijst-schuld"></div><button type="button" class="btn zacht bij" data-nieuw="schuld">Schuld toevoegen</button></section>
-  <section class="kaart vol"><h2>Jouw gegevens</h2><p id="plekT"></p><div class="linkjes"><button type="button" class="link" data-kopie="maak">Reservekopie maken</button><button type="button" class="link" data-kopie="terug">Reservekopie terugzetten</button><button type="button" class="link" data-kopie="wis">Alles wissen</button></div></section>
+  <section class="kaart vol"><h2>Jouw gegevens</h2><p id="plekT"></p><p class="mute" id="bewaard" role="status" hidden></p><div class="linkjes"><button type="button" class="link" data-kopie="maak">Reservekopie maken</button><button type="button" class="link" data-kopie="terug">Reservekopie terugzetten</button><button type="button" class="link" data-kopie="wis">Alles wissen</button></div></section>
 </div>
 </main></div>
 
@@ -683,11 +689,11 @@ body:is([data-th=strand],[data-th=woestijn]) .rand.a{stroke:light-dark(#8c8a52,#
 
 <dialog class="vel" id="velPlus" aria-labelledby="vPt"><div class="vk"><h2 id="vPt" tabindex="-1" autofocus>Wat wil je toevoegen?</h2><button type="button" class="rondk" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vi"><div class="keuzes">
 <button type="button" data-geld style="background:#b9d3b4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Geld erbij of eraf<small>Op een rekening of potje</small></span></button>
-<button type="button" data-aandelen id="pAand" style="background:#e3c3c8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Aandelen</button>
+<button type="button" data-aandelen id="pAand" style="background:#e3c3c8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg><span>Aandelen<small>Aandelen, ETF’s en fondsen</small></span></button>
 <button type="button" data-nieuw="baan" style="background:#e8d7a2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6M5 21h14"/></svg><span>Inkomen<small>Salaris, uitkering, toeslag</small></span></button>
 <button type="button" data-nieuw="last" style="background:#e6c3ab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></svg><span>Vaste last<small>Huur, telefoon, verzekering</small></span></button>
 <button type="button" data-nieuw="rekening" style="background:#b9d3d1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h3"/></svg><span>Rekening<small>Betaal- of spaarrekening</small></span></button>
-<button type="button" data-nieuw="schuld" style="background:#cdc7dd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span>Schuld<small>Lening of studieschuld</small></span></button><button type="button" data-nieuw="potje" style="background:#d9cfb4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11c0-4 4-6 8-6s8 2 8 6-3 7-8 7-8-3-8-7zM9 9h5M7 17v3M16 17v3"/></svg><span>Spaarpotje<small>Voor een vakantie of noodgeval</small></span></button><span id="plusExtra"></span><button type="button" data-bomen style="background:#cfd9ac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 14a6 6 0 1 1 0-11 6 6 0 0 1 0 11z"/></svg>Tuin aanpassen</button></div></div></dialog>
+<button type="button" data-nieuw="schuld" style="background:#cdc7dd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span>Schuld<small>Lening of studieschuld</small></span></button><button type="button" data-nieuw="potje" style="background:#d9cfb4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11c0-4 4-6 8-6s8 2 8 6-3 7-8 7-8-3-8-7zM9 9h5M7 17v3M16 17v3"/></svg><span>Spaarpotje<small>Voor een vakantie of noodgeval</small></span></button><span id="plusExtra"></span><button type="button" data-bomen style="background:#cfd9ac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 14a6 6 0 1 1 0-11 6 6 0 0 1 0 11z"/></svg><span>Tuin aanpassen<small>Bomen, planten en achtergrond</small></span></button></div></div></dialog>
 
 <dialog class="vel" id="vel" aria-labelledby="vT"><div class="vk"><h2 id="vT" tabindex="-1" autofocus></h2><button type="button" class="rondk" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vi" id="vI"></div></dialog>
 
@@ -1208,7 +1214,7 @@ const peil=T=>T.inkomen>0?Math.max(0,Math.min(1,(T.inkomen-T.lasten)/T.inkomen))
 /* graspolletjes langs de oever */
 /* de geldrivier leest als een zin: links komt je inkomen binnen, elke vaste last takt af, rechts blijft de rest in de vijver.
    de breedte van het water is overal naar verhouding van het bedrag. Het water wordt per beeldpunt geschilderd. */
-const RH=214,RY=x=>88+7*Math.sin(x/44+.5)+2.5*Math.sin(x/17+1)+(x<0?5*Math.sin(x/120):0),TAK={1:[[150,178]],2:[[112,88],[208,236]],3:[[100,60],[162,176],[222,292]]},POEL=[324,90];
+const RH=214,RY=x=>88+7*Math.sin(x/44+.5)+2.5*Math.sin(x/17+1)+(x<0?5*Math.sin(x/120):0),TAK={1:[[150,178]],2:[[112,88],[208,236]],3:[[100,60],[162,176],[222,292]]},POEL=[296,101];
 const glad=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
 function loopVan(T,ls){const rust=!T.inkomen&&!T.lasten;if(rust)T={...T,inkomen:1};const mx=Math.max(T.inkomen,T.lasten,1),B=38,nat=T.inkomen>0,TK=TAK[ls.length]||[],eind=ls.length?TK[ls.length-1][0]+6:-1e9;
   const over=x=>{let v=nat?T.inkomen:0;if(nat)ls.forEach((l,i)=>{v-=l.v*glad(TK[i][0]-10,TK[i][0]+30,x)});return Math.max(0,v)/mx*B/2*(rust?.52:1)},hw=x=>nat?Math.max(over(x),x<eind?2.6:0):0;
@@ -1222,7 +1228,7 @@ function peilveld(lp,p,x0,W){const n=W*RH,wa=new Float32Array(n),be=new Float32A
       for(const P of lp.tak){const f=P[0],l=P[30];if(j<f[1]-26||x<Math.min(f[0],l[0])-46||x>Math.max(f[0],l[0])+46)continue;let m=-99,g=0;for(let s=0;s<30;s++){const A=P[s],B=P[s+1],vx=B[0]-A[0],vy=B[1]-A[1];let t=((x-A[0])*vx+(j-A[1])*vy)/(vx*vx+vy*vy);t=t<0?0:t>1?1:t;const e=A[2]+(B[2]-A[2])*t-Math.hypot(x-A[0]-vx*t,j-A[1]-vy*t);if(e>m){m=e;g=s}}
         if(m>best){best=m;const A=P[g],B=P[g+1],L=Math.hypot(B[0]-A[0],B[1]-A[1])||1;ux=(B[0]-A[0])/L;uy=(B[1]-A[1])/L;ruw=Math.min(1,.05+P[g][2]/15)}
         if(lp.nat)a=smax(a,m,7);b=smax(b,Math.max(m,-60),7)}
-      const ex=(x-cx)/70,ey=(j-cy)/34,el=Math.hypot(ex,ey),po=(1-el)*34,pw=rs?(1-el/rs)*34*rs:-99;if(rs)a=smax(a,pw,12);b=smax(b,po,12);
+      const ex=(x-cx)/(94+5*Math.sin(j/13)),ey=(j-cy)/(45+3*Math.sin(x/27+1)),el=Math.hypot(ex,ey),po=(1-el)*45,pw=rs?(1-el/rs)*45*rs:-99;if(rs)a=smax(a,pw,12);b=smax(b,po,12);
       const ro=Math.max(ruw,glad(-8,4,po)),R=(r1*6.5+r2*1.7)*ro;wa[k]=a+R;be[k]=b+R*.9;const st=glad(2,16,pw)*.88;fx[k]=ux*(1-st)+st*.16;fy[k]=uy*(1-st)}}
   return{wa,be,fx,fy}}
 function verfWater(el,forceer){const cv=el.querySelector('.wv'),T=totals(),ls=waterLijst('last');if(!cv||!el.clientWidth)return;const dk=(getComputedStyle(document.body).color.match(/\d+/g)||[0])[0]>128,klein=el.id!=='vijver',sm=innerWidth<861||klein,D=Math.min(sm?2:1.5,devicePixelRatio||1);
@@ -1258,8 +1264,8 @@ function verfWater(el,forceer){const cv=el.querySelector('.wv'),T=totals(),ls=wa
     if(P.bl.length&&na&&g()<.018){c.fillStyle=css(hx(P.bl[(g()*P.bl.length)|0]),.95);c.beginPath();c.ellipse(i,j-4*dp,1.5*dp,1.1*dp,0,0,7);c.fill()}}
   /* riet en lisdodde bij de vijver */
   const riet=(x,y,n,S)=>{for(let i=0;i<n;i++){const bx=x-x0+(g()-.5)*20*S,H=(24+g()*24)*S,b=(g()-.45)*H*.42,k=P.sn?mx([158,140,104],n8?[40,56,72]:[210,200,180],g()*.5):mx(tint[0],tint[2],g());c.strokeStyle=css(k,.96);c.lineWidth=(1+g()*.8)*S;c.beginPath();c.moveTo(bx,y+g()*3);c.quadraticCurveTo(bx+b*.1,y-H*.6,bx+b,y-H);c.stroke();if(i%4===1){c.strokeStyle=css(n8?[62,48,40]:[104,70,46]);c.lineWidth=3.1*S;c.beginPath();c.moveTo(bx+b*.82,y-H*.86);c.lineTo(bx+b*.97,y-H*1.02);c.stroke()}}};
-  riet(388,84,15,1);riet(262,118,8,.72);
-  if(!P.sn&&p>.12&&!zand)for(const[x,y,r]of[[352,104,7],[365,99,5],[343,110,4.500],[300,76,4]]){const X=x-x0;if(s(F.wa,X,y)<4)continue;c.fillStyle='rgba(8,26,30,.28)';c.beginPath();c.ellipse(X-.6,y+1.2,r,r*.42,0,0,7);c.fill();const gr=c.createLinearGradient(X-r,y,X+r,y-2);gr.addColorStop(0,css(mx(tint[0],[60,110,70],.4)));gr.addColorStop(1,css(mx(tint[2],n8?[60,90,70]:[170,200,120],.3)));c.fillStyle=gr;c.beginPath();c.moveTo(X,y);c.ellipse(X,y,r,r*.42,0,.35,6.1);c.closePath();c.fill();
+  riet(384,92,17,1.05);riet(214,139,9,.75);
+  if(!P.sn&&p>.12&&!zand)for(const[x,y,r]of[[344,119,8],[360,112,5.5],[333,126,5],[262,84,4.5]]){const X=x-x0;if(s(F.wa,X,y)<4)continue;c.fillStyle='rgba(8,26,30,.28)';c.beginPath();c.ellipse(X-.6,y+1.2,r,r*.42,0,0,7);c.fill();const gr=c.createLinearGradient(X-r,y,X+r,y-2);gr.addColorStop(0,css(mx(tint[0],[60,110,70],.4)));gr.addColorStop(1,css(mx(tint[2],n8?[60,90,70]:[170,200,120],.3)));c.fillStyle=gr;c.beginPath();c.moveTo(X,y);c.ellipse(X,y,r,r*.42,0,.35,6.1);c.closePath();c.fill();
     if(r===7){for(const[a,q]of[[-.9,.8],[.9,.8],[-.45,1],[.45,1],[0,1.1]]){c.save();c.translate(X-2,y-.6);c.rotate(a);c.fillStyle=css(mx(n8?[150,138,152]:[252,240,242],[226,150,172],Math.abs(a)*.35));c.beginPath();c.ellipse(0,-3.4*q,1.5,3.6*q,0,0,7);c.fill();c.restore()}}}
   stroomGL(el,F,W,{licht:n8?[150,180,196]:mx(lucht,[255,255,255],.62),donker:mx(diep,[6,24,32],.45),k:n8?.5:1})}
 /* het bewegende water: rimpels die met de stroom meelopen (WebGL); zonder WebGL blijft het geschilderde water gewoon staan */
@@ -1285,7 +1291,7 @@ function waterHtml(T,oud,knop){
   const b=(kop,bedrag)=>`<small>${kop}</small><b>${esc(bedrag)}</b>`,pl=(x,y)=>`left:${f1(x/4)}%;top:${f1(y/RH*100)}%`;
   return{wolken:'',vijver:`<canvas class="wv" aria-hidden="true"></canvas><canvas class="wg" aria-hidden="true"></canvas>${knop?prijsWater():''}<svg viewBox="0 0 400 ${RH}" aria-hidden="true">${ls.map((l,i)=>`<path class="tik-p" data-water="last" data-wid="${esc(l.id)}" d="M${lp.tak[i].slice(8).map(p=>f1(p[0])+' '+f1(p[1])).join('L')}" stroke-width="${f1(lp.tak[i][0][2]*2+18)}"/>`).join('')}</svg>`
     +(T.inkomen?el('in','in','Komt binnen','bord wb in',pl(52,40),b('Inkomen',eur0(T.inkomen)),T.inkomen):knop?`<button type="button" class="bord wb leegw" id="w-leeg" data-nieuw="baan" style="${pl(120,46)}">Vul je inkomen in</button>`:'')
-    +(T.inkomen?el('vijver','vijver',over<0?'Je komt tekort':'Dit houd je over','bord wb'+(over<0?' uit':' over'),pl(POEL[0],40),b(over<0?'Tekort':'Blijft over',eur0(Math.abs(over))),Math.abs(over)):'')
+    +(T.inkomen?el('vijver','vijver',over<0?'Je komt tekort':'Dit houd je over','bord wb'+(over<0?' uit':' over'),pl(POEL[0]+18,34),b(over<0?'Tekort':'Blijft over',eur0(Math.abs(over))),Math.abs(over)):'')
     +ls.map((l,i)=>el(l.id,'last',l.naam,'bord wb uit',pl(tk[i][1],180),b(esc(l.kort),'−'+eur0(l.v)),l.v)).join('')}}
 const waterNu=()=>({p:peil(totals()),ids:[...waterLijst('baan'),...waterLijst('last')].map(x=>x.id)});
 let waterSig='',waterOud=null;matchMedia('(max-width:860px)').addEventListener('change',()=>renderWater(totals()));
@@ -1456,7 +1462,7 @@ function goud(x,y,n=30,br=40,in_=document.body){if(stil())return;const c=documen
 /* de beloningen in de tuin, tussen en achter de bomen */
 const PLEKW={brug:[92,99,66],lelies:[340,102,54],fontein:[290,100,46],bank:[366,206,80]};
 const prijsWater=()=>!inTuin()?'':PRIJZEN.filter(x=>PLEKW[x.k]&&heeft(x)).map(x=>{const[a,b,w]=PLEKW[x.k];return`<span class="prijs p-${x.k}" data-prijs="${x.k}" style="left:${f1(a/4)}%;top:${f1(b/RH*100)}%;width:${w}px">${prijsSvg(x)}</span>`}).join('');
-function renderSlinger(){const n=Math.min(12,lampjes()),el=$('#prijzen'),aan=inTuin()&&loaded&&totals().posten>0,W=$('#scene').clientWidth;
+function renderSlinger(){const n=Math.min(12,lampjes()),el=$('#prijzen'),aan=inTuin()&&loaded&&totals().posten>0,W=$('#scene').clientWidth;if(!W)return;
   const bm=[...$('#tuin').querySelectorAll('.boom')].map(b=>b.offsetLeft+b.offsetWidth/2),t0=$('#tuin').offsetLeft,mid=t0+(bm.length>1&&bm[1]<$('#tuin').clientWidth?(bm[0]+bm[1])/2:(bm[0]||W/2)-Math.min(125,W*.32));
   const L=aan?PRIJZEN.filter(x=>!PLEKW[x.k]&&heeft(x)):[],sig=JSON.stringify([aan&&n,L.map(x=>x.k),Math.round(mid),W]);if(sig===slingerSig)return;slingerSig=sig;
   const smal=W<861,l0=smal?0:W*.2,wb=W-l0,X=i=>l0+wb*(.025+.95*i/11),sp=wb*.95/11,pal=[0,5.5,11].map(i=>X(i)),hoog=x=>{const i=(x-X(0))/(X(11)-X(0))*2,u=i-Math.min(1,Math.floor(i));return 62-(4*u*(1-u))*22};
@@ -1710,7 +1716,7 @@ const THUIS={bezit:'bezit',rekening:'bezit',schuld:'bezit',baan:'budget',last:'b
 const EEN={bezit:'Bezitting',rekening:'Rekening',schuld:'Schuld',baan:'Inkomen',last:'Vaste last',aandeel:'Aandeel'};
 const LABEL={ticker:'Beurscode',inleg:'Wat heb je er samen voor betaald?',aantal:'Hoeveel stuks heb je?',waarde:'Wat is het nu waard?',saldo:'Hoeveel staat erop?',netto:'Bedrag per maand',uren:'Uren per maand'};
 let opener='',vu=null;
-function open(d){if(!document.querySelector('dialog[open]'))opener=document.activeElement?.id||'';document.querySelectorAll('dialog[open]').forEach(x=>x.close());d.style.transform='';d.showModal();d.scrollTop=0;
+function open(d){if(!document.querySelector('dialog[open]'))opener=document.activeElement?.id||'';document.querySelectorAll('dialog[open]').forEach(x=>x.close());d.style.transform='';d.showModal();d.scrollTop=0;const dk=d.querySelector('.dkz');if(dk){const l=dk.querySelector('label:has(:checked)');if(l)dk.scrollLeft=l.offsetLeft-dk.offsetLeft-(dk.clientWidth-l.offsetWidth)/2}
   if(matchMedia('(min-width:861px) and (hover:hover)').matches)d.querySelector('form input:not([type=radio])')?.focus()}
 document.querySelectorAll('.vel').forEach(d=>{
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-dicht]'))d.close()});
@@ -1885,7 +1891,7 @@ function renderBomen(){const L=soorten(),ex=L.filter(k=>k!=='rekening'&&k!=='aan
   $('#pAand').hidden=!aan&&!metAand();
   const vak=k=>{const b=boomT(k),ps=inBoom(k);return`<section class="kaart"><div class="kh"><h2>${esc(b.t)}</h2><span class="sum">${ps.length?esc(eur0(ps.reduce((t,p)=>t+val(p),0))):''}</span></div><div class="rijen">${ps.length?ps.map(p=>rij(p,+p.doel?`${Math.min(999,Math.floor(val(p)/p.doel*100))}% van ${esc(eur0(+p.doel))}`:esc(b.l),eur(val(p)))).join(''):`<p class="none">${esc(b.eigen?'Nog leeg.':b.d+'.')}</p>`}</div><button type="button" class="btn zacht bij" id="bn-${esc(k)}" data-boom="${esc(k)}">${esc(b.een)} toevoegen</button></section>`},h=ex.map(vak).join('');
   const el=$('#boomLijsten');if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}
-  const x=ex.map(k=>`<button type="button" data-boom="${esc(k)}" style="background:${loof(k)[0][2]}"><svg class="vr" viewBox="-12 -13 24 24" aria-hidden="true">${vrucht(k)}</svg>${esc(boomT(k).eigen?boomT(k).t:boomT(k).een)}</button>`).join('');const px=$('#plusExtra');if(px.dataset.h!==x){px.dataset.h=x;px.innerHTML=x}
+  const x=ex.map(k=>`<button type="button" data-boom="${esc(k)}" style="background:${loof(k)[0][2]}"><svg class="vr" viewBox="-12 -13 24 24" aria-hidden="true">${vrucht(k)}</svg><span>${esc(boomT(k).eigen?boomT(k).t:boomT(k).een)}<small>Hoort bij je ${esc(boomT(k).t.toLowerCase())}</small></span></button>`).join('');const px=$('#plusExtra');if(px.dataset.h!==x){px.dataset.h=x;px.innerHTML=x}
   pijlen()}
 
 /* ---------- waarde van alle aandelen in één keer bijwerken ---------- */
@@ -1910,7 +1916,7 @@ function kuis(p){if(p?.id==='config-mijlpalen'){const D=/^\d{4}-\d\d-\d\d$/,g=n=
   if(!p||typeof p!=='object'||!BEWAAR.includes(p.soort)||!/^[\w-]{1,60}$/.test(p.id))return null;const q={},G=new Set(['doel','plan','saldo','bedrag','inleg','aantal','koers','basis','koersOp','waarde','start','aankoop','uurloon','uren','netto','bezit','schuld','cash','rest','gespaard','gemaakt','gewijzigd']);
   for(const[k,v]of Object.entries(p)){if(!/^\w{1,20}$/.test(k))continue;if(G.has(k))q[k]=typeof v==='number'&&isFinite(v)?v:null;else if(typeof v==='string')q[k]=v.slice(0,120);else if(k==='voor'&&v)q[k]=kuis(v)}
   if(q.soort==='bezit'&&!/^[\w-]{1,40}$/.test(q.boom||''))q.boom='spullen';if(q.soort==='stand'&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(q.maand))return null;if(q.soort==='trans'&&!/^\d{4}-(0[1-9]|1[0-2])-\d\d$/.test(q.datum))return null;return q}
-function vervang(ps){geenGroei=true;stilW=true;const nu=new Set(ps.map(p=>p.id));Object.values(items).filter(p=>mee(p)&&!nu.has(p.id)).forEach(p=>save(p.id,null,true));ps.forEach(p=>save(p.id,p));geenGroei=false;stilW=false}
+function vervang(ps){geenGroei=true;stilW=true;const nu=new Set(ps.map(p=>p.id));Object.values(items).filter(p=>mee(p)&&!nu.has(p.id)).forEach(p=>save(p.id,null,true));ps.forEach(p=>save(p.id,p));if(!totals().posten)standen().forEach(p=>save(p.id,null,true));geenGroei=false;stilW=false}
 let stilW=false;
 function openKopie(w){$('#vBt').textContent={maak:'Reservekopie maken',terug:'Reservekopie terugzetten',wis:'Alles wissen?'}[w];$('#bMaak').hidden=w!=='maak';$('#bF').hidden=w!=='terug';$('#bWis').hidden=w!=='wis';$('#bE').hidden=true;$('#bIn').value='';$('#bUit').value=w==='maak'?kopie():'';$('#bKop').textContent='Kopiëren';open($('#velB'))}
 $('#bKop').addEventListener('click',async()=>{const t=$('#bUit');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch{t.focus();t.select();try{ok=document.execCommand('copy')}catch{}}$('#bKop').textContent=ok?'Gekopieerd':'Selecteer de tekst en kopieer hem zelf'});
@@ -2051,20 +2057,32 @@ function proefAan(){if(proef||!loaded)return;if(busy){toast('Even wachten, je ko
   proef={db,basis,plekW,mcp,items,pending,ls,snap:null};proefWissel();db=LEEGDB;basis='proef';plekW='proef';mcp=null;items={};pending={};$('#proefbalk').hidden=false;document.body.classList.add('proef');$('#plekT').textContent=PLEK_T.proef;render();tab('overzicht');scrollTo(0,0);setTimeout(()=>{if(proef)welkom()},700)}
 function proefUit(){const p=proef;if(!p)return;proefWissel();proef=null;({db,basis,plekW,mcp,items,pending}=p);Object.entries(p.ls).forEach(([k,v])=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}});$('#proefbalk').hidden=true;document.body.classList.remove('proef');$('#plekT').textContent=PLEK_T[plekW];
   if(p.snap)p.snap();else render();tab('overzicht');scrollTo(0,0);watch();syncSoon()}
-$('#proefK').addEventListener('click',proefAan);$('#proefT').addEventListener('click',proefUit);
+$('#setK').addEventListener('click',()=>{$('#proefK').hidden=!totals().posten});$('#proefK').addEventListener('click',proefAan);$('#proefT').addEventListener('click',proefUit);
 /* ---------- waar staan de gegevens? ----------
    eigenaar: 'posten' (alleen de eigenaar mag erbij)
    lid dat mag schrijven: data/users/<id>, door niemand anders te lezen
    ieder ander: op het eigen toestel */
 const slow=setTimeout(()=>{if(!loaded)setStatus('Laden duurt langer dan normaal. Controleer je internet of open de app opnieuw.')},10000);
 const LS='geldtuin';
-function toestel(){let m={},cb=null,mag=true;const lees=()=>{try{m=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch{m={}}};lees();
+/* alles staat op twee plekken op dit toestel: raakt de ene leeg, dan komt het terug uit de andere */
+const KLUIS=(()=>{let p=null;const o=()=>p??=new Promise((ja,nee)=>{const r=indexedDB.open('geldtuin',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ja(r.result);r.onerror=()=>nee(r.error);r.onblocked=()=>nee(Error('bezet'))});
+  const doe=async(w,f)=>{const d=await o();return new Promise((ja,nee)=>{const t=d.transaction('kv',w,w==='readwrite'?{durability:'strict'}:{}),q=f(t.objectStore('kv'));t.oncomplete=()=>ja(q.result);t.onerror=t.onabort=()=>nee(t.error)})};
+  return{lees:()=>doe('readonly',s=>s.get('posten')),zet:v=>doe('readwrite',s=>s.put(v,'posten'))}})();
+let bewaardOp=0;
+function toestel(){let m={},op=0,cb=null,klaar=false,lsGoed=true;
+  const lees=()=>{try{m=JSON.parse(localStorage.getItem(LS)||'{}')||{};op=+localStorage.getItem(LS+'-op')||(Object.keys(m).length?1:0)}catch{m={};op=0}};lees();
   const snap=()=>cb?.({docs:Object.entries(m).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:false}});
-  const schrijf=()=>{try{localStorage.setItem(LS,JSON.stringify(m));if(!mag){mag=true;setStatus('')}}catch{mag=false;setStatus('Je browser kan hier niets bewaren. Zet privémodus uit, anders ben je je gegevens straks kwijt.')}};
-  addEventListener('storage',e=>{if(e.key===LS){lees();snap()}});
-  return{doc:p=>{const id=p.split('/').pop();return{set:async v=>{m={...m,[id]:v};schrijf()},delete:async()=>{const{[id]:_,...r}=m;m=r;schrijf()}}},collection:()=>({onSnapshot:f=>{cb=f;setTimeout(snap,0)}})}}
+  const schrijf=()=>{op=Math.max(Date.now(),op+1);const nu=op;let a=false;try{localStorage.setItem(LS,JSON.stringify(m));localStorage.setItem(LS+'-op',op);a=true}catch{}
+    const goed=()=>{bewaardOp=Date.now();if(!lsGoed){lsGoed=true;setStatus('')}toonBewaard()};if(a)goed();
+    KLUIS.zet({op:nu,m}).then(goed,()=>{if(!a){lsGoed=false;setStatus('Je browser kan hier niets bewaren. Zet privémodus uit, anders ben je je gegevens straks kwijt.')}})};
+  const begin=(async()=>{let k=null;try{k=await Promise.race([KLUIS.lees(),new Promise(r=>setTimeout(r,2500))])}catch{}
+    if(k&&k.op>op&&k.m&&typeof k.m==='object'){m=k.m;op=k.op;try{localStorage.setItem(LS,JSON.stringify(m));localStorage.setItem(LS+'-op',op)}catch{}}else if(op&&k?.op!==op)KLUIS.zet({op,m}).catch(()=>{});
+    if(op>1)bewaardOp=op;klaar=true})();
+  addEventListener('storage',e=>{if(e.key===LS&&klaar){lees();snap()}});
+  return{doc:p=>{const id=p.split('/').pop();return{set:async v=>{await begin;m={...m,[id]:v};schrijf()},delete:async()=>{await begin;const{[id]:_,...r}=m;m=r;schrijf()}}},collection:()=>({onSnapshot:f=>{cb=f;begin.then(snap)}})}}
+function toonBewaard(){const e=$('#bewaard');if(!e||plekW!=='toestel')return;e.hidden=!bewaardOp;if(!bewaardOp)return;const d=new Date(bewaardOp),v=d.toDateString()===new Date().toDateString();e.textContent=`Laatst bewaard: ${v?'vandaag':d.getDate()+' '+MND[d.getMonth()]} om ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
 const heeftToestel=()=>{try{return Object.keys(JSON.parse(localStorage.getItem(LS)||'{}')).length>0}catch{return false}};
-function kies(w,d,b){plekW=w;db=d;basis=b;$('#plekT').textContent=PLEK_T[w];
+function kies(w,d,b){plekW=w;db=d;basis=b;$('#plekT').textContent=PLEK_T[w];toonBewaard();
   if(w!=='toestel')window.claude?.use?.('mcp').then(m=>{if(proef){proef.mcp=m;return}mcp=m;render();if(loaded){watch();syncSoon()}}).catch(()=>{});
   let eerste=true;
   const verwerk=snap=>{
@@ -2074,17 +2092,17 @@ function kies(w,d,b){plekW=w;db=d;basis=b;$('#plekT').textContent=PLEK_T[w];
     snap.docs.forEach(d=>{const v={...d.data()};v.id=v.id||d.id;next[v.id]=v});
     for(const id in items)if(pending[id])next[id]=items[id];
     for(const id in next)if(pending[id]&&!items[id])delete next[id];
-    items=next;if(!snap.metadata?.fromCache)loaded=true;setStatus('');render();
+    items=next;if(!snap.metadata?.fromCache)loaded=true;setStatus('');render();toonBewaard();
     if(loaded){watch();syncSoon();if(eerste){eerste=false;setTimeout(welkom,500)}}
   };
   db.collection(basis).onSnapshot(verwerk,err=>{clearTimeout(slow);setStatus('Je gegevens konden niet geladen worden: '+(err?.message||err))});
 }
 (async()=>{
-  const use=async n=>{try{return await window.claude?.use?.(n)??null}catch{return null}};
+  const use=async n=>{for(let i=0;i<3;i++){try{const x=await window.claude?.use?.(n);if(x)return x}catch{}if(!window.claude?.use)return null;await new Promise(r=>setTimeout(r,500*(i+1)))}return null};
   const[u,d]=await Promise.all([use('user'),use('db')]);
   const eig=u?await u.isOwner():false,was=(()=>{try{return localStorage.getItem('eigenaar')==='1'}catch{return false}})();
   if(eig&&d){try{localStorage.setItem('eigenaar','1')}catch{}return kies('eigenaar',d,'posten')}
-  if(eig||was){clearTimeout(slow);setStatus('Je gegevens konden nu niet geladen worden. Ze zijn niet weg. Log in bij Claude en open de app opnieuw.');return}
+  if(eig||was||!u&&window.claude?.use&&!heeftToestel()){clearTimeout(slow);setStatus('Je gegevens konden nu niet geladen worden. Ze zijn niet weg. Log in bij Claude en open de app opnieuw.');return}
   const id=u&&d&&!heeftToestel()?await u.id():null;
   if(id&&(await u.can('data.write')===true))return kies('account',d,'data/users/'+id);
   kies('toestel',toestel(),'posten');
@@ -2107,6 +2125,9 @@ function kies(w,d,b){plekW=w;db=d;basis=b;$('#plekT').textContent=PLEK_T[w];
   $('#velApp').addEventListener('close',()=>setTimeout(welkom,350));
   let gezien=false;try{gezien=!!localStorage.getItem('appuitleg')}catch{}
   if(!los&&(ios||and)&&!gezien&&!heeftToestel()){try{localStorage.setItem('appuitleg','1')}catch{}uitleg()}
+  /* in de browser of in de app: dat zijn twee aparte bewaarplekken */
+  const tip=$('#browserTip'),overT=$('#gdOver');if(!los&&(ios||and)){const zien=()=>{let weg=false;try{weg=sessionStorage.getItem('btip')==='1'}catch{}tip.hidden=weg||!loaded||!!proef||!totals().posten};setInterval(zien,1500);$('#btX').addEventListener('click',()=>{try{sessionStorage.setItem('btip','1')}catch{}tip.hidden=true})}
+  if(los)setInterval(()=>{overT.hidden=!loaded||!!proef||totals().posten>0},1000);
   navigator.storage?.persist?.().catch(()=>{});
   if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 }
