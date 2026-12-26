@@ -11,6 +11,6 @@ Een app die je geld laat zien als een tuin. Je zet hem op het beginscherm van je
 ## Goed om te weten
 
 - Wat iemand invult, blijft op het eigen toestel. In deze map staan geen bedragen of rekeningen.
-- Aandelen volgen de koers hier niet vanzelf. Je werkt de waarde zelf bij.
+- Bij aandelen vul je in hoeveel stuks je hebt. De koersen komen uit een openbaar blad van Google en kunnen 20 minuten of langer achterlopen. De app haalt altijd de hele lijst op, dus niet welke aandelen jij hebt.
 - Het lettertype komt van Google Fonts.
 - De app werkt ook zonder internet, als je hem één keer met internet hebt geopend.

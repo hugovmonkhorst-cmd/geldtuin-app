@@ -530,6 +530,7 @@ body:is([data-th=strand],[data-th=woestijn]) .rand.a{stroke:light-dark(#8c8a52,#
 .meer.code .hulp{margin:10px 0 16px}.meer.code>div{padding-bottom:0}
 .kt{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:15px}.kt i{width:8px;height:8px;border-radius:50%;background:#7cc08a;flex:none}
 #proefbalk{position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:light-dark(#24443a,#eef6f0);color:light-dark(#fff,#1b2b23);font-size:14px;line-height:1.3}#proefbalk[hidden]{display:none}#proefbalk b{display:block;font-size:15px}#proefbalk button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:13px;background:#e3b34c;color:#1b2b23;font:inherit;font-size:15px;font-weight:700}.proef #proefK{display:none}
+.reken{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:0;padding:14px 16px;border-radius:14px;background:light-dark(#eaf3ea,#22352b);color:var(--ink)}.reken[hidden],#vPr[hidden]{display:none}.reken b{font-size:21px;letter-spacing:-.01em}#vPr .hulp{margin:8px 0 0}
 @media(prefers-reduced-motion:reduce){.rw s,.kring,.zwerm,.ster{display:none}*,*::before{animation:none!important}.neer{display:none}#pauze{display:none}*{transition:none!important}}
 /* app op je beginscherm */
 .live{display:none!important}
@@ -701,7 +702,7 @@ const CATS=[
    {n:'aantal',l:'Aantal',num:1,ph:'optioneel'},
    {n:'waarde',l:'Waarde',num:1,ph:'0,00'},
    {n:'koers',l:'Koers zelf',num:1,ph:'€ per stuk'}],
-  calc:[{l:'Waarde',v:p=>esc(eur(val(p)))+(has(p.koers)?'<span class="sub">eigen koers</span>':lv(p)?'<span class="sub">live</span>':'')},
+  calc:[{l:'Waarde',v:p=>esc(eur(val(p)))+(lv(p)?'<span class="sub">live</span>':'')},
         {l:'Resultaat',v:p=>{const r=res(p);if(r==null)return'–';const pc=inleg(p)?r/inleg(p)*100:null;
           return `<span class="${r>=0?'up':'dn'}">${esc(sgn(r))}</span>${pc!=null?`<span class="sub">${esc(pct(pc))}</span>`:''}`}}],
   val:p=>valA(p)},
@@ -747,22 +748,28 @@ function beursZoek(s){s=plat(s);if(s.length<2)return[];const H=of('aandeel').map
 function beursUI(ni,ti,el,typt){const b=beursVan(ni.value);if(b){if(!ti.dataset.zelf||!ti.value)ti.value=b.c,ti.dataset.raad=1}else if(ti.dataset.raad&&typt){ti.value='';delete ti.dataset.raad}
   const L=typt&&!b?beursZoek(ni.value):[];el.innerHTML=L.map(x=>`<button type="button" data-beurs="${esc(x.c)}"><b>${esc(x.t)}</b><small>${esc(BEURSNAAM[x.c.split(':')[0]]||'')}</small></button>`).join('');el.hidden=!L.length}
 function beursKies(c,ni,ti,el){const b=BEURS.find(x=>x.c===c);if(!b)return;ni.value=b.naam;ti.value=b.c;ti.dataset.raad=1;delete ti.dataset.zelf;el.innerHTML='';el.hidden=true}
-/* wat er onder een aandeel staat over de koers */
-const koersStand=p=>!cfg()?.sheetId?'':!tick(p)?'koers niet gekoppeld':lv(p)?'':liveAt&&live[tick(p)]?'geen koers gevonden':'koers wordt opgehaald';
-/* de waarde volgt de koers: je eigen bedrag is het beginpunt, daarna telt elke stijging of daling mee */
+/* zonder bekende koers vul je de prijs per stuk zelf in */
+const KOERSBLAD='https://docs.google.com/spreadsheets/d/e/2PACX-1vQFQKL_04NTZmRy5ryOOntq4Kromx36Fr1BnP0kd8una8JrKNwvFSXQCC4y56HkMP0tRdy0PiYCSXA1/pub?output=csv',bron=()=>cfg()?.sheetId||KOERSBLAD;
+const geenKoers=t=>!bron()||!t||!!(liveAt&&(live[t]||KOERSBLAD)&&!(live[t]?.price>0&&live[t].rate>0));
+const koersStand=p=>!(+p.aantal)&&valA(p)>0?'vul in hoeveel stuks je hebt':!bron()?'':!tick(p)?'prijs werk je zelf bij':lv(p)?'':geenKoers(tick(p))?'geen koers gevonden':'koers wordt opgehaald';
+const maal=(a,k)=>`${ed(a)} × ${eur(k)}`;
+const aandSub=p=>{const l=lv(p),k=eurK(p);return[+p.aantal?(k!=null?maal(p.aantal,k):stuks(p.aantal)):'',koersStand(p),l&&l.pct!=null?'Vandaag '+pct(l.pct):''].filter(Boolean).map(x=>esc(x[0].toUpperCase()+x.slice(1))).join('<br>')||'Totale waarde'};
+/* waarde = aantal keer koers. Weten we het aantal niet, dan schuift het ingevulde bedrag mee met de koers */
 const koersNu=l=>l.price*l.rate;
 const koersMee=p=>{const l=lv(p);return l&&+p.basis>0?koersNu(l)/p.basis:1};
 function volgKoers(p,l,vandaag){const nu=koersNu(l),ch={};let q=p;
   if(!+p.aantal&&!has(p.waarde)&&inleg(p)>0){ch.aantal=Math.round(inleg(p)/nu*1e4)/1e4;ch.geschat=new Date().toLocaleDateString('nl-NL');q={...p,...ch}}
-  if(+q.aantal&&!has(q.koers)){ch.koers=rnd(nu,6);ch.basis=rnd(nu,6)}
-  else if(has(q.koers)||has(q.waarde)){
-    if(!(+q.basis>0))ch.basis=rnd(nu,6);
-    else if(Math.abs(nu/q.basis-1)>1e-5&&Date.now()-(+q.koersOp||0)>6e5){const f=nu/q.basis;if(has(q.koers))ch.koers=rnd(q.koers*f,6);if(has(q.waarde))ch.waarde=rnd(q.waarde*f,4);ch.basis=rnd(nu,6);ch.koersOp=Date.now()}}
-  if(+q.aantal&&!has(q.inleg)&&!has(q.aankoop)&&!has(q.start)){ch.start=rnd(ch.koers??(has(q.koers)?q.koers*koersMee(q):nu),4);ch.startDatum=vandaag}
+  /* oude invoer waarvan het aantal niet bij het bedrag past: bedrag bewaren, aantal opnieuw vragen */
+  if(+q.aantal&&+q.basis>0&&has(q.koers)&&Math.abs(q.koers/q.basis-1)>.25)return patch(p.id,{aantal:null,koers:null,waarde:rnd(q.aantal*q.koers*nu/q.basis,4),basis:rnd(nu,6),start:null,startDatum:null});
+  const tijd=Date.now()-(+q.koersOp||0)>6e5;
+  if(+q.aantal){if(!has(q.koers)||has(q.basis)||tijd&&Math.abs(nu/q.koers-1)>1e-5)Object.assign(ch,{koers:rnd(nu,6),basis:null,koersOp:Date.now()});
+    if(!has(q.inleg)&&!has(q.aankoop)&&!has(q.start)){ch.start=rnd(nu,6);ch.startDatum=vandaag}}
+  else if(has(q.waarde)){if(!(+q.basis>0))ch.basis=rnd(nu,6);else if(tijd&&Math.abs(nu/q.basis-1)>1e-5)Object.assign(ch,{waarde:rnd(q.waarde*nu/q.basis,4),basis:rnd(nu,6),koersOp:Date.now()})}
   if(Object.keys(ch).length)patch(p.id,ch)}
-const eurK=p=>{const l=lv(p);return has(p.koers)?p.koers*koersMee(p):l?l.price*l.rate:has(p.aankoop)&&!has(p.inleg)?+p.aankoop:null};
+const eurK=p=>{const l=lv(p);return l?koersNu(l):has(p.koers)?+p.koers:has(p.aankoop)&&!has(p.inleg)?+p.aankoop:null};
 const valA=p=>{const k=eurK(p);return (+p.aantal&&k!=null)?(+p.aantal)*k:has(p.waarde)?p.waarde*koersMee(p):inleg(p)};
-const res=p=>!+p.aantal?(has(p.waarde)&&has(p.inleg)?valA(p)-p.inleg:null):(eurK(p)!=null&&(has(p.inleg)||has(p.aankoop)||has(p.start)))?valA(p)-inleg(p):null;
+const res=p=>{const r=resP(p);return r!=null&&Math.abs(r)<.005?0:r};
+const resP=p=>!+p.aantal?(has(p.waarde)&&has(p.inleg)?valA(p)-p.inleg:null):(eurK(p)!=null&&(has(p.inleg)||has(p.aankoop)||has(p.start)))?valA(p)-inleg(p):null;
 const pct=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(2).replace('.',',')+'%';
 const maand=p=>+p.netto||((+p.uurloon||0)*(+p.uren||0));
 
@@ -1327,7 +1334,7 @@ function renderLists(){
   zet('rekening',p=>rij(p,{spaar:'Spaarrekening',vrij:'Geld om te beleggen'}[p.type]||'Betaalrekening',eur(val(p))),'Nog geen rekeningen.');
   {const ps=potten();$('#lijst-potje').innerHTML=ps.length?ps.map(p=>rij(p,esc(potTekst(p))+(ver(p)==null?'':`<i class="vul"><em style="width:${proc(p)}%"></em></i>`),eur(val(p)))).join(''):'<p class="none">Spaar je ergens voor? Maak een potje. Elk potje wordt een dier in je tuin.</p>';$('#som-potje').textContent=ps.length?eur0(ps.reduce((t,p)=>t+val(p),0)):''}
   zet('schuld',p=>rij(p,'Nog terug te betalen',eur(val(p))),'Geen schulden ingevuld.');
-  const aT=of('aandeel').reduce((t,p)=>t+valA(p),0);zet('aandeel',p=>{const r=res(p);return rij(p,[+p.aantal?esc(stuks(p.aantal)):'',aT>0?Math.round(valA(p)/aT*100)+'% van je aandelen':'',koersStand(p)].filter(Boolean).join(', ')||'Totale waarde',eur(valA(p)),r==null?'':`<small class="${r>=0?'up':'dn'}">${esc(sgn(r))}</small>`)},'Heb je aandelen of een ETF? Vul in wat ze nu waard zijn. Een koppeling is niet nodig.');
+  $('#aKnop [data-waarde]').hidden=!zelfBij().length;zet('aandeel',p=>{const r=res(p);return rij(p,aandSub(p),eur(valA(p)),r==null?'':`<small class="${r>=0?'up':'dn'}">${esc(sgn(r))}</small>`)},'Heb je aandelen of een ETF? Vul in hoeveel stuks je hebt. De app rekent uit wat ze waard zijn.');
   $('#aKnop').hidden=!of('aandeel').length;$('#geldKnop').hidden=!of('rekening').length;
   const q=$('#gR'),ps=[...of('rekening'),...inBoom('potje'),...inBoom('kind')],h=ps.map(p=>`<option value="${esc(p.id)}">${esc(p.naam||'Rekening')} (${esc(eur0(val(p)))})</option>`).join('');
   if(q.dataset.h!==h){const was=q.value;q.innerHTML=h;q.dataset.h=h;const sp=ps.find(p=>p.type==='spaar');if(q.dataset.zelf&&ps.some(p=>p.id===was))q.value=was;else if(sp)q.value=sp.id}
@@ -1500,7 +1507,7 @@ function renderLive(T){
   const kop=!mcp?'Live koersen werken hier niet':!c?.sheetId?'Automatische koersen aanzetten':tm?'Live koersen, bijgewerkt om '+tm:'Koersen worden opgehaald…';
   el.innerHTML=`<details class="live"${open?' open':''}><summary id="liveS"><span class="pulse${aan?' on':''}" aria-hidden="true"></span>${esc(kop)}</summary><div class="setup">${!mcp?'<p class="mute">Open de app in Claude met je Google Sheets-koppeling. Tot dan telt de prijs die je zelf invult.</p>'
    :!c?.sheetId?`<ol><li>Maak een nieuwe, lege Google Sheet (sheets.new) die je alleen hiervoor gebruikt.</li><li>Plak hieronder de link.</li><li>Kies daarna je aandelen. De beurscode komt er vanzelf bij.</li></ol><form id="sheetF" autocomplete="off"><input id="sheetUrl" aria-label="Link naar je Google Sheet" placeholder="https://docs.google.com/spreadsheets/d/…" required><button class="btn acc" type="submit">Koppelen</button></form>`
-   :'<p class="mute">Je aandelen lopen vanzelf mee met de koers zodra je de app opent. Vul je zelf een waarde in, dan telt de app vanaf dat bedrag verder. De koersen komen via Google Sheets en kunnen 20 minuten achterlopen.</p>'}
+   :'<p class="mute">Je aandelen lopen vanzelf mee met de koers zodra je de app opent. De waarde is je aantal keer de koers van dat moment. De koersen komen via Google Sheets en kunnen 20 minuten achterlopen.</p>'}
    ${liveErr?`<p class="fout">${esc(errText(liveErr))}</p>${c?.sheetId?'<button type="button" class="btn zacht" id="liveRetry">Opnieuw proberen</button>':''}`:''}
    ${mcp&&c?.sheetId?'<div style="display:flex;flex-wrap:wrap;gap:0 20px"><button type="button" class="link" id="resetAll">Resultaat vanaf nu meten</button><button type="button" class="link" id="liveOff">Sheet ontkoppelen</button></div>':''}</div></details>`;
 }
@@ -1524,7 +1531,7 @@ $('#liveInst').addEventListener('click',async e=>{
 /* ---------- schuifvellen ---------- */
 const THUIS={bezit:'bezit',rekening:'bezit',schuld:'bezit',baan:'budget',last:'budget',aandeel:'aandelen'};
 const EEN={bezit:'Bezitting',rekening:'Rekening',schuld:'Schuld',baan:'Inkomen',last:'Vaste last',aandeel:'Aandeel'};
-const LABEL={ticker:'Beurscode',inleg:'Zelf ingelegd',aantal:'Aantal stuks',waarde:'Wat is het nu waard?',saldo:'Hoeveel staat erop?',netto:'Bedrag per maand',uren:'Uren per maand'};
+const LABEL={ticker:'Beurscode',inleg:'Wat heb je er samen voor betaald?',aantal:'Hoeveel stuks heb je?',waarde:'Wat is het nu waard?',saldo:'Hoeveel staat erop?',netto:'Bedrag per maand',uren:'Uren per maand'};
 let opener='',vu=null;
 function open(d){if(!document.querySelector('dialog[open]'))opener=document.activeElement?.id||'';document.querySelectorAll('dialog[open]').forEach(x=>x.close());d.style.transform='';d.showModal();d.scrollTop=0;
   if(matchMedia('(min-width:861px) and (hover:hover)').matches)d.querySelector('form input:not([type=radio])')?.focus()}
@@ -1542,24 +1549,27 @@ document.querySelectorAll('.vel').forEach(d=>{
 if(window.visualViewport){const vv=()=>{const v=visualViewport,b=Math.max(0,innerHeight-v.height-v.offsetTop);document.documentElement.style.setProperty('--toets',(b>80&&v.scale===1?b:0)+'px');document.documentElement.style.setProperty('--hoog',b>80&&v.scale===1?v.height*.96+'px':'92dvh')};visualViewport.addEventListener('resize',vv)}
 function veld(c,p,f){if(f.n==='dier')return veldDier(p);const id='v-'+f.n,l=c.k==='bezit'&&f.n==='bedrag'&&['potje','kind'].includes(p.boom)?'Hoeveel zit er nu in?':LABEL[f.n]||f.l;
   if(f.opt)return`<fieldset class="veld"><legend>${l}</legend><div class="keus">${f.opt.map(([v,t],i)=>`<label><input type="radio" name="${f.n}" id="${id}${i?i:''}" value="${v}"${(p[f.n]||f.opt[0][0])===v?' checked':''}>${t.replace('rekening','')}</label>`).join('')}</div></fieldset>`;
-  const inp=`<input id="${id}" name="${f.n}" ${f.num?'inputmode="decimal"':'autocapitalize="sentences"'} class="${['saldo','bedrag','netto','waarde'].includes(f.n)?'geld':''}" value="${esc(f.num?ed(p[f.n]):f.sug?net(p[f.n]):p[f.n]||'')}" placeholder="${esc(f.sug?'Typ zelf of kies hieronder':f.n==='netto'?'0,00':['inleg','aantal'].includes(f.n)&&c.k==='aandeel'?'Mag leeg':f.ph||'')}">`;
+  const inp=`<input id="${id}" name="${f.n}" ${f.num?'inputmode="decimal"':'autocapitalize="sentences"'} class="${['saldo','bedrag','netto','waarde'].includes(f.n)?'geld':''}" value="${esc(f.num?ed(p[f.n]):f.sug?net(p[f.n]):p[f.n]||'')}" placeholder="${esc(f.sug?'Typ zelf of kies hieronder':f.n==='netto'?'0,00':f.n==='inleg'&&c.k==='aandeel'?'Mag leeg':f.n==='aantal'&&c.k==='aandeel'?'Bijvoorbeeld 3':f.ph||'')}">`;
   const keuze=c.k==='bezit'&&f.n==='naam'&&!p.id?(boomT(p.boom).vb||[]):c.k==='aandeel'&&f.n==='naam'&&!p.id?['ASML','Nvidia','Apple','Microsoft','Tesla','Shell','ING','VWRL','IWDA','VUSA'].filter(x=>!of('aandeel').some(q=>q.naam===x)):f.n==='naam'&&!p.id&&(c.k==='last'||c.k==='baan')?(c.k==='last'?['Huur','Hypotheek','Energie','Zorgverzekering','Telefoon','Internet','Sportschool','Autoverzekering']:['Salaris','Bijbaan','Pensioen','AOW','Zorgtoeslag','Huurtoeslag','Zakgeld']).filter(x=>!of(c.k).some(q=>q.naam===x)):f.sug?[...new Set([...of(c.k).map(q=>net(q[f.n])).filter(Boolean),...f.sug])].slice(0,9):[];
   return`<div><label for="${id}" style="margin-bottom:6px">${l}</label>${['saldo','bedrag','netto','waarde'].includes(f.n)?`<span class="eur">${inp}</span>`:inp}${keuze.length?`<div class="chips" data-voor="${id}">${keuze.map(x=>`<button type="button" aria-pressed="${x===net(p[f.n])}">${esc(x)}</button>`).join('')}</div>`:''}</div>`}
 const lees=()=>Object.fromEntries([...new FormData($('#vF'))]);
 const meer=h=>`<details class="meer"><summary><span>Soort</span><b id="vS"></b></summary>${h}</details>`;
 function openVel(k,id,wijs){
   const c=CAT[k];let p=id?items[id]:{...wijs};if(!c||!p)return;if(p.boom==='potje'&&!p.mee)p={...p,mee:'los'};if(id&&k==='aandeel')p={...p,waarde:rnd(valA(p),2)};const f=n=>veld(c,p,c.f.find(x=>x.n===n));let h='';
-  if(id&&k==='aandeel'){const l=lv(p),r=res(p),a=spark[tick(p)];h=`<dl class="cijf"><div><dt>Waarde nu</dt><dd>${esc(eur(valA(p)))}</dd></div><div><dt>Resultaat</dt><dd class="${r>=0?'up':'dn'}">${r==null?'<span class="mute">Nog onbekend</span>':esc(sgn(r))}</dd></div>${l?`<div><dt>Koers nu</dt><dd>${esc(money(l.price,l.cur))}</dd></div><div><dt>Vandaag</dt><dd class="${(l.pct||0)>=0?'up':'dn'}">${l.pct!=null?esc(pct(l.pct)):'onbekend'}</dd></div>${a?.length>1?line(a,(l.pct||0)>=0):''}`:''}</dl><div class="twee"><button type="button" class="btn acc" data-handel="koop" data-id="${esc(id)}">Gekocht</button><button type="button" class="btn zacht" data-handel="verkoop" data-id="${esc(id)}">Verkocht</button></div>`}
+  if(id&&k==='aandeel'){const l=lv(p),r=res(p),a=spark[tick(p)];h=`<dl class="cijf"><div><dt>Waarde nu</dt><dd>${esc(eur(valA(p)))}</dd></div><div><dt>Resultaat</dt><dd class="${r>=0?'up':'dn'}">${r==null?'<span class="mute">Nog onbekend</span>':esc(sgn(r))}</dd></div>${l?`<div><dt>1 aandeel nu</dt><dd>${esc(eur(koersNu(l)))}</dd></div><div><dt>Vandaag</dt><dd class="${(l.pct||0)>=0?'up':'dn'}">${l.pct!=null?esc(pct(l.pct)):'onbekend'}</dd></div>${a?.length>1?line(a,(l.pct||0)>=0):''}`:''}</dl><div class="twee"><button type="button" class="btn acc" data-handel="koop" data-id="${esc(id)}">Gekocht</button><button type="button" class="btn zacht" data-handel="verkoop" data-id="${esc(id)}">Verkocht</button></div>`}
   if(id&&(k==='rekening'||p.boom==='potje'||p.boom==='kind'))h=`<button type="button" class="btn acc" data-geld="${esc(id)}">Geld erbij of eraf</button>`;
   const uur=k==='baan'&&!(+p.netto)&&(+p.uurloon||+p.uren);
   const velden={bezit:()=>p.boom==='potje'?f('naam')+f('dier')+f('bedrag')+(p.mee==='al'||of('rekening').length?f('mee'):'')+f('doel')+f('plan'):f('naam')+f('bedrag')+(p.boom==='potje'||p.boom==='kind'?f('doel'):'')+(boomT(p.boom).hulp?`<p class="hulp">${boomT(p.boom).hulp}</p>`:''),rekening:()=>f('type')+f('saldo')+f('naam'),schuld:()=>f('naam')+f('bedrag'),last:()=>f('naam')+f('bedrag')+f('per')+meer(f('cat')),
     baan:()=>f('naam')+`<fieldset class="veld"><legend>Wat krijg je?</legend><div class="keus"><label><input type="radio" name="wijze" id="v-w1" value="vast"${uur?'':' checked'}>Vast bedrag</label><label><input type="radio" name="wijze" id="v-w2" value="uur"${uur?' checked':''}>Per uur</label></div></fieldset><div data-w="vast">${f('netto')}</div><div class="twee" data-w="uur">${f('uurloon')+f('uren')}</div>`+meer(f('type')),
-    aandeel:()=>f('naam')+(cfg()?.sheetId?`<div class="twee">${f('aantal')+f('inleg')}</div>`+f('waarde')+'<p class="hulp">Vul het aantal in, of wat het nu waard is. Daarna loopt de waarde vanzelf mee met de koers. Met je inleg erbij zie je ook je winst of verlies.</p>'+`<details class="meer code"><summary><span>Beurscode</span><b id="vK"></b></summary>${f('ticker')}<p class="hulp">Zoek op google.com/finance. Je ziet dan bijvoorbeeld ASML : AMS. Vul dat hier in als AMS:ASML.</p></details>`:f('waarde')+`<div class="twee">${f('aantal')+f('inleg')}</div><p class="hulp">Neem de waarde over uit de app van je bank of broker. Vul je in wat je zelf hebt ingelegd, dan zie je ook je winst of verlies.</p><input type="hidden" id="v-ticker" name="ticker" value="${esc(p.ticker||'')}">`)}[k]();
+    aandeel:()=>{const k=eurK(p);return f('naam')+f('aantal')+`<div id="vPr"><label for="v-prijs" style="margin-bottom:6px">Wat is 1 aandeel nu waard?</label><span class="eur"><input id="v-prijs" name="prijs" inputmode="decimal" class="geld" placeholder="0,00" value="${esc(ed(k==null?null:rnd(k,k<10?4:2)))}"></span><p class="hulp">Weet je alleen het totaal? Vul dan 1 stuk in met dat bedrag.</p></div><p class="reken" id="vRk" role="status" hidden></p>`+f('inleg')+(cfg()?.sheetId?`<details class="meer code"><summary><span>Beurscode</span><b id="vK"></b></summary>${f('ticker')}<p class="hulp">Zoek op google.com/finance. Je ziet dan bijvoorbeeld ASML : AMS. Vul dat hier in als AMS:ASML.</p></details>`:`<input type="hidden" id="v-ticker" name="ticker" value="${esc(p.ticker||'')}">`)}}[k]();
   $('#vT').textContent=id?(p.naam||EEN[k]):(k==='bezit'?(boomT(p.boom).eigen?boomT(p.boom).t:boomT(p.boom).een):EEN[k])+' toevoegen';
   $('#vI').innerHTML=h+`<form id="vF" autocomplete="off" novalidate>${velden}<p class="uitk" id="vU" role="status" hidden></p><p class="fout" id="vE" role="alert" hidden></p><button class="btn" type="submit">Bewaren</button>${k==='last'&&!id?'<button class="btn zacht" type="submit" value="nog">Bewaren en nog een toevoegen</button>':''}</form>`+(id?'<button type="button" class="btn weg" id="vWeg">Verwijderen</button>':'');
-  vu={k,id,boom:p.boom,klaar:false};if(k==='aandeel'){(document.querySelector('#vF .chips')||$('#v-naam')).insertAdjacentHTML(document.querySelector('#vF .chips')?'beforebegin':'afterend','<div class="zoek" id="vZ" hidden></div>');if(p.ticker&&beursVan(p.naam)?.c!==tick(p))$('#v-ticker').dataset.zelf=1;if(cfg()?.sheetId)$('#v-waarde').placeholder='Mag leeg'}document.querySelectorAll('#vF .geld').forEach(mooiGeld);if(k==='rekening')$('#v-naam').placeholder='Mag leeg';velUI();vu.sig=JSON.stringify(lees());open($('#vel'));
+  vu={k,id,boom:p.boom,klaar:false};if(k==='aandeel'){(document.querySelector('#vF .chips')||$('#v-naam')).insertAdjacentHTML(document.querySelector('#vF .chips')?'beforebegin':'afterend','<div class="zoek" id="vZ" hidden></div>');if(p.ticker&&beursVan(p.naam)?.c!==tick(p))$('#v-ticker').dataset.zelf=1}document.querySelectorAll('#vF .geld').forEach(mooiGeld);if(k==='rekening')$('#v-naam').placeholder='Mag leeg';velUI();vu.sig=JSON.stringify(lees());open($('#vel'));
 }
-function velUI(){const v=lees(),e=$('#vU'),vs=$('#vS'),vk=$('#vK');if(vk)vk.textContent=v.ticker||'Nog niet bekend';if(vs)vs.textContent=net(v.cat??v.type)||'Kies of typ zelf';document.querySelectorAll('#vF [data-w]').forEach(x=>x.hidden=x.dataset.w!==v.wijze);
+/* laat meteen zien: aantal × koers = waarde */
+function rekenUI(v){const t=tick(v),z=geenKoers(t),a=pn(v.aantal)||0,l=lv(v),k=z?pn(v.prijs)||0:l?koersNu(l):0,e=$('#vRk');$('#vPr').hidden=!v.naam.trim()||!z;
+  const x=!v.naam.trim()?'':a>0&&k>0?`<span>${esc(maal(a,k))}</span><b>${esc(eur(a*k))}</b>`:!z&&l?`<span>1 aandeel</span><b>${esc(eur(k))}</b>`:!z?'<span>De koers komt er vanzelf bij als je bewaart.</span>':'';e.hidden=!x;if(e.innerHTML!==x)e.innerHTML=x}
+function velUI(){const v=lees(),e=$('#vU'),vs=$('#vS'),vk=$('#vK');if(vk)vk.textContent=v.ticker||'Nog niet bekend';if(vu.k==='aandeel')rekenUI(v);if(vs)vs.textContent=net(v.cat??v.type)||'Kies of typ zelf';document.querySelectorAll('#vF [data-w]').forEach(x=>x.hidden=x.dataset.w!==v.wijze);
   document.querySelectorAll('#vF .chips').forEach(x=>{const n=net(document.getElementById(x.dataset.voor).value);x.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))});
   const m=vu.k==='baan'&&v.wijze==='uur'?(pn(v.uurloon)||0)*(pn(v.uren)||0):vu.k==='last'&&v.per!=='maand'?pm({bedrag:pn(v.bedrag),per:v.per}):0;e.hidden=!m;if(m)e.textContent=`Dat is ${EUR.format(m)} per maand`;
   if(vu.boom==='potje'){const h=pn(v.bedrag)||0,g=pn(v.doel)||0,l=pn(v.plan)||0,op=klaarOp(h,g,l),t=[op?`Met ${EUR.format(l)} per maand ben je klaar in ${op}.`:g>0&&h>=g?'Je hebt je doel gehaald.':'',v.mee==='al'?'Dit potje telt niet nog een keer mee in je totaal.':''].filter(Boolean).join(' ');e.hidden=!t;e.textContent=t}}
@@ -1567,7 +1577,7 @@ function herstel(q){openVel(q.k,q.id&&items[q.id]?q.id:null,{boom:q.boom});for(c
 $('#vel').addEventListener('close',()=>{if(!vu||vu.klaar||!$('#vF'))return;const v=lees();if(JSON.stringify(v)===vu.sig)return;const q={k:vu.k,id:vu.id,boom:vu.boom,v};toast('Nog niet bewaard',()=>herstel(q),'Verder invullen')});
 $('#vel').addEventListener('input',e=>{raadSoort(e.target);if(vu?.k==='aandeel'){if(e.target.id==='v-ticker')e.target.dataset.zelf=1;else if(e.target.id==='v-naam')beursUI(e.target,$('#v-ticker'),$('#vZ'),true)}$('#vE').hidden=true;document.querySelectorAll('#vF [aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));velUI()});
 $('#vel').addEventListener('click',e=>{
-  const bk=e.target.closest('[data-beurs]');if(bk){beursKies(bk.dataset.beurs,$('#v-naam'),$('#v-ticker'),$('#vZ'));velUI();$('#v-'+(cfg()?.sheetId?'aantal':'waarde')).focus();return}
+  const bk=e.target.closest('[data-beurs]');if(bk){beursKies(bk.dataset.beurs,$('#v-naam'),$('#v-ticker'),$('#vZ'));velUI();$('#v-aantal').focus();return}
   const ch=e.target.closest('.chips button');if(ch){const i=document.getElementById(ch.parentNode.dataset.voor);i.value=ch.textContent;raadSoort(i);if(vu.k==='aandeel')beursUI(i,$('#v-ticker'),$('#vZ'));if(vu.boom==='potje'&&!vu.id){const d=DIEREN.find(x=>x.vb===ch.textContent),q=d&&document.getElementById('v-d-'+d.k);if(q){q.checked=true;q.closest('label').scrollIntoView({block:'nearest',inline:'center',behavior:rustig()})}}velUI();return}
   if(e.target.id==='vWeg'){const p=items[vu.id];vu.klaar=true;$('#vel').close();if(p){save(p.id,null,true);syncSoon();toast((p.naam||EEN[p.soort])+' verwijderd',()=>{save(p.id,p);syncSoon()})}}
 });
@@ -1578,13 +1588,16 @@ $('#vel').addEventListener('submit',e=>{
   for(const f of c.f){if(!(f.n in v)&&(id||k==='aandeel'||k==='bezit'))continue;const x=v[f.n]??'';if(f.num){const g=pn(x);if(String(x).trim()&&g==null)return fout(f.n,'Vul een getal in, bijvoorbeeld 12,50.');d[f.n]=g}else d[f.n]=schoon(f,x)}
   if(!d.naam)d.naam=k==='rekening'?{betaal:'Betaalrekening',spaar:'Spaarrekening'}[d.type]||'Beleggingen':k==='last'?d.cat:k==='baan'?d.type:k==='schuld'?'Schuld':'';
   if(!d.naam)return fout('naam','Vul nog een naam in.');
-  if(k==='aandeel'){const q=id&&items[id],a=+d.aantal||0,w=d.waarde,live=cfg()?.sheetId&&d.ticker&&a>0;
-    if(w==null&&!live||w<0)return fout(d.ticker&&cfg()?.sheetId?'aantal':'waarde',d.ticker&&cfg()?.sheetId?'Vul in hoeveel stuks je hebt, of hieronder wat het waard is.':'Vul in wat het nu waard is.');if(d.aantal<0)return fout('aantal','Vul een aantal in, of laat het leeg.');
-    const qa=+q?.aantal||0;if(w==null)Object.assign(d,{waarde:null,koers:null,basis:null});else if(q&&tick(q)===d.ticker&&w===rnd(valA(q),2)&&(a===qa||a>0&&qa>0&&has(q.koers))){d.waarde=q.waarde??null;d.koers=q.koers??null}else Object.assign(d,zetWaarde(w,a))}
+  if(k==='aandeel'){const q=id&&items[id],a=d.aantal,z=geenKoers(d.ticker),pr=pn(v.prijs),zelfde=q&&tick(q)===d.ticker;
+    if(a==null&&q&&!+q.aantal&&valA(q)>0){d.waarde=zelfde?q.waarde??null:rnd(valA(q),2);d.koers=null;if(!zelfde)d.basis=null}
+    else if(!(a>0))return fout('aantal','Vul in hoeveel stuks je hebt, bijvoorbeeld 3 of 0,5.');
+    else{if(z&&!(pr>0))return fout('prijs','Vul in wat 1 aandeel nu waard is.');const oudK=q&&eurK(q);
+      Object.assign(d,{waarde:null,basis:null,koers:z?(oudK!=null&&pr===rnd(oudK,oudK<10?4:2)?q.koers??pr:pr):zelfde&&+q.aantal?q.koers??null:null});
+      if(q&&tick(q)&&!zelfde)Object.assign(d,{start:null,startDatum:null})}}
   if(k==='baan'){if(v.wijze==='uur'){d.netto=null;if(!(d.uurloon>0&&d.uren>0))return fout(d.uurloon>0?'uren':'uurloon','Vul je uurloon en je uren in.')}else if(!(d.netto>0))return fout('netto','Vul in wat je per maand krijgt.')}
   for(const f of c.f)if(f.req&&d[f.n]==null)return fout(f.n,'Vul nog een bedrag in.');
   vu.klaar=true;$('#vel').close();
-  if(id){const o=items[id];if(o&&c.f.some(f=>f.n in d&&(o[f.n]??(f.num?null:''))!==(d[f.n]??(f.num?null:'')))){patch(id,d);toast(`${d.naam} bijgewerkt`,()=>patch(id,Object.fromEntries(c.f.map(f=>f.n).concat(k==='aandeel'?['basis','koersOp']:[]).map(n=>[n,o[n]??null]))))}}
+  if(id){const o=items[id];if(o&&c.f.some(f=>f.n in d&&(o[f.n]??(f.num?null:''))!==(d[f.n]??(f.num?null:'')))){patch(id,d);toast(`${d.naam} bijgewerkt`,()=>patch(id,Object.fromEntries(c.f.map(f=>f.n).concat(k==='aandeel'?['basis','koersOp','start','startDatum']:[]).map(n=>[n,o[n]??null]))))}}
   else{const n=uid();if(nog)stilW=true;save(n,{id:n,soort:k,gemaakt:Date.now(),...(k==='bezit'?{boom:vu.boom}:{}),...d});tab(k==='bezit'&&tabNu()==='overzicht'?'overzicht':THUIS[k]);stilW=false;toast(`${d.naam} toegevoegd`,()=>save(n,null,true));if(nog){openVel(k,null,{});$('#vI').insertAdjacentHTML('afterbegin',`<p class="uitk" role="status">${esc(d.naam)} staat erin. Wat gaat er nog meer af?</p>`)}}
   syncSoon();
 });
@@ -1701,7 +1714,9 @@ function renderBomen(){const L=soorten(),ex=L.filter(k=>k!=='rekening'&&k!=='aan
 /* ---------- waarde van alle aandelen in één keer bijwerken ---------- */
 /* w is de totale waarde in euro; met een aantal erbij onthouden we de prijs per stuk */
 const zetWaarde=(w,a)=>a>0?{koers:rnd(w/a,6),waarde:null,basis:null}:{waarde:w,koers:null,basis:null};
-function openWaarde(){const ps=of('aandeel');if(!ps.length)return openVel('aandeel');
+/* alleen aandelen die niet vanzelf meelopen */
+const zelfBij=()=>of('aandeel').filter(p=>!(+p.aantal&&!geenKoers(tick(p))));
+function openWaarde(){const ps=zelfBij();if(!of('aandeel').length)return openVel('aandeel');if(!ps.length)return toast('Je aandelen werken zichzelf bij');
   $('#wL').innerHTML=ps.map(p=>`<label class="wr"><span>${esc(p.naam||'Aandeel')}<small>${esc(+p.aantal?stuks(p.aantal):'')}</small></span><input id="wa-${esc(p.id)}" data-id="${esc(p.id)}" inputmode="decimal" value="${esc(ed(rnd(valA(p),2)))}"></label>`).join('');$('#wE').hidden=true;open($('#velW'))}
 $('#wF').addEventListener('submit',e=>{e.preventDefault();const oud=[],nieuw=[];
   for(const i of $('#wL').querySelectorAll('input')){const p=items[i.dataset.id],w=pn(i.value);if(!p)continue;if(w==null||w<0){$('#wE').textContent=`Vul bij ${p.naam} een bedrag in.`;$('#wE').hidden=false;i.focus();return}
@@ -1896,6 +1911,13 @@ function kies(w,d,b){plekW=w;db=d;basis=b;$('#plekT').textContent=PLEK_T[w];
   if(id&&(await u.can('data.write')===true))return kies('account',d,'data/users/'+id);
   kies('toestel',toestel(),'posten');
 })();
+/* koersen: iedereen haalt de hele lijst op, dus niemand ziet welke aandelen jij hebt */
+{let rijen=null,op=0,bezig=false;
+  const csv=t=>{const R=[[]];t.replace(/("(?:[^"]|"")*"|[^,\r\n]*)(,|\r?\n|$)/g,(m,v,e)=>{if(!m)return'';R[R.length-1].push(v[0]==='"'?v.slice(1,-1).replace(/""/g,'"'):v);if(e&&e!==',')R.push([]);return''});return R.filter(r=>/^[A-Z]+:[A-Z0-9.]+$/.test(r[0]||''))};
+  const geef=()=>onRows({payload:{values:rijen},cache:{storedAt:op}});
+  const haal=async()=>{if(bezig||document.hidden||!loaded||!KOERSBLAD)return;if(!liveAt&&rijen)return geef();if(!of('aandeel').length&&rijen||Date.now()-op<(rijen?120000:15000))return;
+    bezig=true;try{const a=await fetch(KOERSBLAD,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout?.(12000)}),r=a.ok?csv(await a.text()):[];op=Date.now();if(r.length){rijen=r;geef()}}catch{op=Date.now()}bezig=false};
+  setInterval(haal,3000);setTimeout(haal,600);addEventListener('visibilitychange',haal)}
 /* op het beginscherm zetten */
 {const los=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,and=/Android/.test(navigator.userAgent),ios=!and&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1));let vraag=null;
   const toon=()=>{$('#apNu').hidden=!vraag;$('#apIos').hidden=!!vraag||!ios;$('#apAnd').hidden=!!vraag||!and;$('#apMac').hidden=!!vraag||ios||and};
