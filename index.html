@@ -579,6 +579,30 @@ body:is([data-th=strand],[data-th=woestijn]) .rand.a{stroke:light-dark(#8c8a52,#
 @media(prefers-reduced-motion:reduce){.rw s,.kring,.zwerm,.ster{display:none}*,*::before{animation:none!important}.neer{display:none}#pauze{display:none}*{transition:none!important}}
 .somt{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1;font-style:normal;text-align:center;border-radius:50%;background:light-dark(rgba(255,255,255,.72),rgba(17,31,26,.7));color:light-dark(#1b2b23,#eef3ee)}
 .wo{transition:opacity .55s linear}.we{z-index:1}.vijver .bord,.vijver .somt{z-index:2}
+.snel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.snel[hidden],.kpis[hidden],.kpis button[hidden]{display:none}.snel .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;margin:0}.snel svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.snel .af{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(15,30,22,.18)}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:861px){.snel{width:min(460px,100%);justify-self:center}}
+#tijd .keus{margin:12px 0 4px}#vooruit .maanden{height:170px}#tjG i{overflow:hidden;display:flex;align-items:flex-end;background:light-dark(#dcb552,#d8b35a)}#tjG em{display:block;width:100%;background:light-dark(#4f7d5b,#8dbb93)}#tjG button:not([aria-pressed=true]) i{opacity:.62}
+.vsl{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-weight:600}.vsl b{font-size:18px;font-weight:800;white-space:nowrap}
+#tjS{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y}
+#tjS::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,light-dark(#4f7d5b,#8dbb93) var(--v,50%),var(--soft) var(--v,50%))}#tjS::-moz-range-track{height:10px;border-radius:9px;background:var(--soft)}#tjS::-moz-range-progress{height:10px;border-radius:9px;background:light-dark(#4f7d5b,#8dbb93)}
+#tjS::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid light-dark(#4f7d5b,#8dbb93);box-shadow:0 2px 6px rgba(15,30,22,.3)}#tjS::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid light-dark(#4f7d5b,#8dbb93)}
+#tjS:focus-visible{outline:3px solid var(--foc);outline-offset:2px;border-radius:12px}
+.vleg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px;color:var(--mute)}.vleg i{display:inline-block;width:12px;height:12px;border-radius:80% 0;margin-right:7px;background:light-dark(#4f7d5b,#8dbb93)}.vleg span+span i{background:light-dark(#dcb552,#d8b35a)}
+#gkTekst{position:relative;z-index:2}.groeik:has(#gkWater:not([hidden])) #gkTekst{padding-bottom:0}#gkWater{margin-top:-30px!important}
+.ozk{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:14px;background:var(--soft);border-radius:20px;padding:12px 16px 12px 12px}#ozD{border-radius:14px;overflow:hidden;line-height:0}#ozD svg{width:92px;height:auto;display:block}.ozk b{display:block;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.ozk span{font-size:17px;overflow-wrap:anywhere}
+#velO .vi>p{font-size:17px}
+.kopr{display:grid;gap:8px}.kopr button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:62px;padding:9px 10px 9px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer}
+.kopr small{display:block;font-size:14px;color:var(--mute)}.kopr b{display:block;font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kopr em{display:flex;align-items:center;gap:7px;font-style:normal;font-weight:700;font-size:15px;background:var(--soft);border-radius:12px;padding:10px 13px}.kopr em::before{content:"";width:11px;height:13px;border:2px solid currentColor;border-radius:3px;margin-right:4px;box-shadow:3px -3px 0 -1px var(--soft),3px -3px 0 1px currentColor}
+.kopr .ok em{background:light-dark(#2f6b4a,#8dbb93);color:light-dark(#fff,#14251d)}.kopr .ok em::before{width:12px;height:6px;border-width:0 0 2.5px 2.5px;border-radius:0;box-shadow:none;transform:rotate(-45deg) translate(1px,-2px)}
+#ozRl{align-items:flex-start;padding:4px 0}#ozRl[hidden]{display:none}#ozRl input{margin-top:1px;flex:none}#ozRl small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:2px}
+.ozl{display:flex;justify-content:center;gap:0 26px;flex-wrap:wrap}.ozl [hidden]{display:none}
+.autos ol{margin:0 0 16px;padding-left:22px}.autos li{margin:7px 0;padding-left:4px}
+#opzij .rij:first-of-type{border-top:0}
+.nogt{display:inline-block;margin-top:5px;padding:3px 8px;border-radius:9px;background:light-dark(#faeccb,#3d381f);color:light-dark(#5b4207,#f1d992);font-weight:700;font-size:14px;white-space:nowrap}html.letters .nogt{white-space:normal}
+.tkn:has([data-over]){display:grid;grid-template-columns:1.35fr 1fr;gap:8px}.tkn:has([data-over]) .btn{width:100%;min-width:0;margin:0}.tkn [data-over]{grid-column:1/-1}
+.ozk b.lang{font-size:23px}html.letters .tkn:has([data-over]){grid-template-columns:1fr}
 /* app op je beginscherm */
 .live{display:none!important}
 .stapl{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:s}.stapl li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}.stapl li::before{content:counter(s);width:36px;height:36px;border-radius:12px;background:#b9d3b4;color:#1b2b23;display:grid;place-items:center;font-weight:700}.stapl p{margin:0;padding-top:5px}.stapl svg{width:22px;height:22px;vertical-align:-5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -621,14 +645,16 @@ body:is([data-th=strand],[data-th=woestijn]) .rand.a{stroke:light-dark(#8c8a52,#
   <section class="kaart stap vol" id="browserTip" hidden><h2>Je zit nu in de browser</h2><p>Wat je hier invult, zie je niet in de app op je beginscherm. Neem je gegevens mee: maak hier een kopie en zet die terug in de app.</p><button type="button" class="btn acc" data-kopie="maak">Kopie maken</button><button type="button" class="link" id="btX">Nu niet</button></section>
   <section class="kaart vol" id="gdOver" hidden><h2>Al eerder iets ingevuld?</h2><p>Deed je dat in de browser? Maak daar een reservekopie en zet die hier terug.</p><button type="button" class="btn zacht" data-kopie="terug">Kopie terugzetten</button></section>
   <div class="vol"><div class="onder" id="takInfo" role="status"></div></div>
+  <div class="snel vol" id="snel" hidden><button type="button" class="btn acc" data-geld data-richting="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Geld erbij</button><button type="button" class="btn af" data-geld data-richting="min"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>Geld eraf</button></div>
+  <section class="kaart stap vol" id="opzij" hidden></section>
   <section class="kaart stap vol" id="stappen" hidden></section>
   <div class="vol"><div class="kiesk"><button type="button" class="btn" data-bomen id="kiesBomen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 14a6 6 0 1 1 0-11 6 6 0 0 1 0 11z"/></svg>Tuin aanpassen</button><button type="button" class="btn zacht" id="uitlegK" data-uitleg aria-label="Uitleg: wat betekent alles?">Uitleg</button></div></div>
   <div class="menutip vol" id="menuTip" hidden><p>Met het tandwieltje kies je of Aandelen in je menu staat.</p><button type="button" class="x" id="tipX" aria-label="Sluiten">×</button><button type="button" class="link" id="tipJa">Tonen of verbergen</button></div>
-  <div class="kpis vol"><button type="button" class="kaart" data-ga="bezit"><span>Wat je hebt</span><b id="kB">€ …</b></button><button type="button" class="kaart" data-ga="bezit"><span>Schulden</span><b id="kS">€ …</b></button><button type="button" class="kaart" data-ga="budget"><span>Over per maand</span><b id="kI">€ …</b></button></div>
+  <div class="kpis vol" id="kpis" hidden><button type="button" class="kaart" data-ga="bezit"><span>Wat je hebt</span><b id="kB">€ …</b></button><button type="button" class="kaart" data-ga="bezit"><span>Schulden</span><b id="kS">€ …</b></button><button type="button" class="kaart" data-ga="budget" hidden><span>Over per maand</span><b id="kI">€ …</b></button></div>
   <section class="kaart vol" id="prijs" hidden></section><section class="kaart vol" id="anders" hidden></section>
+  <section class="kaart vol" id="tijd" hidden><h2>Zo groeit je geld</h2><div class="keus" role="radiogroup" aria-label="Terugkijken of vooruitkijken"><label><input type="radio" name="tK" id="tTerug" value="terug">Tot nu toe</label><label><input type="radio" name="tK" id="tVooruit" value="vooruit">Vooruitkijken</label></div><div id="hist"></div><div id="vooruit"><label class="vsl" for="tjS"><span>Als je elke maand spaart</span><b id="tjB"></b></label><input type="range" id="tjS" min="0" max="500" step="25"><p class="uitlees" id="tjU" role="status"></p><div class="maanden" id="tjG"></div><p class="vleg"><span><i></i>Wat je nu spaart</span><span><i></i>Wat erbij komt</span></p><p class="hulp" style="margin-top:8px">Zonder rente gerekend.</p></div></section>
   <details class="meerc vol" id="meerC"><summary>Meer over je geld</summary><div class="mcg"><section class="kaart" id="kort" hidden></section>
-  <section class="kaart"><h2>Waar je geld zit</h2><div id="mix"></div></section>
-  <section class="kaart"><h2>Verloop per maand</h2><div id="hist"></div></section></div></details>
+  <section class="kaart"><h2>Waar je geld zit</h2><div id="mix"></div></section></div></details>
 </div>
 <div class="wrap" id="p-aandelen">
   <section class="kaart donker vol" id="live"></section>
@@ -702,6 +728,7 @@ body:is([data-th=strand],[data-th=woestijn]) .rand.a{stroke:light-dark(#8c8a52,#
 <div><label for="gB">Bedrag</label><input class="geld" id="gB" inputmode="decimal" placeholder="€ 0,00" enterkeyhint="done"><div class="chips" id="gC"><button type="button">10</button><button type="button">25</button><button type="button">50</button><button type="button">100</button></div></div>
 <label>Rekening of potje<select id="gR"></select></label><p id="gP" class="uitk" role="status" hidden></p><p id="gE" class="fout" role="alert" hidden></p><button class="btn" type="submit">Bewaren</button></form></div></dialog>
 
+<dialog class="vel" id="velO" aria-labelledby="ozT"><div class="vk"><h2 id="ozT" tabindex="-1" autofocus></h2><button type="button" class="rondk" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vi"><div class="ozk"><div id="ozD" aria-hidden="true"></div><div><b id="ozB"></b><span id="ozN"></span></div></div><p id="ozP"></p><div class="kopr"><button type="button" id="ozK1"><span><small>Bedrag</small><b></b></span><em role="status">Kopieer</em></button><button type="button" id="ozK2"><span><small>Omschrijving</small><b></b></span><em role="status">Kopieer</em></button></div><label class="vink" id="ozRl"><input type="checkbox" id="ozR" checked><span id="ozRt"></span></label><button type="button" class="btn acc" id="ozJa">Overgemaakt</button><button type="button" class="btn zacht" id="ozLa">Doe ik later</button><div class="ozl"><button type="button" class="link" id="ozAl">Het staat er al</button><button type="button" class="link" id="ozU">Ongedaan maken</button></div><details class="meer autos" id="ozM"><summary><span>Elke maand vanzelf sparen</span></summary><ol><li>Open je bank-app en maak een overboeking naar je spaarrekening.</li><li>Kies voor herhalen, elke maand.</li><li>Neem een dag vlak na je salaris.</li></ol></details></div></dialog>
 <dialog class="vel" id="velH" aria-labelledby="vHt"><div class="vk"><h2 id="vHt" tabindex="-1" autofocus>Aandeel gekocht of verkocht</h2><button type="button" class="rondk" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vi"><form id="hF" autocomplete="off" novalidate>
 <div class="keus" role="radiogroup" aria-label="Gekocht of verkocht"><label><input type="radio" name="hK" id="hKoop" value="koop" checked>Gekocht</label><label><input type="radio" name="hK" id="hVerkoop" value="verkoop">Verkocht</label></div>
 <label>Aandeel<select id="hA"></select></label>
@@ -1142,14 +1169,14 @@ function renderPotten(){const ps=potten(),el=$('#oever'),sig=JSON.stringify([ps.
 const nieuwPot=d=>{const vrij_=DIEREN.find(x=>!potten().some(p=>dierVan(p).k===x.k))||DIEREN[0];openVel('bezit',null,{boom:'potje',dier:d||vrij_.k,mee:of('rekening').length?'al':'los'})};
 let gekozen=null;
 /* het budget in gewone taal, onder de tuin */
-function zin(){const T=totals(),o=T.inkomen-T.lasten;if(!T.inkomen)return'Tik op een boom of dier voor meer.';return`Per maand komt er ${eur0(T.inkomen)} binnen${T.lasten?`, gaat er ${eur0(T.lasten)} uit en ${o<0?`kom je ${eur0(-o)} tekort`:`houd je ${eur0(o)} over`}`:''}. Tik op iets voor meer.`}
+function zin(){const T=totals(),o=T.inkomen-T.lasten;return T.inkomen&&o<0?`Je komt per maand ${eur0(-o)} tekort. Tik op Vaste lasten om te zien waar het heen gaat.`:'Tik op een boom, dier of bordje voor meer.'}
 /* tik in de tuin: een kaartje met uitleg en meteen de juiste knoppen */
 function toonTak(){const el=$('#takInfo'),kies=document.querySelectorAll('#scene .bord'),leeg=()=>{gekozen=null;kies.forEach(q=>q.classList.remove('aan'));el.classList.remove('gek');el.dataset.h='';el.textContent=loaded?totals().posten?zin():'Een paar korte vragen en je tuin staat er.':''};
   if(!gekozen)return leeg();
   const[k,id]=gekozen,T=k==='vijver'?totals():null,pot=k==='potje',nat=k==='baan'||k==='last',it=items[id];let naam,v,sub,balk=null,kn=[];
   const K=(t,a,acc)=>kn.push(`<button type="button" class="btn ${acc?'acc':'zacht'}" ${a}>${t}</button>`),open_=`data-open="${esc(id)}" id="takOpen"`;
   if(k==='prijs'){[naam,sub]=prijsKaart(id);v=null;K('Alle beloningen','data-prijzen',1)}
-  else if(pot){if(!it)return leeg();naam=it.naam||'Potje';v=val(it);sub=potTekst(it);balk=ver(it)==null?null:proc(it);K('Geld erbij of eraf',`data-geld="${esc(id)}"`,1);K('Aanpassen',open_)}
+  else if(pot){if(!it)return leeg();naam=it.naam||'Potje';v=val(it);sub=potTekst(it);balk=ver(it)==null?null:proc(it);{const n=nogTekst(it);if(n){sub+='. '+n;K(nogVan(it)>0?'Nu overmaken':'Nu terughalen',`data-over="${esc(id)}"`,1)}K('Geld erbij of eraf',`data-geld="${esc(id)}"`,!n)}K('Aanpassen',open_)}
   else if(k==='in'){const bs=of('baan').filter(p=>val(p)>0).sort((a,b)=>val(b)-val(a));if(!bs.length)return leeg();naam='Dit komt er binnen';v=bs.reduce((t,p)=>t+val(p),0);sub='Per maand: '+(bs.length>1?bs.slice(0,4).map(p=>`${p.naam||'Inkomen'} ${eur0(val(p))}`).join(', '):bs[0].naam||'je inkomen');if(bs.length===1)K('Aanpassen',`data-open="${esc(bs[0].id)}" id="takOpen"`,1);K(bs.length>1?'Bekijk je inkomen':'Bekijk je budget','data-ga="budget"',bs.length>1)}
   else if(k==='uit'){const ls=of('last').filter(p=>val(p)>0).sort((a,b)=>val(b)-val(a));if(!ls.length)return leeg();naam='Dit gaat eruit';v=ls.reduce((t,p)=>t+val(p),0);sub='Per maand: '+ls.slice(0,3).map(p=>`${p.naam||'Vaste last'} ${eur0(val(p))}`).join(', ')+(ls.length>3?` en nog ${ls.length-3}`:'');K('Bekijk je vaste lasten','data-ga="budget"',1)}
   else if(T){if(!T.inkomen)return leeg();const te=T.inkomen<T.lasten;naam=te?'Je komt tekort':'Dit houd je over';v=Math.abs(T.inkomen-T.lasten);sub=`Per maand: ${eur0(T.inkomen)} erin, ${eur0(T.lasten)} eruit`;balk=te?0:Math.round(peil(T)*100);K('Bekijk je budget','data-ga="budget"',1)}
@@ -1192,6 +1219,7 @@ let geenGroei=false,meldT=0,weg=0,meldingen=[];
 const isTak=p=>!!p&&(p.soort==='rekening'||(AANDELEN&&p.soort==='aandeel')||p.soort==='bezit');
 function meld(m){meldingen.push(m);clearTimeout(meldT);meldT=setTimeout(groeiMoment,80)}
 function groeiMoment(){
+  if($('#velO').open||ozWacht){clearTimeout(meldT);meldT=setTimeout(groeiMoment,300);return}
   const per={};for(const m of meldingen){const p=per[m.id]=per[m.id]||{...m,d:0};p.d+=m.d}meldingen=[];
   const ms=Object.values(per).map(m=>m.k==='rekening'&&apart()?{...m,k:'rk-'+m.id}:m).filter(m=>Math.abs(m.d)>=.01).sort((a,b)=>b.d-a.d);if(!ms.length)return;
   const m=ms[0].d>0?ms[0]:ms[ms.length-1];$('#gkBoom').classList.toggle('pk',m.k==='potje');if(m.k==='potje'){const p=items[m.id],g=$('#groeik');if(!p)return;$('#gkTekst').innerHTML=`<b>${esc(ver(p)>=1&&m.d>0?`${p.naam}: doel gehaald`:m.d>0?`${p.naam} groeit`:`${p.naam} is kleiner geworden`)}</b><span>${esc(sgn(m.d)+'. '+potTekst(p))}</span>`;$('#gkBoom').hidden=false;$('#gkBoom').innerHTML=dierPlaat(dierVan(p),ver(p)==null?.9:.75+.25*Math.min(1,ver(p)));$('#gkWater').hidden=true;g.classList.remove('groeit','nat');g.hidden=false;void g.offsetWidth;if(!stil())g.classList.add('groeit');{const ov=$('#oever'),b=document.getElementById('pot-'+m.id);if(b)ov.scrollTo({left:b.offsetLeft-(ov.clientWidth-b.offsetWidth)/2,behavior:rustig()})}if(m.d>0)setTimeout(()=>munten($('#gkBoom')),500);clearTimeout(weg);weg=setTimeout(()=>{g.hidden=true},7500);return}
@@ -1215,7 +1243,7 @@ const peil=T=>T.inkomen>0?Math.max(0,Math.min(1,(T.inkomen-T.lasten)/T.inkomen))
 /* één stille vijver: hoe meer je per maand overhoudt, hoe voller hij staat. De lucht en de bergen van #doek spiegelen erin. */
 const RH=214,MID=[200,90],glad=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
 /* afstand tot de waterkant in beeldpunten: boven nul is water (wa) of vijverbodem (be) */
-function peilveld(p,x0,W,rx){const n=W*RH,wa=new Float32Array(n),be=new Float32Array(n),fx=new Float32Array(n).fill(.2),fy=new Float32Array(n),ry=48,rs=p>0?.66+.34*Math.pow(p,.75):.58;
+function peilveld(p,x0,W,rx){const n=W*RH,wa=new Float32Array(n),be=new Float32Array(n),fx=new Float32Array(n).fill(.2),fy=new Float32Array(n),ry=48,rs=p>0?.7+.3*Math.pow(p,.75):.64;
   const af=(x,y,s)=>{const X=x/(rx*s),Y=y/(ry*s),t=Math.atan2(Y,X),m=1+.045*Math.sin(2*t+.7)+.026*Math.sin(3*t+2.1)+.018*Math.sin(5*t+.4),ex=X/m,ey=Y/m,el=Math.hypot(ex,ey);return(1-el)*el/Math.max(1e-4,Math.hypot(ex/(rx*s),ey/(ry*s)))};
   for(let j=0;j<RH;j++)for(let i=0;i<W;i++){const k=j*W+i,x=x0+i-MID[0],y=j-MID[1];be[k]=af(x,y,1);wa[k]=af(x,y-(1-rs)*8,rs)}
   return{wa,be,fx,fy}}
@@ -1237,8 +1265,7 @@ function verfWater(el,forceer){const cv=el.querySelector('.wv'),T=totals();const
   const im=c.createImageData(w,h),dt=im.data,top=MID[1]-48;
   for(let J=0,o=0;J<h;J++)for(let I=0;I<w;I++,o+=4){const x=I/D,y=J/D,b=s(F.be,x,y);if(b<-7)continue;const a=s(F.wa,x,y),X=x+x0,v=(y-top)/96;let k,al;
     /* de kant: aan de overkant een dun donker randje, dichtbij loopt de grond zacht af */
-    const voor=glad(.3,.8,v);k=mx(nat,mx(bodem,grs,.45*(1-glad(2,16,b))),glad(-1,5,b)*.75);k=mx(k,nat,.5*glad(-7,0,a)+(ruis(X/7,y/3)-.5)*.3*glad(0,4,b));if(P.sn)k=mx(k,sneeuw,.35+.4*voor);al=glad(-(1.2+2.4*voor),.6,b)*(b<0?.7:1);
-    if(b>0)al=1;
+    const voor=glad(.3,.8,v);k=mx(nat,mx(bodem,grs,.45*(1-glad(2,16,b))),glad(-1,5,b)*.75);k=mx(k,nat,.5*glad(-7,0,a)+(ruis(X/7,y/3)-.5)*.3*glad(0,4,b));if(P.sn)k=mx(k,sneeuw,.35+.4*voor);al=Math.max(glad(-(1.2+2.4*voor),.6,b)*(b<0?.7:1)*glad(-6,-1,a),b>0?glad(-15,-1,a)*(P.sn?.6:.85)*glad(0,7,b):0);
     if(a>-.8){const r=ruis(X/30+4,y/2.1)-.5,r2=ruis(X/11,y/1.3+30)-.5,m=(1+v)*.008;let z=spie(x/W+(r*1.6+r2*.6)*m,v*.98+(r*.05+r2*.02)*(.4+v));
       z=mx(z,n8?[34,66,98]:zand?[72,164,182]:P.sn?[104,156,190]:[78,150,178],['avond','droom','sterren'].includes(themaNu)?.08:.3);z=mx(z,diep,(n8?.2:.1)+.36*glad(.15,1.05,v));z=mx(z,bodem,(1-glad(0,9,a))*.42*voor);z=mx(z,diep,(1-glad(0,6,a))*.5*(1-voor));
       z=mx(z,[255,255,255],(1-glad(.2,1.5,a))*voor*(n8?.12:.3));const e=glad(-.8,.5,a);k=mx(k,z,e);al=Math.max(al,e)}
@@ -1246,14 +1273,14 @@ function verfWater(el,forceer){const cv=el.querySelector('.wv'),T=totals();const
   c.setTransform(1,0,0,1,0,0);c.putImageData(im,0,0);c.setTransform(D,0,0,D,0,0);c.lineCap='round';
   /* weinig, maar raak: riet links achter, een plukje rechts, een paar stenen vooraan */
   const tint=P.sn?[[150,132,98],[184,168,132],[206,196,170]].map(k=>n8?mx(k,[44,62,78],.6):k):zand?[mx([112,120,66],grs,.2),mx([150,146,86],grs,.2),[186,172,110]].map(k=>n8?mx(k,[34,44,52],.5):k):[mx(G[1],[18,42,28],.45),mx(G[1],[60,90,46],.3),mx(G[0],n8?[110,140,110]:[214,214,130],.3)];
-  const rand=(hk)=>{let r=0;const cx=MID[0]-x0;for(r=10;r<300;r++)if(s(F.be,cx+Math.cos(hk)*r,MID[1]+Math.sin(hk)*r)<0)break;return[cx+Math.cos(hk)*r,MID[1]+Math.sin(hk)*r]};
+  const rand=(hk,V=F.be)=>{let r=0;const cx=MID[0]-x0;for(r=10;r<300;r++)if(s(V,cx+Math.cos(hk)*r,MID[1]+Math.sin(hk)*r)<0)break;return[cx+Math.cos(hk)*r,MID[1]+Math.sin(hk)*r]};
   const riet=(x,y,n,S,br)=>{const L=[];for(let i=0;i<n;i++)L.push([x+(g()+g()-1)*br,y+(g()-.5)*5,(20+g()*34)*S,(g()-.42)*.42,g(),i%5===1]);L.sort((a,b)=>a[1]-b[1]);
     for(const sg of[1,-1])for(const[bx,by,H,h,t,sig]of L){const b=h*H,Y=by-H*(sg>0?-.55:1),m=by-(sg>0?-.3:.6)*H,k=mx(tint[0],tint[t>.6?2:1],t);c.strokeStyle=css(k,sg>0?.2:.97);c.lineWidth=(.9+t*.9)*S;c.beginPath();c.moveTo(bx,by);c.quadraticCurveTo(bx+b*.12,m,bx+b,Y);if(sg<0||s(F.wa,bx+b*.5,by+H*.3)>2)c.stroke();
       if(sig&&sg<0){c.strokeStyle=css(n8?[66,52,44]:[112,76,50]);c.lineWidth=3.2*S;c.beginPath();c.moveTo(bx+b*.86,by-H*.86);c.lineTo(bx+b*.98,by-H*1.0);c.stroke()}}};
   const steen=(x,y,r)=>{const b=P.sn?[132,140,148]:zand?[168,152,126]:[138,136,126],q=n8?.58:0,K=v=>css(mx(mx(b,v>0?[250,247,236]:[40,46,50],Math.abs(v)),[24,36,48],q));c.fillStyle='rgba(16,26,26,.22)';c.beginPath();c.ellipse(x-r*.1,y+r*.3,r*1.15,r*.34,0,0,7);c.fill();const gr=c.createLinearGradient(x+r*.4,y-r*.7,x-r*.3,y+r*.4);gr.addColorStop(0,K(.38));gr.addColorStop(.5,K(0));gr.addColorStop(1,K(-.42));c.fillStyle=gr;c.beginPath();c.moveTo(x-r,y+r*.2);c.bezierCurveTo(x-r*1.02,y-r*.42,x-r*.4,y-r*.74,x+r*.12,y-r*.66);c.bezierCurveTo(x+r*.72,y-r*.58,x+r*1.06,y-r*.1,x+r*.96,y+r*.22);c.bezierCurveTo(x+r*.5,y+r*.42,x-r*.6,y+r*.42,x-r,y+r*.2);c.fill();
     if(P.sn){c.fillStyle=css(sneeuw);c.beginPath();c.moveTo(x-r*.86,y-r*.2);c.bezierCurveTo(x-r*.6,y-r*.86,x+r*.6,y-r*.92,x+r*.88,y-r*.14);c.bezierCurveTo(x+r*.4,y-r*.42,x-r*.2,y-r*.2,x-r*.86,y-r*.2);c.fill()}};
   /* gras dat over de rand valt, zodat de kant nooit een streep is */
-  if(!zand)for(let i=0;i<(P.sn?70:rx*3.4);i++){const hk=g()*6.283,[x,y]=rand(hk),vr=Math.sin(hk),yy=y+(vr>0?1.5+g()*2.5:.5-g()*1.5),H=(vr>0?5+g()*6:2.5+g()*3.5)*(P.sn?1.1:1),b=(g()-.45)*H*.9;c.strokeStyle=css(tint[(g()*3)|0],P.sn?.7:.9);c.lineWidth=.7+g()*.6;c.beginPath();c.moveTo(x,yy);c.quadraticCurveTo(x+b*.15,yy-H*.6,x+b,yy-H);c.stroke()}
+  if(!zand)for(let i=0;i<(P.sn?70:rx*3.4);i++){const hk=g()*6.283,[x,y]=rand(hk,F.wa),vr=Math.sin(hk),yy=y+(vr>0?1.5+g()*2.5:.5-g()*1.5),H=(vr>0?5+g()*6:2.5+g()*3.5)*(P.sn?1.1:1),b=(g()-.45)*H*.9;c.strokeStyle=css(tint[(g()*3)|0],P.sn?.7:.9);c.lineWidth=.7+g()*.6;c.beginPath();c.moveTo(x,yy);c.quadraticCurveTo(x+b*.15,yy-H*.6,x+b,yy-H);c.stroke()}
   let[a,b]=rand(-2.93);riet(a+5,b+2,24,1.02,17);[a,b]=rand(.1);riet(a-2,b+2,10,.7,8);
   [a,b]=rand(.42);steen(a-10,b-1,7);steen(a+3,b+1,10.5);steen(a+14,b+3,5.5);[a,b]=rand(2.62);steen(a+2,b+1,7.5);steen(a-9,b+2,4.6);
   if(!P.sn&&!zand&&p>.12)for(const[X0,y,r]of[[262,112,8.5],[279,106,6],[252,103,5],[291,115,4.6]]){const X=X0-x0;if(s(F.wa,X,y)<6)continue;c.fillStyle='rgba(8,26,30,.24)';c.beginPath();c.ellipse(X-.6,y+1.3,r,r*.36,0,0,7);c.fill();const gr=c.createLinearGradient(X-r,y,X+r,y-2);gr.addColorStop(0,css(n8?[30,58,48]:[62,104,66]));gr.addColorStop(1,css(n8?[56,88,70]:[126,160,92]));c.fillStyle=gr;c.beginPath();c.moveTo(X,y);c.ellipse(X,y,r,r*.36,0,.35,6.1);c.closePath();c.fill()}
@@ -1359,8 +1386,8 @@ function munten(el){if(stil()||!el)return;const q=el.getBoundingClientRect();
 const stuks=n=>ed(+n||0)+(+n===1?' stuk':' stuks');
 const letter=s=>(String(s||'?').trim()[0]||'?').toUpperCase();
 /* zelfde kleur als de tak in de tuin */
-const kleur=p=>{if(!isTak(p))return{baan:'#b9d3b4',last:'#e6c3ab',schuld:'#cdc7dd'}[p.soort];const k=sleutel(p),j=boomLijst(k).findIndex(q=>q.id===p.id);return loof(k)[j<0?5:j%6][2]};
-const rij=(p,sub,v,v2='')=>`<button type="button" class="rij" id="r-${esc(p.id)}" data-open="${esc(p.id)}" aria-haspopup="dialog"><i aria-hidden="true"${p.boom==='potje'?` class="dr">${dierPlaat(dierVan(p))}`:` style="background:${kleur(p)}">${esc(letter(p.naam||tick(p)))}`}</i><span><b>${esc(p.naam||tick(p)||CAT[p.soort].t)}</b>${sub===esc(p.naam)?'':`<small>${sub}</small>`}</span><span class="r"><b>${esc(v)}</b>${v2}</span></button>`;
+const kleur=p=>{if(p.soort==='last')return katKleur(p);if(!isTak(p))return{baan:'#b9d3b4',last:'#e6c3ab',schuld:'#cdc7dd'}[p.soort];const k=sleutel(p),j=boomLijst(k).findIndex(q=>q.id===p.id);return loof(k)[j<0?5:j%6][2]};
+const rij=(p,sub,v,v2='')=>`<button type="button" class="rij" id="r-${esc(p.id)}" data-open="${esc(p.id)}" aria-haspopup="dialog"><i aria-hidden="true"${p.boom==='potje'?` class="dr">${dierPlaat(dierVan(p))}`:` style="background:${kleur(p)}">${plaatje(p)}`}</i><span><b>${esc(p.naam||tick(p)||CAT[p.soort].t)}</b>${sub===esc(p.naam)?'':`<small>${sub}</small>`}</span><span class="r"><b>${esc(v)}</b>${v2}</span></button>`;
 let netNu=null,telT=0;
 function toonNet(x){const n=$('#net'),pt=EUR.formatToParts(x),z=t=>esc(pt.filter(t).map(q=>q.value).join(''));
   n.innerHTML=(x<0?'−':'')+'<span class="cur">€</span>'+(geheim?'•••':z(q=>q.type==='integer'||q.type==='group')+'<span class="dec">,'+z(q=>q.type==='fraction')+'</span>')}
@@ -1400,11 +1427,10 @@ function renderDuo(T){
     :'<p class="none">Zodra je iets hebt ingevuld, houdt de app je stand per maand bij.</p>';
   const ls=of('last'),over=T.inkomen-T.lasten,m=$('#incM');m.textContent=eur(over);m.classList.toggle('dn',over<0);
   $('#incJ').textContent=over<0?'Tekort per maand':'Over per maand';
-  const cats={};ls.forEach(p=>{const c=net(p.cat)||'Overig';cats[c]=(cats[c]||0)+pm(p)});
-  const rs=Object.entries(cats).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(([c,v],j)=>[c,v,['#c98261','#d3ae5c','#c08a97','#8e87ad','#6f9fa0','#a9b878'][j%6]]);if(over>0)rs.push(['Over',over,'#7fae86']);
+  const rs=katten();if(over>0)rs.push(['Over',over,'#7fae86']);
   const tot=Math.max(1,T.inkomen,T.lasten);
   $('#jobs').innerHTML=!T.inkomen&&!T.lasten?'<p class="mute" style="margin-top:8px">Vul je inkomen en vaste lasten in. Dan zie je hier wat je overhoudt.</p>'
-    :`<p class="mute" style="margin-top:4px">${esc(eur0(T.inkomen))} inkomen min ${esc(eur0(T.lasten))} vaste lasten</p><div class="balk" aria-hidden="true">${rs.map(([,v,c])=>`<i style="flex:${v/tot} 1 0;background:${c}"></i>`).join('')}</div><div class="leg">${rs.map(([l,v,c])=>`<div><i style="background:${c}"></i><span>${esc(l)}</span><b>${esc(eur0(v))}</b></div>`).join('')}</div>`;
+    :`<p class="mute" style="margin-top:4px">${esc(eur0(T.inkomen))} inkomen min ${esc(eur0(T.lasten))} vaste lasten${over>=30?`<br>Dat is ongeveer ${esc(eur0(over*12/365))} per dag.`:''}</p><div class="balk" aria-hidden="true">${rs.map(([,v,c])=>`<i style="flex:${v/tot} 1 0;background:${c}"></i>`).join('')}</div><div class="leg">${rs.map(([l,v,c])=>`<div><i style="background:${c}"></i><span>${esc(l)}</span><b>${esc(eur0(v))}</b></div>`).join('')}</div>`;
 }
 function renderLists(){
   const PER={maand:'per maand',kwartaal:'per kwartaal',jaar:'per jaar'};
@@ -1412,7 +1438,7 @@ function renderLists(){
   zet('baan',p=>rij(p,esc(net(p.type)||'Inkomen'),eur(maand(p)),`<small>${+p.netto?'per maand':esc(ed(+p.uren||0))+' uur'}</small>`),'Nog geen inkomen. Voeg bijvoorbeeld je bijbaan toe.');
   zet('last',p=>rij(p,esc(net(p.cat)||'Overig'),eur(+p.bedrag||0),`<small>${PER[p.per]||PER.maand}</small>`),'Nog geen vaste lasten. Denk aan huur, telefoon of een abonnement.');
   zet('rekening',p=>rij(p,{spaar:'Spaarrekening',vrij:'Geld om te beleggen'}[p.type]||'Betaalrekening',eur(val(p))),'Nog geen rekeningen.');
-  {const ps=potten();$('#lijst-potje').innerHTML=ps.length?ps.map(p=>rij(p,esc(potTekst(p))+(ver(p)==null?'':`<i class="vul"><em style="width:${proc(p)}%"></em></i>`),eur(val(p)))).join(''):'<p class="none">Spaar je ergens voor? Maak een potje. Elk potje wordt een dier in je tuin.</p>';$('#som-potje').textContent=ps.length?eur0(ps.reduce((t,p)=>t+val(p),0)):''}
+  {const ps=potten();$('#lijst-potje').innerHTML=ps.length?ps.map(p=>rij(p,esc(potTekst(p))+(ver(p)==null?'':`<i class="vul"><em style="width:${proc(p)}%"></em></i>`)+(nogVan(p)?`<span class="nogt">${esc(nogTekst(p))}</span>`:''),eur(val(p)))).join(''):'<p class="none">Spaar je ergens voor? Maak een potje. Elk potje wordt een dier in je tuin.</p>';$('#som-potje').textContent=ps.length?eur0(ps.reduce((t,p)=>t+val(p),0)):''}
   zet('schuld',p=>rij(p,'Nog terug te betalen',eur(val(p))),'Geen schulden ingevuld.');
   $('#aKnop [data-waarde]').hidden=!zelfBij().length;zet('aandeel',p=>{const r=res(p);return rij(p,aandSub(p),eur(valA(p)),r==null?'':`<small class="${r>=0?'up':'dn'}">${esc(sgn(r))}</small>`)},'Heb je aandelen of een ETF? Vul in hoeveel stuks je hebt. De app rekent uit wat ze waard zijn.');
   $('#aKnop').hidden=!of('aandeel').length;$('#geldKnop').hidden=!of('rekening').length;
@@ -1422,7 +1448,51 @@ function renderLists(){
 }
 function geldUI(){const p=items[$('#gR').value],b=pn($('#gB').value),e=$('#gP');e.hidden=!(p&&b>0);if(!e.hidden)e.textContent=`${p.naam||'Rekening'} wordt ${eur(val(p)+($('#gMin').checked?-b:b))}.`+(p.mee==='al'?' Je totaal blijft gelijk, want dit geld staat al op een rekening.':'')}
 
-function render(){const fid=document.activeElement?.id,T=totals();document.body.classList.toggle('laden',!loaded);if(loaded)zetThema(bc().thema||'auto');renderHero(T);renderDuo(T);if(loaded)renderKort(T);renderLists();renderBomen();renderLive(T);renderHandel();if(fid&&document.activeElement?.id!==fid)document.getElementById(fid)?.focus({preventScroll:true});if(loaded){keepStand(T);renderPrijs(T)}}
+/* plaatjes bij je posten: je ziet in één oogopslag wat het is */
+const PIC={huis:'M4 11l8-7 8 7v9H4zM10 20v-6h4v6',stroom:'M13 3L5 14h6l-1 7 8-11h-6z',water:'M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z',hart:'M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z',schild:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z',tel:'M8 3h8v18H8zM11 18h2',wifi:'M4 10a12 12 0 0 1 16 0M7 13.500a7 7 0 0 1 10 0M10 17a3 3 0 0 1 4 0M12 20h.01',auto:'M4 17v-5l2-5h12l2 5v5zM4 12h16M7 17v2M17 17v2',boek:'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z',tv:'M4 5h16v12H4zM10 8.500v5l4-2.500zM8 20h8',halter:'M7 7v10M17 7v10M4 9v6M20 9v6M7 12h10',bon:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',in:'M12 4v12M6 11l6 6 6-6M5 20h14',spaar:'M5 12a6 5 0 0 1 6-5h3l3-2v4l2 3h1v3h-2l-2 2v2h-3v-2h-3v2H7v-3a5 5 0 0 1-2-4zM15 11h.01',kaart:'M3 6h18v12H3zM3 10h18M6 15h4'};
+const PICW=[['halter',/sport|fitness|gym/],['hart',/zorg|tandarts/],['wifi',/internet|wifi/],['tel',/telefoon|mobiel|\bsim/],['schild',/verzeker|polis|uitvaart/],['stroom',/energie|stroom|\bgas\b/],['water',/water/],['huis',/huur|hypotheek|\bvve\b|servicekosten|gemeente/],['auto',/auto|benzine|trein|\bov\b|parkeer|scooter|fiets/],['boek',/studie|school|college|cursus|\bles/],['tv',/netflix|spotify|disney|videoland|abonnement|\btv\b|krant/]],PICC={Wonen:'huis',Verzekeringen:'schild',Abonnementen:'tv','Telefoon en internet':'tel',Vervoer:'auto',Studie:'boek'};
+function plaatje(p){let k='';if(p.soort==='baan')k='in';else if(p.soort==='schuld')k='bon';else if(p.soort==='rekening')k=p.type==='spaar'?'spaar':'kaart';else if(p.soort==='last')k=(PICW.find(q=>q[1].test(String(p.naam||'').toLowerCase()))||[])[0]||PICC[p.cat]||'bon';
+  return k?`<svg viewBox="0 0 24 24"><path d="${PIC[k]}"/></svg>`:esc(letter(p.naam||tick(p)))}
+/* elke soort vaste last heeft één kleur, dezelfde in de balk als in de lijst */
+function katten(){const c={};of('last').forEach(p=>{const k=net(p.cat)||'Overig';c[k]=(c[k]||0)+pm(p)});return Object.entries(c).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(([k,v],j)=>[k,v,['#c98261','#d3ae5c','#c08a97','#8e87ad','#6f9fa0','#a9b878'][j%6]])}
+const katKleur=p=>{const k=katten().find(x=>x[0]===(net(p.cat)||'Overig'));return`color-mix(in srgb,${k?k[2]:'#c98261'} 62%,#fff)`};
+/* je geld door de tijd: terugkijken en vooruitkijken */
+let tijdJ=1,tijdZelf='',tijdB=null;try{tijdB=+localStorage.getItem('vooruit')||null}catch{}
+function renderTijd(T){const el=$('#tijd');el.hidden=!T.posten;$('#snel').hidden=!of('rekening').length&&!potten().length;$('#kpis').hidden=!(T.schuld>0);if(!T.posten)return;
+  const soort=tijdZelf||(standen().filter(s=>s.maand!==KEY).length?'terug':'vooruit');$('#tTerug').checked=soort==='terug';$('#tVooruit').checked=soort==='vooruit';$('#hist').hidden=soort!=='terug';$('#vooruit').hidden=soort!=='vooruit';
+  const over=T.inkomen-T.lasten,st=over>6000?100:25,mx=over>=50?Math.floor(over/st)*st:500,s=$('#tjS');s.step=st;s.max=mx;s.value=Math.min(mx,tijdB??Math.max(st,Math.round((over>=50?over/2:50)/st)*st));vooruitUit(T)}
+function vooruitUit(T=totals()){const b=+$('#tjS').value,nu=T.spaar||0,J=[0,1,3,5,10],w=j=>nu+b*12*j,max=Math.max(1,w(10)),jr=j=>j?j+' jaar':'Nu',g=eur0(b);
+  $('#tjB').textContent=g;$('#tjS').setAttribute('aria-valuetext',g+' per maand');$('#tjS').style.setProperty('--v',(b-$('#tjS').min)/Math.max(1,$('#tjS').max-$('#tjS').min)*100+'%');
+  $('#tjU').innerHTML=tijdJ?`${esc(eur0(w(tijdJ)))} <span>spaargeld over ${tijdJ} jaar</span>`:`${esc(eur0(nu))} <span>spaargeld nu</span>`;
+  if(!$('#tjG').children.length)$('#tjG').innerHTML=J.map(j=>`<button type="button" data-jaar="${j}"><i><em></em></i>${jr(j)}</button>`).join('');
+  J.forEach((j,n)=>{const k=$('#tjG').children[n];k.setAttribute('aria-pressed',j===tijdJ);k.setAttribute('aria-label',`${jr(j)}: ${eur0(w(j))}`);k.firstChild.style.height=w(j)/max*100+'%';k.firstChild.firstChild.style.height=(w(j)?nu/w(j)*100:0)+'%'})}
+$('#tjS').addEventListener('input',()=>{tijdB=+$('#tjS').value;vooruitUit()});$('#tjS').addEventListener('change',()=>{try{localStorage.setItem('vooruit',tijdB)}catch{}});
+$('#tijd').addEventListener('change',e=>{if(e.target.name==='tK'){tijdZelf=e.target.value;renderTijd(totals())}});
+$('#tjG').addEventListener('click',e=>{const b=e.target.closest('[data-jaar]');if(b){tijdJ=+b.dataset.jaar;vooruitUit()}});
+let ozWacht=false;
+/* zet het echt opzij: de app kan niet bij je bank, dus hij helpt je het zelf over te maken en onthoudt wat nog moet */
+let ozId=null,ozTerug=null;
+const kort=x=>eur(x).replace(/,00$/,''),nogVan=p=>p&&p.boom==='potje'?rnd(+p.nog||0,2):0,nogTekst=p=>{const n=nogVan(p);return!n?'':`${n>0?'Nog over te maken':'Nog terug te halen'}: ${kort(Math.abs(n))}`};
+const ozRek=t=>of('rekening').filter(p=>t==='spaar'?p.type==='spaar':p.type!=='spaar'&&p.type!=='vrij').sort((a,b)=>val(b)-val(a))[0];
+/* welke rekeningen in de app veranderen als je het echt hebt overgemaakt */
+function ozStap(p){const n=nogVan(p),b=ozRek('betaal'),s=p.mee==='al'?ozRek('spaar'):null;return!b||p.mee==='al'&&!s?[]:[[b,-n],...(s?[[s,n]]:[])]}
+function openOpzij(id,terug){const p=items[id],n=nogVan(p);if(!n)return;$('#toast').hidden=true;undoFn=null;ozId=id;ozTerug=terug||null;const uit=n<0,b=Math.abs(n),R=ozStap(p);
+  $('#ozT').textContent=uit?'Haal het ook echt terug':'Zet het ook echt opzij';$('#ozD').innerHTML=dierPlaat(dierVan(p));$('#ozB').textContent=eur(b);$('#ozB').classList.toggle('lang',eur(b).length>8);$('#ozN').textContent=(uit?'uit ':'voor ')+(p.naam||'je potje');
+  $('#ozP').textContent=uit?'Maak dit in je bank-app over van je spaarrekening naar je betaalrekening.':'Maak dit in je bank-app over naar je eigen spaarrekening.';
+  $('#ozK1').dataset.kop=EUR.format(b).replace(/[^\d,]/g,'');$('#ozK2').dataset.kop=p.naam||'Sparen';for(const k of['#ozK1','#ozK2']){$(k+' b').textContent=k==='#ozK1'&&geheim?'•••':$(k).dataset.kop;$(k+' em').textContent='Kopieer';$(k).classList.remove('ok')}
+  $('#ozRl').hidden=!R.length;$('#ozR').checked=R.every(([q,d])=>val(q)+d>=0);$('#ozRt').innerHTML='Pas mijn rekeningen in de app ook aan'+`<small>${R.map(([q,d])=>esc(`${q.naam||'Rekening'} ${geheim?'•••':(d<0?'−':'+')+kort(Math.abs(d))}`)).join('<br>')}</small>`;
+  $('#ozU').hidden=!ozTerug;$('#ozM').hidden=uit;$('#ozM').open=false;open($('#velO'))}
+async function kopieer(t){try{await navigator.clipboard.writeText(t);return true}catch{const i=document.createElement('textarea');i.value=t;i.style.cssText='position:fixed;opacity:0';$('#velO').append(i);i.select();let ok=false;try{ok=document.execCommand('copy')}catch{}i.remove();return ok}}
+function ozKlaar(rek){const p=items[ozId],n=nogVan(p);$('#velO').close();if(!n)return;const id=ozId,R=rek?ozStap(p).map(([q,d])=>[q.id,d]):[],zet=k=>{R.forEach(([i,d])=>{const q=items[i];if(q)patch(i,{saldo:rnd(val(q)+d*k,2)})});const q=items[id];if(q)patch(id,{nog:k>0?rnd(nogVan(q)-n,2):rnd(nogVan(q)+n,2)})};
+  geenGroei=!R.length||p.mee!=='al';zet(1);geenGroei=false;toast(n>0?`Gelukt, ${p.naam||'je potje'} staat echt opzij`:'Gelukt, het staat weer op je rekening',()=>{geenGroei=true;zet(-1);geenGroei=false})}
+$('#velO').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.kop){const ok=await kopieer(b.dataset.kop);b.classList.toggle('ok',ok);b.querySelector('em').textContent=ok?'Gekopieerd':'Lukt niet';return}
+  if(b.id==='ozJa')ozKlaar(!$('#ozRl').hidden&&$('#ozR').checked);else if(b.id==='ozAl')ozKlaar(false);else if(b.id==='ozLa')$('#velO').close();
+  else if(b.id==='ozU'){const f=ozTerug;ozTerug=null;$('#velO').close();f?.()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-over]');if(b)openOpzij(b.dataset.over)});
+/* herinnering op Overzicht: alleen als er nog iets moet */
+function renderOpzij(){const el=$('#opzij'),L=potten().filter(p=>nogVan(p)),h=L.length?`<h2>Nog te doen in je bank-app</h2>`+L.map(p=>`<button type="button" class="rij" id="oz-${esc(p.id)}" data-over="${esc(p.id)}" aria-haspopup="dialog"><i class="dr" aria-hidden="true">${dierPlaat(dierVan(p))}</i><span><b>${esc(p.naam||'Potje')}</b><small>${nogVan(p)>0?'Overmaken naar je spaarrekening':'Terughalen naar je betaalrekening'}</small></span><span class="r"><b>${esc(eur(Math.abs(nogVan(p))))}</b></span></button>`).join(''):'';el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}
+function render(){const fid=document.activeElement?.id,T=totals();document.body.classList.toggle('laden',!loaded);if(loaded)zetThema(bc().thema||'auto');renderHero(T);renderDuo(T);if(loaded)renderKort(T);renderLists();renderBomen();renderTijd(T);renderOpzij();renderLive(T);renderHandel();if(fid&&document.activeElement?.id!==fid)document.getElementById(fid)?.focus({preventScroll:true});if(loaded){keepStand(T);renderPrijs(T)}}
 
 /* ---------- beloningen: sparen maakt je tuin mooier ----------
    Alleen gespaard geld telt, nooit koerswinst. Wat je verdient blijft staan, ook als je later geld opneemt. */
@@ -1496,7 +1566,7 @@ function renderSlinger(){const n=Math.min(12,lampjes()),el=$('#prijzen'),aan=inT
   el.innerHTML=(aan&&(n||lampVan!=null)?`<svg class="touw" width="${W}" height="80" viewBox="0 0 ${W} 80">${pal.map(x=>`<path d="M${f1(x)} 80V16" stroke="#5f4a37" stroke-width="3" stroke-linecap="round"/><path d="M${f1(x+.9)} 80V16" stroke="#92775a" stroke-width=".9"/>`).join('')}<path d="M${touw}" fill="none" stroke="#3a322a" stroke-width="1.100"/></svg>`+Array.from({length:12},(_,i)=>{const x=X(i)+(i===0?sp*.28:i===11?-sp*.28:0);return`<i class="lamp${i<n?' aan':''}" style="left:${f1(x)}px;bottom:${f1(hoog(x)-11)}px;--i:${i}"></i>`}).join(''):'')
     +L.map(x=>`<span class="prijs p-${x.k}" data-prijs="${x.k}" ${x.k==='molen'||x.k==='vuur'?`style="left:${Math.round(mid)}px"`:''}>${prijsSvg(x)}</span>`).join('')}
 /* een maand erbij: het nieuwe lampje gaat aan */
-function lampMoment(){const n=lampjes(),v=lampVan;lampVan=null;if(v==null||n<=v)return;const t=$('#gkTekst');if(!$('#groeik').hidden)t.insertAdjacentHTML('beforeend',`<span class="gkl">${n<=12?`Er brandt een lampje bij: ${n} van 12.`:`Al ${n} maanden gespaard.`}</span>`);
+function lampMoment(){if($('#velO').open||meldingen.length){setTimeout(lampMoment,400);return}const n=lampjes(),v=lampVan;lampVan=null;if(v==null||n<=v)return;const t=$('#gkTekst');if(!$('#groeik').hidden)t.insertAdjacentHTML('beforeend',`<span class="gkl">${n<=12?`Er brandt een lampje bij: ${n} van 12.`:`Al ${n} maanden gespaard.`}</span>`);
   const e=document.querySelectorAll('#prijzen .lamp')[Math.min(12,n)-1];if(!e||stil())return;setTimeout(()=>{e.classList.add('op');const q=e.getBoundingClientRect();if(q.top>0&&q.bottom<innerHeight&&q.width)goud(q.left+5,q.top+6,16,6);setTimeout(()=>e.classList.remove('op'),1800)},900)}
 
 const balk=(v,l)=>`<span class="pbalk" role="progressbar" aria-label="${esc(l)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(1,v)*100)}"><i style="width:${f1(Math.min(1,v)*100)}%"></i></span>`;
@@ -1768,7 +1838,7 @@ function openVel(k,id,wijs){
   if(id&&k==='aandeel'){const l=lv(p),r=res(p),a=spark[tick(p)];h=`<dl class="cijf"><div><dt>Waarde nu</dt><dd>${esc(eur(valA(p)))}</dd></div><div><dt>Resultaat</dt><dd class="${r>=0?'up':'dn'}">${r==null?'<span class="mute">Nog onbekend</span>':esc(sgn(r))}</dd></div>${l?`<div><dt>1 aandeel nu</dt><dd>${esc(eur(koersNu(l)))}</dd></div><div><dt>Vandaag</dt><dd class="${(l.pct||0)>=0?'up':'dn'}">${l.pct!=null?esc(pct(l.pct)):'onbekend'}</dd></div>${a?.length>1?line(a,(l.pct||0)>=0):''}`:''}</dl><div class="twee"><button type="button" class="btn acc" data-handel="koop" data-id="${esc(id)}">Gekocht</button><button type="button" class="btn zacht" data-handel="verkoop" data-id="${esc(id)}">Verkocht</button></div>`}
   if(id&&(k==='rekening'||p.boom==='potje'||p.boom==='kind'))h=`<button type="button" class="btn acc" data-geld="${esc(id)}">Geld erbij of eraf</button>`;
   const uur=k==='baan'&&!(+p.netto)&&(+p.uurloon||+p.uren);
-  const velden={bezit:()=>p.boom==='potje'?f('naam')+f('dier')+f('bedrag')+(p.mee==='al'||of('rekening').length?f('mee'):'')+f('doel')+f('plan'):f('naam')+f('bedrag')+(p.boom==='potje'||p.boom==='kind'?f('doel'):'')+(boomT(p.boom).hulp?`<p class="hulp">${boomT(p.boom).hulp}</p>`:''),rekening:()=>f('type')+f('saldo')+f('naam'),schuld:()=>f('naam')+f('bedrag'),last:()=>f('naam')+f('bedrag')+f('per')+meer(f('cat')),
+  const velden={bezit:()=>p.boom==='potje'?f('naam')+f('dier')+f('bedrag')+(p.mee==='al'||of('rekening').length?f('mee'):'')+f('doel')+f('plan')+`<details class="meer autos" id="vAuto"><summary><span>Elke maand vanzelf sparen</span></summary><ol><li>Open je bank-app en maak een overboeking naar je spaarrekening.</li><li>Kies voor herhalen, elke maand.</li><li>Neem een dag vlak na je salaris.</li></ol></details>`:f('naam')+f('bedrag')+(p.boom==='potje'||p.boom==='kind'?f('doel'):'')+(boomT(p.boom).hulp?`<p class="hulp">${boomT(p.boom).hulp}</p>`:''),rekening:()=>f('type')+f('saldo')+f('naam'),schuld:()=>f('naam')+f('bedrag'),last:()=>f('naam')+f('bedrag')+f('per')+meer(f('cat')),
     baan:()=>f('naam')+`<fieldset class="veld"><legend>Wat krijg je?</legend><div class="keus"><label><input type="radio" name="wijze" id="v-w1" value="vast"${uur?'':' checked'}>Vast bedrag</label><label><input type="radio" name="wijze" id="v-w2" value="uur"${uur?' checked':''}>Per uur</label></div></fieldset><div data-w="vast">${f('netto')}</div><div class="twee" data-w="uur">${f('uurloon')+f('uren')}</div>`+meer(f('type')),
     aandeel:()=>{const k=eurK(p);return f('naam')+f('aantal')+`<div id="vPr"><label for="v-prijs" style="margin-bottom:6px">Wat is 1 aandeel nu waard?</label><span class="eur"><input id="v-prijs" name="prijs" inputmode="decimal" class="geld" placeholder="0,00" value="${esc(ed(k==null?null:rnd(k,k<10?4:2)))}"></span><p class="hulp">Weet je alleen het totaal? Vul dan 1 stuk in met dat bedrag.</p></div><p class="reken" id="vRk" role="status" hidden></p>`+f('inleg')+(cfg()?.sheetId?`<details class="meer code"><summary><span>Beurscode</span><b id="vK"></b></summary>${f('ticker')}<p class="hulp">Zoek op google.com/finance. Je ziet dan bijvoorbeeld ASML : AMS. Vul dat hier in als AMS:ASML.</p></details>`:`<input type="hidden" id="v-ticker" name="ticker" value="${esc(p.ticker||'')}">`)}}[k]();
   $('#vT').textContent=id?(p.naam||EEN[k]):(k==='bezit'?(boomT(p.boom).eigen?boomT(p.boom).t:boomT(p.boom).een):EEN[k])+' toevoegen';
@@ -1815,12 +1885,12 @@ $('#gF').addEventListener('input',e=>{if(e.target.id==='gR')e.target.dataset.zel
 $('#gC').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#gB').value=b.textContent;$('#gE').hidden=true;geldUI()}});
 $('#gF').addEventListener('submit',e=>{e.preventDefault();
   const p=items[$('#gR').value],b=pn($('#gB').value),er=$('#gE');er.hidden=!!p&&b>0;er.textContent=!p?'Kies een rekening.':'Vul een bedrag in, bijvoorbeeld 50.';if(!er.hidden){$('#gB').focus();return}
-  const d=$('#gMin').checked?-b:b,zet=x=>{const q=items[p.id];if(q)patch(p.id,{[q.soort==='bezit'?'bedrag':'saldo']:rnd(val(q)+x,2)})};
-  $('#gB').value='';$('#gPlus').checked=true;$('#velG').close();zet(d);toast(`${sgn(d)} op ${p.naam||'je rekening'}`,()=>zet(-d))});
+  const d=$('#gMin').checked?-b:b,zet=x=>{const q=items[p.id];if(q)patch(p.id,{[q.soort==='bezit'?'bedrag':'saldo']:rnd(val(q)+x,2),...(q.boom==='potje'?{nog:rnd(nogVan(q)+x,2)}:{})})};
+  $('#gB').value='';$('#gPlus').checked=true;$('#velG').close();if(p.boom==='potje'){ozWacht=true;zet(d);if(nogVan(items[p.id]))openOpzij(p.id,()=>{zet(-d);toast('Ongedaan gemaakt')});else toast(`${sgn(d)} op ${p.naam||'je potje'}`,()=>zet(-d));ozWacht=false}else{zet(d);toast(`${sgn(d)} op ${p.naam||'je rekening'}`,()=>zet(-d))}});
 function openHandel(soort,id){$(soort==='verkoop'?'#hVerkoop':'#hKoop').checked=true;$('#hE').hidden=true;handelUI();if(id){$('#hA').value=id;$('#hA').dataset.zelf=1;handelUI()}open($('#velH'))}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.gids!=null)openGids();else if(d.bomen!=null)openBomen(d.bomen);else if(d.potdier)nieuwPot(d.potdier);else if(d.nieuw==='potje')nieuwPot();else if(d.uitleg!=null)openUitleg(false);else if(d.boom)inVullen(d.boom);else if(d.waarde!=null)openWaarde();else if(d.kopie)openKopie(d.kopie);else if(d.aandelen!=null){of('aandeel').length?openHandel('koop'):openVel('aandeel')}else if(d.open)openVel(items[d.open]?.soort,d.open);else if(d.nieuw)d.nieuw==='spaar'?openVel('rekening',null,{type:'spaar',naam:'Spaarrekening'}):openVel(d.nieuw);
-  else if(d.geld!=null)openGeld(d.geld);else if(d.handel)openHandel(d.handel,d.id);else if(d.ga)tab(d.ga);
+  else if(d.geld!=null){$(d.richting==='min'?'#gMin':'#gPlus').checked=true;openGeld(d.geld)}else if(d.handel)openHandel(d.handel,d.id);else if(d.ga)tab(d.ga);
   else if(d.maand){maandK=d.maand;renderDuo(totals());document.getElementById(b.id)?.focus({preventScroll:true})}
   else if(b.id==='plus')open($('#velPlus'));
   else if(b.id==='stapWeg'){try{localStorage.setItem('stappen','weg')}catch{}$('#stappen').hidden=true}});
@@ -1939,7 +2009,7 @@ function kopie(){return JSON.stringify({app:'geldtuin',v:1,posten:Object.values(
 /* alleen bekende, eenvoudige waarden toelaten: de tekst kan van iemand anders komen */
 function kuis(p){if(p?.id==='config-mijlpalen'){const D=/^\d{4}-\d\d-\d\d$/,g=n=>typeof n==='number'&&isFinite(n)&&n>0;return{id:p.id,soort:'config',behaald:Object.fromEntries(PRIJZEN.filter(x=>D.test(p.behaald?.[x.k])).map(x=>[x.k,p.behaald[x.k]])),...(g(p.doel)?{doel:p.doel}:{}),...(g(p.loon)&&D.test(p.loonDag)?{loon:p.loon,loonDag:p.loonDag}:{}),...(p.toon===false?{toon:false}:{})}}
   if(p?.id==='config-bomen'){const ok=k=>typeof k==='string'&&/^[\w-]{1,40}$/.test(k);return{id:p.id,soort:'config',bomen:(Array.isArray(p.bomen)?p.bomen:[]).filter(ok).slice(0,30),vorm:Object.fromEntries(Object.entries(p.vorm&&typeof p.vorm==='object'?p.vorm:{}).filter(([k,v])=>ok(k)&&ok(v)).slice(0,30)),...(Array.isArray(p.dieren)?{dieren:p.dieren.filter(ok).slice(0,12)}:{}),...(ok(p.thema)?{thema:p.thema}:{}),...(typeof p.aandMenu==='boolean'?{aandMenu:p.aandMenu}:{}),eigen:(Array.isArray(p.eigen)?p.eigen:[]).filter(e=>e&&ok(e.k)&&typeof e.naam==='string').slice(0,8).map(e=>({k:e.k,naam:e.naam.slice(0,24)}))}}
-  if(!p||typeof p!=='object'||!BEWAAR.includes(p.soort)||!/^[\w-]{1,60}$/.test(p.id))return null;const q={},G=new Set(['doel','plan','saldo','bedrag','inleg','aantal','koers','basis','koersOp','waarde','start','aankoop','uurloon','uren','netto','bezit','schuld','cash','rest','gespaard','gemaakt','gewijzigd']);
+  if(!p||typeof p!=='object'||!BEWAAR.includes(p.soort)||!/^[\w-]{1,60}$/.test(p.id))return null;const q={},G=new Set(['nog','doel','plan','saldo','bedrag','inleg','aantal','koers','basis','koersOp','waarde','start','aankoop','uurloon','uren','netto','bezit','schuld','cash','rest','gespaard','gemaakt','gewijzigd']);
   for(const[k,v]of Object.entries(p)){if(!/^\w{1,20}$/.test(k))continue;if(G.has(k))q[k]=typeof v==='number'&&isFinite(v)?v:null;else if(typeof v==='string')q[k]=v.slice(0,120);else if(k==='voor'&&v)q[k]=kuis(v)}
   if(q.soort==='bezit'&&!/^[\w-]{1,40}$/.test(q.boom||''))q.boom='spullen';if(q.soort==='stand'&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(q.maand))return null;if(q.soort==='trans'&&!/^\d{4}-(0[1-9]|1[0-2])-\d\d$/.test(q.datum))return null;return q}
 function vervang(ps){geenGroei=true;stilW=true;const nu=new Set(ps.map(p=>p.id));Object.values(items).filter(p=>mee(p)&&!nu.has(p.id)).forEach(p=>save(p.id,null,true));ps.forEach(p=>save(p.id,p));if(!totals().posten)standen().forEach(p=>save(p.id,null,true));geenGroei=false;stilW=false}
@@ -2076,7 +2146,7 @@ function appIcon(){
 
 /* ---------- app leeg bekijken: alles in het geheugen, je eigen gegevens blijven buiten schot ---------- */
 let proef=null;
-const PROEF_LS=['thema','menu','stappen','welkom','menutip','tab','rond'],LEEGDB={doc:()=>({set:async()=>{},delete:async()=>{}})};
+const PROEF_LS=['thema','menu','stappen','welkom','menutip','tab','rond','vooruit'],LEEGDB={doc:()=>({set:async()=>{},delete:async()=>{}})};
 function proefWissel(){clearTimeout(meldT);clearTimeout(syncT);clearTimeout(toastT);cancelAnimationFrame(telT);meldingen=[];undoFn=null;gd=null;vu=null;$('#toast').hidden=true;$('#groeik').hidden=true;document.querySelectorAll('dialog[open]').forEach(x=>x.close());
   unwatch?.();unwatch=null;watching='';live={};spark={};liveAt=0;liveErr=null;lastStand='';tuinSig='';waterSig='';struikSig='';prijsSig='';slingerSig='';spaarBij=0;lampVan=null;prijsWacht=[];clearTimeout(prijsT);netNu=null;gekozen=null;plantOoit=false;maandK=KEY}
 function proefAan(){if(proef||!loaded)return;if(busy){toast('Even wachten, je koersen worden bijgewerkt');return}const ls={};PROEF_LS.forEach(k=>{try{ls[k]=localStorage.getItem(k);localStorage.removeItem(k)}catch{}});
